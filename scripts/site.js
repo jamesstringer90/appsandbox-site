@@ -20,6 +20,21 @@ function ubuntuDesktop() {
     return `${DesktopArt.ubuntu()}<div class="ubuntu-top"><span class="workspace-pill"><i></i><i></i></span><span>Nov 5 10:24</span>${DesktopArt.tray(true)}</div><div class="ubuntu-dock">${DesktopArt.icon("firefox")}${folder}${DesktopArt.icon("store")}${DesktopArt.icon("terminal")}<span class="app-grid">${DesktopArt.icon("grid")}</span></div><div class="ubuntu-watermark">ubuntu <small>26.04 LTS</small></div>`;
 }
 
+function formatDemoTemperature(celsius) {
+    const language = navigator.language || "en";
+    let region;
+    try {
+        region = new Intl.Locale(language).region;
+    } catch {
+        // Use Celsius when the browser does not supply a recognizable region.
+    }
+    const fahrenheit = ["US", "AS", "GU", "MP", "PR", "VI", "BS", "KY"].includes(region);
+    const temperature = fahrenheit ? celsius * 9 / 5 + 32 : celsius;
+    return new Intl.NumberFormat(region ? language : undefined, {
+        maximumFractionDigits: 0
+    }).format(temperature) + (fahrenheit ? "°F" : "°C");
+}
+
 function render() {
     const isMac = os.startsWith("mac"), host = document.querySelector(".host-desktop");
     guest.dataset.vmOs = os;
@@ -27,7 +42,7 @@ function render() {
     desktop.className = "guest-desktop " + (os === "mac-windows" ? "windows" : os);
     desktop.innerHTML = os === "mac" ? MacDesktop.guest() : os === "ubuntu" ? ubuntuDesktop() : windowsDesktop();
     document.querySelector(".host-wallpaper").innerHTML = isMac ? MacDesktop.hostBackground() : DesktopArt.bloom("host");
-    document.querySelector(".host-taskbar").innerHTML = isMac ? MacDesktop.taskbar() : `<span class="weather">☀ <span>18°C<br>Mostly sunny</span></span><div class="task-icons">${win}${searchBox}${taskView}${folder}${edge}<img src="assets/1bd6d68bc7bcb9cb.svg" alt="App Sandbox" width="24" height="24"></div><span class="tray">${DesktopArt.tray()}<span>10:24 AM<br>11/5/2026</span></span>`;
+    document.querySelector(".host-taskbar").innerHTML = isMac ? MacDesktop.taskbar() : `<span class="weather">☀ <span>${formatDemoTemperature((72 - 32) * 5 / 9)}<br>Mostly sunny</span></span><div class="task-icons">${win}${searchBox}${taskView}${folder}${edge}<img src="assets/1bd6d68bc7bcb9cb.svg" alt="App Sandbox" width="24" height="24"></div><span class="tray">${DesktopArt.tray()}<span>10:24 AM<br>11/5/2026</span></span>`;
     document.querySelector(".host-label").textContent = isMac ? "MAC HOST · APPLE SILICON" : "WINDOWS 11 HOST";
     document.querySelector(".host-icons").style.display = isMac ? "none" : "";
     document.querySelector("#guest-title").textContent = os === "mac" ? "macOS-Dev — Display" : os === "mac-windows" ? "Windows-Dev — Display" : os === "windows" ? "Windows-Dev Display 1920×1080" : "ubuntu-dev Display 1920×1080";

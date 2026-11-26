@@ -1,6 +1,6 @@
 (() => {
     const manager = document.querySelector(".manager");
-    let active = manager, signature = "", pending = 0;
+    let active = manager, signature = "", pending = 0, macFinderFront = false, lastMacAppWindow = null;
     const styles = document.createElement("style");
     styles.textContent = `.shell-task{position:relative;width:38px;height:39px;border:0;border-radius:5px;background:transparent;color:white;display:grid;place-items:center;padding:6px}.shell-task:hover{background:#ffffff66}.shell-task.running:after{content:'';position:absolute;bottom:2px;width:6px;height:3px;border-radius:4px;background:#697888}.shell-task.active{background:#ffffff70}.shell-task.active:after{width:17px;background:#1769b0}.shell-task svg,.shell-task img{width:25px;height:25px}.manager[hidden]{display:none!important}.manager.maximized{left:2%!important;top:40px!important;width:96%!important;height:calc(100% - 100px)!important}.manager>.titlebar>.window-controls{display:flex;gap:0}.manager .window-controls button{border:0;background:transparent;color:inherit;width:32px;height:30px;cursor:pointer}.manager .window-controls button:hover{background:#ffffff25}.manager .window-controls button:last-child:hover{background:#c84242}.mac-host .manager .window-controls{position:absolute;left:8px;top:0}.mac-host .manager .window-controls button{width:16px;font-size:0}.mac-host .manager .window-controls button:before{content:'';display:block;width:10px;height:10px;border-radius:50%;background:#ffbd44}.mac-host .manager .window-controls button:nth-child(2):before{background:#00ca4e}.mac-host .manager .window-controls button:last-child:before{background:#ff605c}`;
     styles.textContent += `.capability-window.shell-maximized{left:2%!important;top:40px!important;width:96%!important;height:calc(100% - 100px)!important}.terminal-title>span:first-child{flex:1}.terminal-title button{width:30px}.mac-host .terminal-title{position:relative;justify-content:center;padding-left:68px;padding-right:68px}.mac-host .terminal-title>span:first-child{text-align:center}.mac-host .terminal-title .terminal-close,.mac-host .terminal-title .terminal-minimize,.mac-host .terminal-title .terminal-maximize{position:absolute;top:9px;width:12px;height:12px;min-width:12px;border-radius:50%;font-size:0;padding:0;border:1px solid #0002}.mac-host .terminal-title .terminal-close{left:12px;background:#ff605c}.mac-host .terminal-title .terminal-minimize{left:32px;background:#ffbd44}.mac-host .terminal-title .terminal-maximize{left:52px;background:#00ca4e}.mac-host .terminal-title .agent-replay{position:absolute;right:8px;width:auto}.mac-host .mac-host-dock [role=button]{cursor:pointer}.mac-host .mac-host-dock [role=button]:focus-visible{outline:2px solid white;border-radius:8px}.shell-maximized>.window-resize{display:none}`;
@@ -20,6 +20,7 @@
         update();
     };
     function focus(el) {
+        macFinderFront = false;
         el.hidden = false;
         delete el.dataset.minimized;
         delete el.dataset.closed;
@@ -111,20 +112,56 @@
             h.insertBefore(b, close);
         }
     }
+    function syncWindowsGuestResonance() {
+        for (const desktop of document.querySelectorAll(".guest-desktop.windows")) {
+            const bar = desktop.querySelector(".guest-taskbar .task-icons");
+            const sample = desktop.querySelector(".music-sample");
+            let pin = bar?.querySelector(".guest-resonance-pin");
+            if (!sample || !bar) {
+                pin?.remove();
+                continue;
+            }
+            if (!pin) {
+                pin = document.createElement("button");
+                pin.type = "button";
+                pin.className = "shell-task guest-resonance-pin";
+                pin.setAttribute("aria-label", "Resonance");
+                pin.title = "Resonance";
+                pin.innerHTML = MacDesktop.resonanceIcon();
+                bar.append(pin);
+            }
+            const visible = !sample.hidden;
+            if (pin.classList.contains("active") !== visible) pin.classList.toggle("active", visible);
+            pin.setAttribute("aria-pressed", String(visible));
+            pin.onclick = () => {
+                sample.hidden = !sample.hidden;
+                if (!sample.hidden) {
+                    sample.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0, isPrimary: true, pointerType: "mouse" }));
+                }
+            };
+        }
+    }
+
     function update() {
         pending = 0;
         const tops = [ ...document.querySelectorAll(".manager:not([hidden]),.guest-window.connected,.capability-window:not([hidden])") ].sort((a, b) => (parseInt(getComputedStyle(b).zIndex) || 0) - (parseInt(getComputedStyle(a).zIndex) || 0));
-        if (tops[0]) active = tops[0];
+        active = tops[0] || null;
         document.querySelectorAll(".capability-window").forEach(terminalChrome);
+        syncWindowsGuestResonance();
         const mac = document.querySelector(".host-taskbar .mac-host-dock");
         if (mac) {
             const shortcut = document.querySelector("[data-feature=ssh]");
             if (shortcut.dataset.shellIcon !== "mac") {
-                shortcut.innerHTML = mac.querySelector("[aria-label=Terminal] svg").outerHTML + "<span>Terminal</span>";
+                shortcut.innerHTML = MacDesktop.terminalIcon() + "<span>Terminal</span>";
                 shortcut.dataset.shellIcon = "mac";
             }
             const app = mac.querySelector('[aria-label="App Sandbox"]'), terminal = mac.querySelector('[aria-label="Terminal"]');
-            for (const [el, fn] of [ [ app, () => focus(manager) ], [ terminal, terminalOpen ] ]) if (el) {
+            for (const [el, fn] of [ [ app, () => {
+                const remembered = lastMacAppWindow;
+                const restorable = remembered?.isConnected && (remembered === manager ||
+                    remembered.classList.contains("connected") || remembered.dataset.shellMinimized);
+                focus(restorable ? remembered : manager);
+            } ], [ terminal, terminalOpen ] ]) if (el) {
                 el.setAttribute("role", "button");
                 el.tabIndex = 0;
                 el.onclick = fn;
@@ -136,8 +173,24 @@
                 };
             }
             const openTerm = [ ...document.querySelectorAll(".capability-window") ].some(e => e.querySelector(".xterm") && (!e.hidden || e.dataset.minimized));
-            app?.classList.toggle("mac-running", !manager.dataset.closed);
-            terminal?.classList.toggle("mac-running", openTerm);
+            const viewers = document.querySelector(".guest-window.connected,.guest-window[data-shell-minimized]");
+            const appRunning = !manager.dataset.closed || Boolean(viewers);
+            if (app && app.classList.contains("mac-running") !== appRunning) app.classList.toggle("mac-running", appRunning);
+            if (terminal && terminal.classList.contains("mac-running") !== openTerm) terminal.classList.toggle("mac-running", openTerm);
+
+            const front = macFinderFront ? null : active;
+            if (front?.matches(".manager,.guest-window")) lastMacAppWindow = front;
+            MacDesktop.setMenu(document.querySelector(".mac-host-background"), front?.matches(".capability-window") ? "Terminal" : front ? "AppSandbox" : "Finder");
+            for (const win of document.querySelectorAll(".host-desktop.mac-host > :is(.manager,.guest-window,.capability-window)")) {
+                win.dataset.macKey = String(win === front);
+            }
+            for (const scene of document.querySelectorAll(".mac-guest-scene")) {
+                const appWindow = scene.parentElement.querySelector(".music-sample");
+                MacDesktop.syncGuestDock(scene, appWindow);
+                const frontGuest = appWindow && !appWindow.hidden && scene.dataset.finderFront !== "true";
+                MacDesktop.setMenu(scene, frontGuest ? "Resonance" : "Finder");
+                if (appWindow) appWindow.dataset.macKey = String(Boolean(frontGuest) && scene.closest(".guest-window") === front);
+            }
             return;
         }
         const shortcut = document.querySelector("[data-feature=ssh]");
@@ -147,6 +200,13 @@
         }
         const bar = document.querySelector(".host-taskbar .task-icons");
         if (!bar) return;
+        // Give static Windows icons the same slot as the interactive pins.
+        for (const icon of bar.querySelectorAll(":scope > .win-logo, :scope > .task-view-icon, :scope > .os-vector-icon")) {
+            const slot = document.createElement("span");
+            slot.className = "shell-icon-slot";
+            icon.replaceWith(slot);
+            slot.append(icon);
+        }
         let pin = bar.querySelector(".shell-manager");
         if (!pin) {
             const img = bar.querySelector('img[alt="App Sandbox"]');
@@ -185,14 +245,33 @@
     }
     document.addEventListener("pointerdown", e => {
         const el = e.target.closest(".manager,.guest-window,.capability-window");
+        if (e.target.closest(".mac-host .host-wallpaper")) {
+            macFinderFront = true;
+            queue();
+        }
+        const desktop = e.target.closest(".guest-desktop.mac");
+        const scene = desktop?.querySelector(".mac-guest-scene");
+        if (scene) {
+            if (e.target.closest(".music-sample")) scene.dataset.finderFront = "false";
+            else if (e.target === desktop || e.target === scene ||
+                e.target.closest(".mac-wallpaper,.mac-desktop-files")) scene.dataset.finderFront = "true";
+        }
         if (el) {
+            macFinderFront = false;
             active = el;
             queue();
         }
     });
     window.addEventListener("blur", () => {
         if (document.activeElement === document.querySelector("#app")) {
+            macFinderFront = false;
             active = manager;
+            queue();
+        }
+        const sample = document.activeElement?.closest(".music-sample");
+        const scene = sample?.parentElement.querySelector(".mac-guest-scene");
+        if (scene) {
+            scene.dataset.finderFront = "false";
             queue();
         }
     });

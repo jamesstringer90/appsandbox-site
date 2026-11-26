@@ -39,6 +39,7 @@
                 min.setAttribute("aria-label", "Minimize " + caption);
                 min.onclick = () => {
                     w.hidden = true;
+                    if (w.matches(".music-sample") && (desktop.classList.contains("mac") || desktop.classList.contains("windows"))) return;
                     const restore = document.createElement("button");
                     restore.className = "guest-app-restore";
                     restore.textContent = w.matches(".webgl-workload") ? "GPU Lab" : bar.querySelector("span")?.textContent.split(" · ")[0] || "Restore application";

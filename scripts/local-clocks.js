@@ -3,7 +3,9 @@
         const now = new Date();
         const time = now.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
         const date = now.toLocaleDateString();
-        const mac = now.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + "  " + time;
+        const macDate = new Intl.DateTimeFormat(undefined, {
+            weekday: "short", month: "short", day: "numeric"
+        }).formatToParts(now).map(part => part.type === "literal" ? part.value.replace(/, /g, " ") : part.value).join("");
         const ubuntu = now.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + "  " + time;
         document.querySelectorAll(".host-taskbar .tray>span:last-child,.guest-taskbar .tray>span:last-child").forEach(el => {
             const value = time + date;
@@ -11,7 +13,7 @@
                 el.replaceChildren(document.createTextNode(time), document.createElement("br"), document.createTextNode(date));
             }
         });
-        for (const [selector, value] of [[".mac-status>span:last-child", mac], [".ubuntu-top>span:nth-child(2)", ubuntu]]) {
+        for (const [selector, value] of [[".mac-clock-date", macDate], [".mac-clock-time", time], [".ubuntu-top>span:nth-child(2)", ubuntu]]) {
             document.querySelectorAll(selector).forEach(el => { if (el.textContent !== value) el.textContent = value; });
         }
     }

@@ -124,7 +124,10 @@ window.mountAgentDemo = function(host, onClose) {
         const mock = document.createElement("div");
         mock.className = "agent-sample-app " + (macHost ? "music-sample" : "design-sample");
         mock.innerHTML = '<div class="agent-sample-title">' + appName + ' · dist/index.html</div><iframe title="' + appName + " on " + guestOs(system) + '" class="sample-runtime"></iframe>';
-        w.querySelector(".guest-desktop").append(mock);
+        const guestDesktop = w.querySelector(".guest-desktop");
+        const macScene = guestDesktop.querySelector(".mac-guest-scene");
+        if (macScene) delete macScene.dataset.finderFront;
+        guestDesktop.append(mock);
         const runtime = mock.querySelector("iframe");
         runtime.onload = () => {
             runtime.contentDocument.addEventListener("keydown", e => {

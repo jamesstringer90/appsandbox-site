@@ -18,7 +18,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#9abacf}body>.nav,.h
 
 .experience-controls [data-feature=ssh]>svg{width:28px;height:28px}
 .guest-desktop .guest-taskbar{height:36px}.guest-desktop .guest-taskbar .task-icons{position:absolute;left:12px;right:108px;gap:10px;justify-content:center;transform:none}.guest-desktop .guest-taskbar .task-icons>.os-vector-icon,.guest-desktop .guest-taskbar .win-logo{width:22px;height:22px;flex-shrink:0}.guest-desktop .guest-taskbar .task-search{width:105px;padding:4px 8px;font-size:13px;gap:6px}.guest-desktop .guest-taskbar .task-search span{font-size:10px}.guest-desktop .guest-taskbar .tray{display:flex;right:8px;font-size:10px;gap:5px}.guest-desktop .guest-taskbar .tray>span:last-child{font-size:9px}.guest-desktop .guest-taskbar .system-icons{gap:5px;margin-right:4px}.guest-desktop .guest-taskbar .system-icons svg{width:12px;height:12px}.guest-desktop .guest-icons{top:12px;left:8px;width:64px;font-size:10px;gap:5px}.guest-desktop .guest-icons>.os-vector-icon{width:30px;height:34px}.guest-desktop .guest-icons>.os-vector-icon:not(:first-child){margin-top:12px}.guest-desktop .ubuntu-top{height:25px;font-size:11px;padding:0 10px}.guest-desktop .ubuntu-top .system-icons svg{width:13px;height:13px}.guest-desktop .ubuntu-top .system-icons{gap:8px}.guest-desktop .workspace-pill{gap:5px}.guest-desktop .workspace-pill i{width:5px;height:5px}.guest-desktop .workspace-pill i:first-child{width:15px}.guest-desktop .ubuntu-dock{top:25px;width:43px;gap:12px;padding:12px 5px}.guest-desktop .ubuntu-dock .os-vector-icon{width:30px;height:30px;transform:none}.guest-desktop .ubuntu-dock .app-grid{width:28px;height:28px;margin-top:auto}.guest-desktop .mac-menu{height:25px;min-height:25px;padding:0 9px;font-size:10px}.guest-desktop .mac-menu-left{gap:11px}.guest-desktop .mac-menu .mac-apple{width:12px;height:14px;margin:0}.guest-desktop .mac-status{gap:10px}.guest-desktop .mac-status>.mac-vector{width:12px;height:12px}.guest-desktop .mac-status>span{margin:0;font-size:9px}.guest-desktop .mac-dock{height:43px;gap:4px;padding:4px 7px 6px;bottom:5px;border-radius:12px}.guest-desktop .mac-dock-item{width:30px;height:30px}.guest-desktop .mac-running:after{bottom:-4px;width:3px;height:3px}.guest-desktop .mac-dock-divider{height:26px;margin:0 3px}.guest-desktop .mac-desktop-files{right:12px;top:38px;width:70px;gap:19px}.guest-desktop .mac-desktop-file{gap:4px;font-size:10px}.guest-desktop .mac-desktop-file>.mac-vector{width:38px;height:38px}
-@container(max-width:550px){.guest-taskbar .task-search{display:none!important}.mac-guest-scene .mac-menu-left>span:nth-of-type(n+3){display:none}.mac-guest-scene .mac-status>.mac-vector{display:none}}@container(max-width:360px){.guest-taskbar .task-icons>.os-vector-icon:nth-last-child(-n+2){display:none}.mac-guest-dock .mac-dock-item:nth-child(3),.mac-guest-dock .mac-dock-item:nth-child(4),.mac-guest-dock .mac-dock-item:nth-child(5){display:none}}
+@container(max-width:550px){.guest-taskbar .task-search{display:none!important}.mac-guest-scene .mac-menu-left>span:nth-of-type(n+3){display:none}.mac-guest-scene .mac-status>.mac-vector{display:none}}@container(max-width:360px){.guest-taskbar .task-icons>.os-vector-icon:nth-last-child(-n+2){display:none}.mac-guest-dock .mac-dock-item:is([aria-label="Messages"],[aria-label="Mail"],[aria-label="Photos"]){display:none}}
 .connection-line{display:none!important}
 
 .host-desktop:not(.mac-host) .guest-window>.titlebar{padding-right:0}.host-desktop:not(.mac-host) .guest-title-actions{display:flex;height:32px;gap:0;margin-left:auto;flex-shrink:0}.host-desktop:not(.mac-host) .guest-title-actions button{position:relative;display:grid;place-items:center;width:42px;height:31px;border:0;border-radius:0;background:transparent;color:#ddd;font:16px 'Segoe UI',sans-serif;padding:0}.host-desktop:not(.mac-host) .guest-title-actions button:hover{background:#ffffff1c}.host-desktop:not(.mac-host) .guest-title-actions button:last-child:hover{background:#c42b1c;color:white}.host-desktop:not(.mac-host) .guest-title-actions button:nth-child(2){font-size:0}.host-desktop:not(.mac-host) .guest-title-actions button:nth-child(2):after{content:'';width:9px;height:9px;border:1px solid currentColor}.host-desktop:not(.mac-host) .guest-title-actions button:first-child{font-size:0}.host-desktop:not(.mac-host) .guest-title-actions button:first-child:after{content:'';width:10px;border-top:1px solid currentColor}.guest-window.agent-display.maximized{left:84px!important;top:42px!important;width:calc(100% - 96px)!important;height:calc(100% - 142px)!important}
@@ -187,4 +187,238 @@ body:has(.mac-host) .downloads{font-family:-apple-system,BlinkMacSystemFont,'SF 
  .mac-host>:is(.manager,.guest-window,.capability-window)>.resize-nw,
  .guest-desktop.mac>:is(.agent-sample-app,.webgl-workload)>.resize-nw,
  body:has(.mac-host) .downloads:not(.windows-native)>.resize-nw{width:7px;min-width:7px;height:7px;min-height:7px}
+}
+
+/* Windows 11 uses an even slot grid; Search keeps its own pill width. */
+.host-desktop:not(.mac-host) > .host-taskbar .task-icons {
+    --taskbar-slot-width: 42px;
+    --taskbar-icon-size: 24px;
+    gap: 2px;
+}
+.host-desktop:not(.mac-host) > .host-taskbar .task-icons > :is(.shell-icon-slot, .shell-task) {
+    flex: 0 0 var(--taskbar-slot-width);
+    width: var(--taskbar-slot-width);
+    height: 39px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+}
+.host-desktop:not(.mac-host) > .host-taskbar .task-icons > :is(.shell-icon-slot, .shell-task) > :is(svg, img) {
+    display: block;
+    width: var(--taskbar-icon-size);
+    height: var(--taskbar-icon-size);
+    object-fit: contain;
+}
+@media (max-width: 650px) {
+    .host-desktop:not(.mac-host) > .host-taskbar .task-icons {
+        --taskbar-slot-width: 34px;
+        --taskbar-icon-size: 22px;
+    }
+    .host-desktop:not(.mac-host) > .host-taskbar .task-icons .win-logo {
+        width: var(--taskbar-icon-size) !important;
+        height: var(--taskbar-icon-size) !important;
+    }
+}
+
+/* macOS 27 dark appearance. All graphics remain CSS or SVG. */
+.mac-menu-left,.mac-app-menus { display:flex; align-items:center; }
+.mac-app-menus { gap:inherit; }
+.mac-host .mac-host-background .mac-app-menus { gap:15px; }
+.mac-guest-scene .mac-app-menus { gap:1.15cqw; }
+.mac-host .mac-menu,.mac-guest-scene .mac-menu {
+    color:#f5f5f7;
+    background:rgba(25,24,28,.24);
+    text-shadow:0 1px 2px #0005;
+}
+.mac-host .mac-host-background .mac-menu {
+    height:26px!important;
+    min-height:26px!important;
+    padding:0 14px;
+    font-size:13px!important;
+}
+.mac-host .mac-host-background .mac-status>span { font-size:12px!important; }
+.mac-host .host-wallpaper,.mac-host .mac-host-background { pointer-events:auto; }
+.mac-host .mac-menu { pointer-events:none; }
+.mac-host .mac-dock,.mac-guest-scene .mac-dock {
+    background:linear-gradient(150deg,#d5d6e529,#a8a8c327);
+    border-color:#e5e6f441;
+    box-shadow:inset 0 1px #ffffff42,0 3px 12px #16132244;
+    backdrop-filter:blur(22px) saturate(1.32);
+}
+.mac-host .mac-host-dock { border-radius:19px; }
+.mac-guest-scene .mac-guest-dock { border-radius:13px; }
+.mac-host .mac-dock .mac-running:after,.mac-guest-scene .mac-running:after { background:#ecebf1; }
+.mac-host > :is(.manager,.guest-window,.capability-window),
+.guest-desktop.mac > :is(.agent-sample-app,.webgl-workload) { border-radius:13px!important; }
+.mac-host > :is(.manager,.guest-window,.capability-window) > .native-caption,
+.guest-desktop.mac > :is(.agent-sample-app,.webgl-workload) > .native-caption,
+body:has(.mac-host) .downloads:not(.windows-native) > .native-caption {
+    color:#eeedef!important;
+    background:#2d2c30!important;
+    border-bottom-color:#45444a!important;
+    text-shadow:none;
+}
+.mac-host > .capability-window > .native-caption > .agent-replay { color:#dad9df; }
+.mac-host [data-mac-key="false"] > .native-caption { color:#a5a4ac!important; }
+.mac-host [data-mac-key="false"] > .native-caption :is(.caption-close,.caption-minimize,.caption-maximize) {
+    background:#66656b!important;
+}
+.mac-host > .capability-window > .terminal-title .terminal-tab-close { display:none!important; }
+.mac-host > .capability-window > .terminal-title .terminal-profile-tab:before { display:none!important; }
+.mac-host .native-caption :is(.caption-close,.caption-minimize,.caption-maximize) { cursor:default; }
+@media(max-width:580px){
+    .mac-host .mac-host-background .mac-menu { height:22px!important; min-height:22px!important; font-size:11px!important; }
+    .mac-host .mac-host-background .mac-status>span { font-size:9px!important; }
+    .mac-host .mac-host-background .mac-app-menus { gap:8px; }
+    .mac-menu-left[data-app="Finder"] .mac-app-menus>span:nth-child(n+4),
+    .mac-menu-left[data-app="Terminal"] .mac-app-menus>span:nth-child(n+4) { display:none; }
+}
+@container(max-width:550px){
+    .mac-guest-scene .mac-app-menus>span:nth-child(n+4) { display:none; }
+}
+
+/* Polish the native details after reviewing the dark desktop at full size. */
+.mac-host .mac-host-background .mac-menu {
+    background:linear-gradient(90deg,#16151c52,#18171f72);
+}
+.mac-host .mac-host-background .mac-menu .mac-apple { width:14px!important; height:16px!important; }
+.mac-host .mac-host-background .mac-status>.mac-vector { width:15px!important; height:15px!important; }
+.mac-host-dock .mac-dock-item[aria-label="App Sandbox"] > img {
+    padding:16%;
+    border-radius:24%;
+    background:linear-gradient(#fafafa,#dadde0);
+    box-shadow:inset 0 0 0 1px #ffffff45;
+}
+.mac-host :is(.manager,.guest-window,.capability-window) .native-caption .caption-maximize:hover:after,
+.guest-desktop.mac :is(.agent-sample-app,.webgl-workload) .native-caption .caption-maximize:hover:after {
+    left:2px; top:2px; right:2px; bottom:2px;
+    border:0;
+    background:#176a26;
+    clip-path:polygon(0 0,58% 0,0 58%,0 0,100% 100%,42% 100%,100% 42%,100% 100%);
+}
+@media(max-width:580px){
+    .mac-host .mac-host-background .mac-menu .mac-apple { width:11px!important; height:13px!important; }
+}
+.mac-guest-dock .mac-resonance-pin { appearance:none; padding:0; border:0; background:none; }
+.mac-guest-dock .mac-resonance-pin:focus-visible { outline:2px solid #8abaff; outline-offset:2px; }
+
+/* The Windows guest pins the running Resonance window, not the host taskbar. */
+.guest-desktop.windows .guest-taskbar .guest-resonance-pin {
+    display:grid; place-items:center; position:relative; width:27px; height:29px;
+    flex:0 0 27px; padding:0 0 2px; border-radius:4px; background:transparent;
+}
+.guest-desktop.windows .guest-taskbar .guest-resonance-pin > svg { width:22px; height:22px; }
+.guest-desktop.windows .guest-taskbar .guest-resonance-pin:hover,
+.guest-desktop.windows .guest-taskbar .guest-resonance-pin.active { background:#ffffff18; }
+.guest-desktop.windows .guest-taskbar .guest-resonance-pin::after {
+    content:""; position:absolute; bottom:2px; width:5px; height:2px;
+    border-radius:2px; background:#c6c7ca;
+}
+.guest-desktop.windows .guest-taskbar .guest-resonance-pin.active::after {
+    width:11px; background:#76b9ed;
+}
+
+/* Render the Mac menu bar as one continuous shelf; the clock never shrinks. */
+.mac-host .mac-host-background .mac-menu,.guest-desktop.mac .mac-scene .mac-menu {
+    --menu-inset:14px;
+    --menu-gap:17px;
+    display:flex; align-items:center; gap:12px;
+    padding-inline:var(--menu-inset);
+    background:rgba(18,17,22,.43);
+    backdrop-filter:blur(18px) saturate(1.16);
+    text-shadow:0 1px 1px #0003;
+}
+.mac-host .mac-host-background .mac-menu { height:24px!important; min-height:24px!important; }
+.mac-host .mac-host-background .mac-menu-left,
+.mac-host .mac-host-background .mac-app-menus,
+.guest-desktop.mac .mac-menu-left,
+.guest-desktop.mac .mac-app-menus { gap:var(--menu-gap); min-width:0; }
+.mac-menu-left,.mac-app-menus { overflow:hidden; }
+.mac-menu-left > b { font-weight:650; flex:none; }
+.mac-app-menus > span { flex:none; }
+.mac-status { flex:none; margin-left:auto; }
+.mac-menu-clock {
+    display:inline-flex; align-items:center; gap:.52em;
+    font-variant-numeric:tabular-nums;
+}
+.mac-host .mac-host-background .mac-status { gap:13px; }
+.mac-host .mac-host-background .mac-menu .mac-apple { width:13px!important; height:15px!important; }
+.mac-host .mac-host-background .mac-status>.mac-vector { width:16px!important; height:16px!important; }
+.guest-desktop.mac .mac-scene .mac-menu { --menu-inset:9px; --menu-gap:10px; }
+.guest-desktop.mac .mac-status { gap:8px; }
+@media(max-width:580px){
+    .mac-host .mac-host-background .mac-menu { --menu-gap:9px; --menu-inset:8px; }
+    .mac-host .mac-host-background .mac-status { gap:8px; }
+}
+@container(max-width:340px){
+    .mac-guest-scene .mac-clock-date { display:none; }
+}
+@media(min-width:340px) and (max-width:580px){
+    .mac-host .mac-host-background .mac-status>.mac-menu-control-center {
+        display:block; width:13px!important; height:13px!important;
+    }
+}
+
+.mac-menu-left > .mac-apple { display:block; align-self:center; flex:none; margin:0; }
+
+/* Phone shortcuts share one icon size and vertical center. */
+@media (max-width:650px) {
+ .desktop-download,.desktop-github,.experience-controls {
+  display:grid!important;place-items:center!important;
+  grid-template:1fr / 1fr!important;padding:0!important;
+ }
+ .experience-controls [data-feature=agent] {
+  display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  padding:0!important;margin:0!important;
+ }
+ .desktop-download svg,.desktop-github svg,.experience-controls .codex-mark {
+  display:block;margin:0!important;
+ }
+}
+
+/* Golden Gate Dock: size the row around the visible icon, not its SVG padding. */
+.mac-host .host-taskbar .mac-host-dock,
+.guest-desktop.mac .mac-guest-dock {
+ --dock-slot:clamp(26px, 3.05cqw, 44px);
+ --dock-gap:calc(var(--dock-slot) * .075);
+ bottom:4px;
+ box-sizing:border-box;
+ height:calc(var(--dock-slot) * 1.39)!important;
+ border-radius:calc(var(--dock-slot) * .43);
+ padding:0 calc(var(--dock-slot) * .17);
+ gap:var(--dock-gap);
+ background:linear-gradient(168deg,#f5eee040,#d6d2d425);
+ border:1px solid #ffffff46;
+ box-shadow:inset 0 1px 0 #fff4,inset 0 -1px 0 #e6d9f625,0 2px 8px #19172047;
+ backdrop-filter:blur(18px) saturate(1.04);
+}
+.guest-desktop.mac .mac-guest-dock { --dock-slot:clamp(16px, 4.15cqw, 34px);bottom:3px; }
+.mac-host .host-taskbar .mac-host-dock .mac-dock-item,
+.guest-desktop.mac .mac-guest-dock .mac-dock-item {
+ width:var(--dock-slot)!important;
+ height:var(--dock-slot)!important;
+}
+.mac-host .host-taskbar .mac-host-dock .mac-dock-divider,
+.guest-desktop.mac .mac-guest-dock .mac-dock-divider {
+ height:calc(var(--dock-slot) * 1.02);
+ flex:0 0 1px;
+ margin:0 calc(var(--dock-slot) * .065);
+ background:#15141b59;
+ box-shadow:1px 0 #ffffff25;
+}
+.mac-host .host-taskbar .mac-host-dock .mac-running:after,
+.guest-desktop.mac .mac-guest-dock .mac-running:after {
+ left:50%;transform:translateX(-50%);
+ width:clamp(2px,calc(var(--dock-slot) * .095),4px);
+ height:clamp(2px,calc(var(--dock-slot) * .095),4px);
+ bottom:calc(var(--dock-slot) * -.105);
+ background:#17171d;
+ box-shadow:0 0 0 .5px #ffffff40;
+}
+.mac-host .mac-host-dock .mac-dock-item[aria-label="App Sandbox"] > img {
+ width:80%;height:80%;padding:12%;border-radius:24%;
+}
+@media (max-width:650px) {
+ .mac-host .host-taskbar .mac-host-dock { --dock-slot:clamp(20px, 6.6vw, 32px);bottom:5px; }
 }
