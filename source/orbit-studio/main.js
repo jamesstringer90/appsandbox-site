@@ -168,57 +168,59 @@ function project(p) {
     return [ surface.width / 2 + (x * state.scale + state.offset) * f, surface.height / 2 - y * f * state.scale, z ];
 }
 
-let last = 0, frames = 0, renderKey = "";
+let pending = false;
 
-function draw(t) {
+function requestDraw() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(draw);
+}
+
+function draw() {
+    pending = false;
     if (!surface.isConnected) return;
-    const d = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, stage.clientWidth * d), h = Math.max(1, stage.clientHeight * d);
+    const d = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(stage.clientWidth * d)), h = Math.max(1, Math.round(stage.clientHeight * d));
     if (surface.width !== w || surface.height !== h) {
         surface.width = w;
         surface.height = h;
     }
-    last = t;
-    const nextKey = JSON.stringify([ w, h, state.angle, state.tilt, state.zoom, state.color, state.rough, state.scale, state.offset ]);
-    if (nextKey !== renderKey) {
-        renderKey = nextKey;
-        if (gl) {
-            gl.viewport(0, 0, w, h);
-            gl.clearColor(0, 0, 0, 0);
-            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-            for (const [k, v] of Object.entries({
-                yaw: state.angle,
-                tilt: state.tilt,
-                aspect: w / h,
-                zoom: state.zoom,
-                size: state.scale,
-                offset: state.offset,
-                rough: state.rough
-            })) gl.uniform1f(gl.getUniformLocation(program, k), v);
-            gl.uniform3fv(gl.getUniformLocation(program, "color"), state.color);
-            gl.drawArrays(gl.TRIANGLES, 0, count);
-        } else {
-            ctx.clearRect(0, 0, w, h);
-            const tris = [];
-            for (let i = 0; i < verts.length; i += 9) {
-                const a = project(verts.slice(i, i + 3)), b = project(verts.slice(i + 3, i + 6)), c = project(verts.slice(i + 6, i + 9));
-                tris.push({
-                    p: [ a, b, c ],
-                    z: (a[2] + b[2] + c[2]) / 3,
-                    n: ((norms[i] + norms[i + 3] + norms[i + 6]) * Math.sin(state.angle) + (norms[i + 2] + norms[i + 5] + norms[i + 8]) * Math.cos(state.angle)) * .15 + (norms[i + 1] + norms[i + 4] + norms[i + 7]) * .25
-                });
-            }
-            tris.sort((a, b) => a.z - b.z);
-            for (const tri of tris) {
-                const l = .3 + .55 * (tri.n + 1) / 2 + Math.pow(Math.max(0, tri.n), 12) * (1 - state.rough) * .45;
-                ctx.fillStyle = "rgb(" + state.color.map(c => Math.round(c * 255 * l + 18)).join(",") + ")";
-                ctx.beginPath();
-                tri.p.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-                ctx.closePath();
-                ctx.fill();
-                ctx.strokeStyle = ctx.fillStyle;
-                ctx.lineWidth = .55;
-                ctx.stroke();
-            }
+    if (gl) {
+        gl.viewport(0, 0, w, h);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        for (const [k, v] of Object.entries({
+            yaw: state.angle,
+            tilt: state.tilt,
+            aspect: w / h,
+            zoom: state.zoom,
+            size: state.scale,
+            offset: state.offset,
+            rough: state.rough
+        })) gl.uniform1f(gl.getUniformLocation(program, k), v);
+        gl.uniform3fv(gl.getUniformLocation(program, "color"), state.color);
+        gl.drawArrays(gl.TRIANGLES, 0, count);
+    } else {
+        ctx.clearRect(0, 0, w, h);
+        const tris = [];
+        for (let i = 0; i < verts.length; i += 9) {
+            const a = project(verts.slice(i, i + 3)), b = project(verts.slice(i + 3, i + 6)), c = project(verts.slice(i + 6, i + 9));
+            tris.push({
+                p: [ a, b, c ],
+                z: (a[2] + b[2] + c[2]) / 3,
+                n: ((norms[i] + norms[i + 3] + norms[i + 6]) * Math.sin(state.angle) + (norms[i + 2] + norms[i + 5] + norms[i + 8]) * Math.cos(state.angle)) * .15 + (norms[i + 1] + norms[i + 4] + norms[i + 7]) * .25
+            });
+        }
+        tris.sort((a, b) => a.z - b.z);
+        for (const tri of tris) {
+            const l = .3 + .55 * (tri.n + 1) / 2 + Math.pow(Math.max(0, tri.n), 12) * (1 - state.rough) * .45;
+            ctx.fillStyle = "rgb(" + state.color.map(c => Math.round(c * 255 * l + 18)).join(",") + ")";
+            ctx.beginPath();
+            tri.p.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = ctx.fillStyle;
+            ctx.lineWidth = .55;
+            ctx.stroke();
         }
     }
     const axes = [ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ].map(v => {
@@ -234,17 +236,14 @@ function draw(t) {
         c.setAttribute("y", axes[i][1] + 2);
     });
     $(".axis path").setAttribute("d", axes.map(p => "M20 20L" + p.join(" ")).join(""));
-    document.body.dataset.orbitRunning = String(dragging && state.tool === "orbit");
     document.body.dataset.cameraYaw = state.angle.toFixed(3);
     document.body.dataset.cameraPitch = state.tilt.toFixed(3);
     $("#camera-readout").textContent = "Perspective · " + ((state.angle * 180 / Math.PI % 360 + 360) % 360).toFixed(0) + "° / " + (state.tilt * 180 / Math.PI).toFixed(0) + "°";
-    document.body.dataset.frames = String(++frames);
-    requestAnimationFrame(draw);
 }
 
 mesh();
-
-requestAnimationFrame(draw);
+new ResizeObserver(requestDraw).observe(stage);
+window.addEventListener("resize", requestDraw);
 
 let dragging = false, px = 0, py = 0;
 
@@ -268,6 +267,7 @@ surface.onpointermove = e => {
     py = e.clientY;
     $("#position-value").value = state.offset.toFixed(2) + ", 0, 0";
     document.body.dataset.orbit = "passed";
+    requestDraw();
 };
 
 surface.onpointerup = surface.onpointercancel = surface.onlostpointercapture = () => dragging = false;
@@ -275,12 +275,13 @@ surface.onpointerup = surface.onpointercancel = surface.onlostpointercapture = (
 surface.onwheel = e => {
     e.preventDefault();
     state.zoom = Math.max(3, Math.min(9, state.zoom + e.deltaY * .005));
+    requestDraw();
 };
 
 $("#add-sphere").onclick = () => {
     refinedSuzanne = subdivideSuzanne(2);
     mesh();
-    renderKey = "";
+    requestDraw();
     document.body.dataset.primitive = "passed";
     document.body.dataset.subdivision = "2";
     $("#add-sphere").textContent = "✓ Subdivision ×2";
@@ -305,17 +306,22 @@ $("#material-mint").onclick = () => {
 function selectMaterial(id) {
     document.querySelectorAll(".swatch").forEach(e => e.classList.toggle("selected", e.id === id));
     $("#material-name").textContent = id.replace("material-", "");
+    requestDraw();
 }
 
 $("#scale-value").oninput = e => {
     const v = Number(e.target.value);
     if (Number.isFinite(v) && v >= .3 && v <= 2.5) {
         state.scale = v;
+        requestDraw();
         document.body.dataset.transform = "passed";
     }
 };
 
-$("#roughness").oninput = e => state.rough = Number(e.target.value);
+$("#roughness").oninput = e => {
+    state.rough = Number(e.target.value);
+    requestDraw();
+};
 
 function chooseTool(tool) {
     state.tool = tool;

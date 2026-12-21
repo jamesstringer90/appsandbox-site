@@ -80,7 +80,7 @@
         Finder: ["File", "Edit", "View", "Go", "Window", "Help"],
         AppSandbox: ["View"],
         Terminal: ["Shell", "Edit", "View", "Window", "Help"],
-        Resonance: []
+        "Orbit Studio": ["File", "Edit", "View"]
     };
 
     function menu(app, host = false) {

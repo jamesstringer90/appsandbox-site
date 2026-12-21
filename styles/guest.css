@@ -1,0 +1,60 @@
+html,body,.guest-desktop {margin:0;overflow:hidden;width:100%;height:100%;aspect-ratio:auto}
+.guest-desktop {position:absolute;inset:0;animation:arrive .52s ease-out both;isolation:isolate}
+@keyframes arrive {from{opacity:0} to{opacity:1}}
+.guest-desktop .guest-taskbar {height:clamp(20px,4.8cqw,38px)}
+.guest-taskbar .task-icons {transform:none}
+.guest-desktop .agent-sample-app {
+ position:absolute;inset:6% 4% max(8%,45px) 6%;width:auto;height:auto;
+ display:flex;flex-direction:column;padding:0;box-shadow:0 9px 30px #0006;z-index:10;
+ border:1px solid #14131375;border-radius:8px;background:#202126;overflow:hidden;
+ animation:open .48s cubic-bezier(.15,.8,.24,1) both
+}
+.guest-desktop.ubuntu .agent-sample-app {inset:max(8%,25px) 3% 5% max(9%,39px)}
+.guest-desktop.mac .agent-sample-app {inset:max(7%,19px) 4% max(7%,34px) 4%}
+@keyframes open {from {opacity:0;transform:translateY(8px) scale(.93)} to {opacity:1;transform:none}}
+.agent-sample-app .sample-runtime {width:100%;flex:1;min-height:0;border:none;display:block}
+.agent-sample-title {flex:none;display:flex;align-items:center;padding:0 9px;margin:0;height:23px;background:#2c2c31;color:#f3f3f6;font:500 11px system-ui;border:0}
+.agent-sample-title:after {content:"−　　 □　　 ×";margin-left:auto}
+.mac .agent-sample-title {justify-content:center;font-size:10px;height:19px}
+.mac .agent-sample-title:after {position:absolute;left:8px;content:"";width:7px;height:7px;background:#ff5f57;box-shadow:12px 0 #febc2e,24px 0 #28c840;border-radius:100%}
+.guest-desktop:after {opacity:0;transition:opacity .45s}
+.guest-desktop.computer-use-active:after {opacity:1;box-shadow:inset 0 0 0 2px #b7a2ff,inset 0 0 20px #815aff85;background:transparent}
+.computer-use-cursor {left:0;top:0;width:21px;height:26px;will-change:transform;transition:opacity .3s;filter:drop-shadow(0 2px 4px #160b4770);animation:arrive .25s ease-out}
+.computer-use-cursor span {position:absolute;left:19px;top:14px;font:600 11px/18px system-ui;white-space:nowrap;padding:1px 7px;background:#4929bd;color:white;border:1px solid #d3c9ff88;border-radius:6px;letter-spacing:.01em}
+.computer-use-cursor.flip span {left:auto;right:22px}
+.computer-use-cursor.above span {top:-21px}
+@media(max-width:660px) {
+ .guest-desktop.windows .agent-sample-app {inset:4% 3% max(8%,32px)}
+ .guest-taskbar .task-icons {transform:scale(.8)}
+}
+@media(max-height:320px) {
+ .agent-sample-title {height:19px;font-size:10px}
+ .guest-desktop.windows .agent-sample-app {inset:3% 3% max(9%,26px)}
+ .guest-desktop.mac .agent-sample-app {inset:16px 3% 27px}
+}
+@media(max-height:235px) {
+ .guest-desktop.windows .agent-sample-app {inset:5px 3% 26px}
+ .guest-desktop.ubuntu .agent-sample-app {inset:max(16px,3cqw) 3% 6px max(6%,25px)}
+ .guest-desktop.mac .agent-sample-app {inset:max(15px,2.5cqw) 3% max(26px,5.2cqw)}
+ .agent-sample-title {height:15px;font-size:9px}
+ .guest-desktop.windows .guest-taskbar {max-height:20px}
+}
+@media(max-height:185px) {
+ .guest-desktop .agent-sample-title {display:none}
+}
+.guest-taskbar .task-view-icon {width:18px!important;height:18px!important;flex:none}
+.mac-menu-clock,.mac-app-menus {display:inline-flex;align-items:center;gap:.52em}
+.mac-app-menus {gap:1.15cqw}
+.mac-guest-scene .mac-menu {min-height:12px;color:#fff;background:#1414234a}
+.guest-desktop .agent-sample-title {white-space:nowrap}
+@media(max-width:520px) {
+ .computer-use-cursor {width:17px;height:22px}
+ .computer-use-cursor span {font-size:10px;line-height:15px}
+}
+.guest-desktop.windows .guest-taskbar {background:#202634ed;color:#fff;height:clamp(18px,5cqw,36px)}
+.guest-desktop.windows .task-icons {align-items:center;display:flex;gap:clamp(7px,1.9cqw,20px);transform:none}
+.guest-desktop.windows .task-icons :is(img,.os-vector-icon,.win-logo,.task-view-icon) {width:clamp(11px,2.65cqw,19px)!important;height:clamp(11px,2.65cqw,19px)!important}
+.guest-desktop.windows .guest-taskbar .task-search {display:flex;align-items:center;gap:5px;width:min(16cqw,135px);height:clamp(15px,3.6cqw,26px);background:#ffffff18;border-radius:30px;padding:0 8px;color:#eee}
+.guest-desktop.windows .task-search svg {width:clamp(8px,2cqw,15px);height:clamp(8px,2cqw,15px);flex:none}
+.guest-desktop.windows .task-search span,.guest-desktop.windows .tray {font:clamp(6px,1.25cqw,10px) system-ui}
+@media(max-width:550px){.guest-desktop.windows .guest-taskbar .task-search {display:none}}
