@@ -22,8 +22,13 @@
         const rows = height / (row?.offsetHeight || size * 1.26);
         term.resize(Math.max(2,Math.floor(cols)), Math.max(2,Math.floor(rows)));
     }).observe($('.transcript'));
+    const transcript = [];
     function line(text,color='0') {
-        const columns = exporting ? Math.min(term.cols,42) : term.cols;
+        if (exporting) transcript.push([text,color]);
+        writeLine(text,color);
+    }
+    function writeLine(text,color) {
+        const columns = term.cols;
         while (text.length > columns) {
             const split=text.lastIndexOf(' ',columns);
             if (split<=0) break;
@@ -32,6 +37,11 @@
         }
         term.writeln('\x1b['+color+'m'+text+'\x1b[0m',exporting ? () => term.scrollToBottom() : undefined);
     }
+    if (exporting) $('.console-window').addEventListener('transitionend',event => {
+        if (event.target !== event.currentTarget || event.propertyName !== 'width') return;
+        term.write('\x1b[3J\x1b[2J\x1b[H');
+        for (const [text,color] of transcript) writeLine(text,color);
+    });
     const hostChoices = document.querySelectorAll('[data-host-choice]');
     for (const button of hostChoices) {
         button.onclick = () => {
@@ -54,6 +64,7 @@
         MacDesktop.setMenu($('.mac-host-background'), 'Terminal');
         working.textContent = '';
         prompt.textContent = '';
+        transcript.length = 0;
         term.reset();
         term.write('\x1b[?25l');
         line('>_ OpenAI Codex', '1');
