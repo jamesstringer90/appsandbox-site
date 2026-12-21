@@ -83,9 +83,9 @@ main.mac-host { --top:42px; --bottom:70px }
  main.mac-host {--top:33px;--bottom:51px}
  .host-taskbar .weather,.host-taskbar .tray {display:none!important}
  .workarea {right:8px;--library-height:min(235px,38%)}
- .show .workarea {--library-height:59px}
- .console-window,.show .console-window {width:100%;height:calc(100% - var(--library-height) - 8px)}
+ .console-window {width:100%;height:calc(100% - var(--library-height) - 8px)}
  .library-window,.show .library-window {width:100%;height:var(--library-height);left:0}
+ .show:not(.inspect,.dialog,.launch-menu) .library-window {visibility:hidden}
  :is(.inspect,.dialog,.launch-menu) .library-window {height:100%}
  :is(.inspect,.dialog,.launch-menu) .console-window {visibility:hidden}
  .prompt {font-size:13px;min-height:38px;margin:5px 9px 9px;padding:9px}
@@ -93,11 +93,6 @@ main.mac-host { --top:42px; --bottom:70px }
  .mac-host .mac-menu .mac-app-menus {display:none}
  .mac-host .mac-menu .mac-menu-left {gap:8px}
  .host-taskbar .task-icons {gap:10px}
-}
-@media(max-width:626px) {
- .show .workarea {--library-height:79px}
-}
-@media(max-width:900px),(max-height:570px) {
  .host-choice {left:8px}
  .host-choice,.shortcuts {bottom:53px}
  .host-choice button {padding:0 clamp(3px,calc(10vw - 29px),7px)}
