@@ -3,6 +3,7 @@
     const host = $('.host-desktop'), frame = $('#app');
     const download = $('#download');
     const working = $('.codex-working'), prompt = $('.prompt span');
+    const exporting = window.frameElement?.hasAttribute('data-export-mac');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const term = new Terminal({
         fontFamily: '"Cascadia Mono", Menlo, Consolas, monospace',
@@ -22,13 +23,14 @@
         term.resize(Math.max(2,Math.floor(cols)), Math.max(2,Math.floor(rows)));
     }).observe($('.transcript'));
     function line(text,color='0') {
-        while (text.length > term.cols) {
-            const split=text.lastIndexOf(' ',term.cols);
+        const columns = exporting ? Math.min(term.cols,42) : term.cols;
+        while (text.length > columns) {
+            const split=text.lastIndexOf(' ',columns);
             if (split<=0) break;
             term.writeln('\x1b['+color+'m'+text.slice(0,split)+'\x1b[0m');
             text=text.slice(split+1);
         }
-        term.writeln('\x1b['+color+'m'+text+'\x1b[0m');
+        term.writeln('\x1b['+color+'m'+text+'\x1b[0m',exporting ? () => term.scrollToBottom() : undefined);
     }
     const hostChoices = document.querySelectorAll('[data-host-choice]');
     for (const button of hostChoices) {
@@ -43,6 +45,11 @@
             button.setAttribute('aria-pressed', String((button.dataset.hostChoice === 'mac') === mac));
         }
         host.className = 'host-desktop' + (mac ? ' mac-host' : '');
+        if (exporting) {
+            $('.shortcuts').remove();
+            $('.host-choice').remove();
+            host.style.setProperty('--side','14px');
+        }
         hostDesktop(mac);
         MacDesktop.setMenu($('.mac-host-background'), 'Terminal');
         working.textContent = '';
@@ -128,7 +135,7 @@
                     if (signal.aborted) return reject(stopped);
                     if (!document.hidden && !host.classList.contains('paused')) {
                         elapsed += Math.min(80, Math.max(0,now - last));
-                        const t = reduce.matches ? 1 : Math.min(1, elapsed / duration);
+                        const t = !exporting && reduce.matches ? 1 : Math.min(1, elapsed / duration);
                         paint(t*t*(3-2*t));
                         if (t === 1) return resolve();
                     }
@@ -295,7 +302,8 @@
                 }
                 find('#grid-launch').addEventListener('toggle',panelsChanged,{signal});
                 send('fullState',{vms:[],hostInfo:hostInfo(),templates:[],adapters:[]});
-                run(story());
+                if (exporting) window.demo.play = story;
+                else run(story());
             } else if (action==='getDiskSpace') {
                 send('diskSpace',{...data,freeGb:512});
             } else if (action==='gridMonitors') {
@@ -311,14 +319,21 @@
                 host.classList.remove('show','inspect');
             }
         }
-        async function task(vm,index,build) {
+        async function task(vm,index,build,overlay) {
             const scene=await guests.get(vm.id);
             const label={windows:'Windows 11',ubuntu:'Ubuntu',mac:'macOS'}[vm.os];
             const progress=step=>line('  Agent '+(index+1)+' · '+label+' · '+step,'36');
             await wait(200+index*210);
             line('  '+vm.name+' ← dist/index.html','90');
             const agent=cursor(scene,'Agent '+(index+1),.37+index*.12,.45);
-            scene.classList.add('computer-use-active');
+            if (overlay) {
+                scene.append(overlay.content.cloneNode(true));
+                scene.querySelector('#identity').textContent='Codex has control of the mouse and keyboard.';
+                scene.querySelector('#purpose').textContent='Testing Orbit Studio on '+label;
+                agent.node.querySelector('svg').replaceWith(scene.querySelector('#agent-pointer'));
+            } else {
+                scene.classList.add('computer-use-active');
+            }
             const panel=scene.ownerDocument.createElement('div');
             panel.className='agent-sample-app design-sample';
             panel.innerHTML='<div class="agent-sample-title">Orbit Studio</div>';
@@ -354,6 +369,7 @@
             await wait(420);
             const rotated=flags.cameraYaw!==yaw;
             const passed=coral && divided && rotated && flags.tool==='orbit' && flags.orbit==='passed';
+            if (overlay) scene.querySelector('#menu').remove();
             agent.node.style.opacity=0;
             scene.classList.remove('computer-use-active');
             return {label,passed,scene:[get('#material-name').textContent,faces.textContent,flags.cameraYaw,flags.cameraPitch].join('|')};
@@ -369,7 +385,7 @@
             working.textContent='• Working';
             await wait(520);
         }
-        async function story() {
+        async function story(overlay) {
             await wait(520);
             await ask('Hey, build my new project, Orbit Studio. I need to know if materials, subdivision and orbit work the same on '+platforms+'. Use App Sandbox Swarm Manager via MCP to test the same build in parallel, one agent per VM. Let me know what you find.',6200);
             line('• I’ll build once and run the same checks on each OS.','36');
@@ -406,7 +422,7 @@
             line('• Deploy the same build to each VM over SSH','1');
             await wait(1020);
             working.textContent='• Running computer-use QA in parallel';
-            const results=await Promise.all(machines.map((vm,i)=>task(vm,i,build.html)));
+            const results=await Promise.all(machines.map((vm,i)=>task(vm,i,build.html,overlay)));
             const match=results.every(result=>result.scene===results[0].scene);
             const passed=match && results.every(result=>result.passed);
             await wait(1100);
@@ -442,6 +458,7 @@
             host.classList.add('done');
             lead.node.remove();
             host.dataset.results=results.map(result=>result.passed && match).join(',');
+            return passed;
         }
         delete host.dataset.results;
         return {mac,receive,destroy() {
@@ -451,5 +468,5 @@
             lead.node.remove();
         }};
     }
-    launch(detectPreviewHost(navigator).mode==='mac');
+    launch(exporting || detectPreviewHost(navigator).mode==='mac');
 })();
