@@ -23,9 +23,9 @@
   for(const entry of entries){
    if(!entry.isIntersecting)continue
    observer.unobserve(entry.target)
-   if(entry.target===stage)frame.src='/motion/pulse/?v=27'
+   if(entry.target===stage)frame.src='/motion/pulse/?v=29'
    else if(entry.target===secondary){
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)replay.src='/motion/pulse/?v=27&display=second'
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)replay.src='/motion/pulse/?v=29&display=second'
    }else {
     window.loadGuestArtwork()
     for(const name of ['mac-desktop.js?v=14','desktops.js?v=14','design-build.js?v=20','local-clocks.js?v=14','app-documents.js?v=14','play.js?v=22'])load(name)
