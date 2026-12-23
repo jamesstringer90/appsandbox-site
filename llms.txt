@@ -1,0 +1,39 @@
+# App Sandbox
+
+> App Sandbox is a free, open-source desktop application for running local, GPU-accelerated virtual machines on Windows 11 and Apple silicon Macs. Use a VM yourself or give your AI agent a separate desktop so it can click, type and test software in the background while you keep using your own computer.
+
+App Sandbox provides the virtual machines and computer controls. You choose the AI client. Swarm Manager shows multiple VM desktops together in one window or on a second display.
+
+## Start here
+
+- [App Sandbox overview](https://appsandbox.io/)
+- [Download App Sandbox](https://appsandbox.io/download/)
+- [Create a GPU-accelerated virtual machine](https://appsandbox.io/get-started/)
+- [Compare host and guest operating systems](https://appsandbox.io/platforms/)
+
+## Computer use and automation
+
+- [Run AI computer use in the background](https://appsandbox.io/computer-use/)
+- [Monitor multiple agent desktops in Swarm Manager](https://appsandbox.io/computer-use/#swarm)
+- [Where ChatGPT Skydive clicks and types when available inside a VM](https://appsandbox.io/computer-use/#paths)
+- [Connect Codex CLI, Claude Code, ChatGPT desktop or GitHub Copilot using MCP](https://appsandbox.io/connect/)
+- [Automate cross-platform app testing and compare builds](https://appsandbox.io/developers/)
+- [Playtest a game in a Windows VM while you keep editing on the host](https://appsandbox.io/gaming/)
+- [Control VMs with MCP, Python or HTTP](https://appsandbox.io/api/)
+
+## GPU support and platforms
+
+- [Share a compatible GPU with a Windows or Ubuntu VM on Windows 11 Home without upgrading to Pro](https://appsandbox.io/windows-11-home/)
+- [Compare Direct3D 11 and 12, Vulkan, OpenGL and Metal support by host and guest](https://appsandbox.io/get-started/#gpu-apis)
+- [Use NVIDIA DLSS in supported games by assigning an RTX GPU to a Windows VM on a Windows PC](https://appsandbox.io/get-started/#dlss)
+- [Run Windows 11 Arm, Ubuntu Arm or macOS on an Apple silicon Mac with macOS 27 or later](https://appsandbox.io/mac/)
+- [Run an Ubuntu desktop VM on a Windows PC or Mac](https://appsandbox.io/ubuntu/)
+
+## Optional
+
+- [All guides](https://appsandbox.io/guides/)
+- [Control the VM viewer and transfer files](https://appsandbox.io/viewer/)
+- [Update App Sandbox and guest components](https://appsandbox.io/upgrade/)
+- [Licensing and third-party components](https://appsandbox.io/license/)
+- [Source code and README](https://github.com/jamesstringer90/appsandbox)
+- [Official releases](https://github.com/jamesstringer90/appsandbox/releases)
