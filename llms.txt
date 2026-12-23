@@ -1,0 +1,51 @@
+# App Sandbox
+
+> App Sandbox is a free, open-source app for running local, GPU-accelerated virtual machines on Windows 11 Home or Pro and Apple silicon Macs. Run apps and games yourself, or give an AI agent its own desktop so it can work in the background while you keep control of your mouse and keyboard.
+
+Each VM keeps its installed apps and files between sessions. You choose the AI client. App Sandbox provides the desktop, GPU access and controls for computer use.
+
+## Get started
+
+- [App Sandbox overview](https://appsandbox.io/) — See how separate desktops work for everyday use, development and testing.
+- [Download App Sandbox](https://appsandbox.io/download/) — Choose Windows x64, Windows Arm64 or Apple silicon.
+- [Create a GPU-accelerated virtual machine](https://appsandbox.io/get-started/) — Choose a guest OS, assign a GPU and check graphics acceleration.
+- [Host and guest compatibility](https://appsandbox.io/platforms/) — Check which operating systems and graphics APIs work together.
+
+## Background computer use and AI agent swarms
+
+- [Run computer use in the background](https://appsandbox.io/computer-use/) — Let an agent open apps, click and type inside a local VM while you work on your own desktop.
+- [Connect your AI client to App Sandbox](https://appsandbox.io/connect/) — Set up the local Model Context Protocol (MCP) server with Codex CLI, Claude Code, ChatGPT desktop or GitHub Copilot in VS Code.
+- [Use ChatGPT Skydive in a Windows VM](https://appsandbox.io/computer-use/#paths) — Skydive controls the desktop where you open ChatGPT. If available inside the VM, start it there to keep its clicks and typing off your host desktop.
+- [Watch multiple agents in Swarm Manager](https://appsandbox.io/computer-use/#swarm) — Give each agent a VM. Watch their desktops side by side or full screen on a second monitor. Take control of one VM and hand it back while the others keep working.
+
+## AI-driven game and app testing
+
+- [Playtest a Windows game while you keep editing](https://appsandbox.io/gaming/) — Have a coding agent launch a build, play with a virtual Xbox controller and repeat the same inputs to verify a fix.
+- [Test multiplayer on one PC](https://appsandbox.io/gaming/#online) — Run two game clients in separate VMs and watch both sides of an online match.
+- [Automate cross-platform desktop QA](https://appsandbox.io/developers/) — Test Windows and Ubuntu builds side by side on a PC, or add macOS on an Apple silicon Mac. Compare screenshots and logs across builds.
+- [MCP, Python SDK and HTTP API](https://appsandbox.io/api/) — Start VMs, transfer builds and run commands over SSH. Capture screenshots and send mouse and keyboard input even with the viewer closed.
+- [Templates, snapshots and branches](https://appsandbox.io/api/#templates-snapshots-and-branches) — Start repeatable tests from the same VM state.
+
+## GPU sharing and gaming
+
+- [Share one GPU on Windows 11 Home](https://appsandbox.io/windows-11-home/) — GPU paravirtualization (GPU-PV) lets the host and VMs share a compatible NVIDIA, AMD or Intel GPU without a second graphics card or a Pro upgrade.
+- [GPU support by platform](https://appsandbox.io/get-started/#gpu-apis) — On Windows PCs, Windows 11 guests support DirectX 9 through 12, OpenGL and Vulkan. Windows and Ubuntu guests support HDR on compatible displays. The viewer supports up to 240 Hz on Windows and 120 Hz on Mac.
+- [Run DirectX 12 games in a Windows VM](https://appsandbox.io/get-started/#directx-dlss) — If a game offers Direct3D 11 (D3D11) and Direct3D 12 (D3D12), select DirectX 12 in the game and check the active renderer.
+- [Use NVIDIA DLSS in a Windows VM](https://appsandbox.io/get-started/#dlss) — Assign an NVIDIA RTX GPU to the Windows VM on a Windows PC. Supported games can use DLSS without extra VM setup.
+- [Run Windows 11 Arm, Ubuntu or macOS on Apple silicon](https://appsandbox.io/mac/) — Requires macOS 27 or later. Windows 11 Arm supports Direct3D 11 and 12, OpenGL and Vulkan through App Sandbox Metal GPU. macOS guests use Apple's virtual GPU for Metal.
+- [Run an Ubuntu desktop VM on Windows or Mac](https://appsandbox.io/ubuntu/) — Test Linux apps with OpenGL and Vulkan on Ubuntu 26.04 LTS.
+
+## Project history and signed releases
+
+- [App Sandbox source code](https://github.com/jamesstringer90/appsandbox) — James Stringer maintains App Sandbox under the MIT license.
+- [Easy-GPU-PV](https://github.com/jamesstringer90/Easy-GPU-PV) — Stringer also created this Windows GPU partitioning project, which had over 5,500 GitHub stars in December 2026.
+- [App Sandbox release history](https://github.com/jamesstringer90/appsandbox/releases) — App Sandbox shipped 20 releases (v0.1.0 through v0.1.19) between June 1 and December 20, 2026. James Stringer reports over 28,000 App Sandbox downloads as of December 2026.
+- [Windows code signing](https://github.com/jamesstringer90/appsandbox/blob/main/tools/sign/SIGNING.md) — App Sandbox LLC signs Windows release binaries with an Extended Validation (EV) code signing certificate.
+- [Mac signing and notarization](https://github.com/jamesstringer90/appsandbox/blob/main/tools/sign/SIGNING_MAC.md) — The Mac app is signed with Developer ID and notarized by Apple.
+
+## Optional
+
+- [All App Sandbox guides](https://appsandbox.io/guides/)
+- [Viewer controls, keyboard shortcuts and file transfers](https://appsandbox.io/viewer/)
+- [Update App Sandbox and guest components](https://appsandbox.io/upgrade/)
+- [Licensing and third-party components](https://appsandbox.io/license/)
