@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, statSync, readdirSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
+
+process.chdir(fileURLToPath(new URL('../', import.meta.url)))
+const read = name => readFileSync(name, 'utf8')
+const required = path => assert.ok(existsSync(path) && statSync(path).isFile(), path)
+const bundles = ['motion/design-build.js','motion/client-guide.js','motion/pulse/scene.js',
+  'motion/game/scene.js','404.html']
+const saved = bundles.map(read)
+await import('../worker/build.mjs')
+for (const [i, path] of bundles.entries()) assert.ok(read(path) === saved[i], 'Stale output ' + path)
+const {default: worker} = await import('../dist/worker.mjs')
+const origin = 'https://appsandbox.io'
+const get = path => worker.fetch(new Request(origin + path))
+const pages = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname)
+assert.equal(new Set(pages).size, 15)
+const checksums = JSON.parse(read('checksums.json'))
+const downloads = JSON.parse(read('worker/packages.json'))
+for (const [path, asset] of Object.entries(downloads)) {
+  const file = path.split('/').pop()
+  if (!file.startsWith('AppSandbox-')) continue
+  assert.deepEqual(checksums[file], {size:asset.size, sha256:asset.sha})
+  for (const page of ['download/', 'desktop/']) {
+    assert.ok(read(page+'index.html').includes('href="' + asset.url + '"'), file)
+    assert.ok((await (await get('/'+page)).text()).includes('href="' + path + '"'), path)
+  }
+}
+for (const url of pages) {
+  const res = await get(url)
+  assert.equal(res.status, 200, url)
+  const html = await res.text()
+  assert.ok(html.includes('rel="canonical" href="' + origin + url + '"'), url)
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+  assert.equal(schema.description, html.match(/<meta name="description" content="([^"]*)"/)[1])
+}
+assert.equal((await get('/missing-page')).status, 404)
+const files = readdirSync('.', {recursive:true,withFileTypes:true}).filter(f =>
+  f.isFile() && !/^(?:\.|dist\/|source\/|worker\/|node_modules\/)/.test(join(f.parentPath, f.name))
+).map(f => f.parentPath + '/' + f.name)
+assert.ok(files.includes('./index.html'))
+for (const file of files) {
+  if (!/\.(html|css)$/.test(file)) continue
+  const content = read(file)
+  const links = file.endsWith('.html') ? /(?:href|src|poster)="([^"]+)"/g : /url\(['"]?([^'")]+)['"]?\)/g
+  for (const [, ref] of content.matchAll(links)) {
+    if (/^(?:#|data:|mailto:|https?:)/i.test(ref)) continue
+    const target = new URL(ref, new URL(file, origin))
+    assert.equal(target.origin, origin, ref)
+    required(target.pathname.slice(1) + (target.pathname.endsWith('/') ? 'index.html' : ''))
+  }
+}
+for (const scene of ['motion/game/', 'gaming/playtest/']) {
+  for (const map of ['tiles','props','monster','sky','gun']) required(scene + map + '.png')
+}
+for (const map of ['wall','desk','keys','tower','monitor','mat','mouse']) required('motion/game/'+map+'.webp')
+const [, vertices, indices] = read('motion/game/graphics.js').match(/const layout=\[(\d+), (\d+)/)
+const unpack = name => gunzipSync(readFileSync('motion/' + name))
+assert.equal(unpack('game/scene.bin').length, vertices*15 + indices*(vertices<65536?2:4))
+assert.ok(unpack('game/bloom.gz').length)
+const parts = JSON.parse(read('motion/pulse/materials/parts.json'))
+let bytes = 0
+for (const [name,n,count] of parts) {
+  if (!['cord','blinds'].includes(name)) required('motion/pulse/materials/'+name+'.webp')
+  bytes += n*20 + count*2
+}
+assert.equal(unpack('pulse/materials/scene.gz').length, bytes)
+for (const mesh of ['pulse.gz','inside.gz']) {
+  const data = unpack('pulse/' + mesh)
+  const offset = 4 + data.readUInt32LE(0)*18
+  assert.ok(offset < data.length)
+  assert.equal((data.length-offset) % (mesh==='pulse.gz'?2:4), 0)
+}
+assert.equal(statSync('motion/pulse/materials/canopy.bin').size % 16, 0)
+assert.equal(JSON.parse(read('motion/pulse/path.json')).cameras[683].length, 16)
+for (const path of ['motion/suzanne-GPL.txt','motion/ATTRIBUTION.txt','motion/xterm-LICENSE.txt',
+  'media/OFL.txt','source/orbit-studio/main.js','licenses/ATTRIBUTION.txt']) required(path)
+console.log('Verified 15 pages, static references, generated scripts, meshes and download metadata.')

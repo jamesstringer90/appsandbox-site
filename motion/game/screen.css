@@ -1,0 +1,289 @@
+.guest-desktop.windows{cursor:url("/assets/cae4ab5163febbce.svg") 3 2,default}
+.guest-taskbar .system-icons svg{width:.85cqw;height:.85cqw}
+.guest-taskbar .system-icons{gap:.5cqw;margin-right:.7cqw}
+.guest-taskbar .tray>span:last-child{font-size:.6cqw}
+.guest-taskbar .tray{right:.7cqw}
+.guest-taskbar .task-search span{font-size:.65cqw}
+.guest-taskbar .task-search{width:11cqw;padding:.35cqw .6cqw;font-size:.75cqw;gap:.4cqw}
+.guest-taskbar .task-icons>.os-vector-icon,.guest-taskbar .win-logo{width:1.3cqw;height:1.3cqw}
+.guest-taskbar .task-icons{transform:none;gap:1.05cqw}
+.guest-taskbar{height:4.45%}
+.guest-desktop .guest-icons>.os-vector-icon{width:2.4cqw;height:2.4cqw;margin-top:1cqw}
+.guest-desktop .guest-icons{top:1cqw;left:.6cqw;font-size:.65cqw;gap:.4cqw}
+.guest-icons .recycle-vector{width:2.2cqw;height:2.7cqw}
+.system-icons svg{width:12px;height:12px}
+.system-icons{display:inline-flex;align-items:center;gap:6px;margin-right:6px}
+.guest-desktop{height:auto;aspect-ratio:16/9}
+.guest-desktop .bloom{height:100%}
+.guest-desktop{height:auto;aspect-ratio:16/9}
+.guest-icons>.os-vector-icon{margin-top:10px}
+.os-vector-icon{display:inline-block;width:25px;height:25px;flex-shrink:0}
+.guest-taskbar .task-icons{transform:scale(.65)}
+.tray{font-size:8px}
+.guest-taskbar .tray span{font-size:7px}
+.guest-taskbar .tray{font-size:8px}
+.guest-taskbar .task-icons{gap:11px;transform:scale(.8)}
+.guest-taskbar{height:30px}
+.tray span{font-size:8px;text-align:right;line-height:1.4}
+.tray{position:absolute;right:12px;display:flex;align-items:center;font-size:10px}
+.task-search span{font-size:9px}
+.task-search{width:100px;background:#fff9;border-radius:15px;padding:5px 9px;font-size:12px;display:flex;gap:7px;align-items:center}
+.task-icons{display:flex;gap:15px;align-items:center}
+.host-taskbar,.guest-taskbar{position:absolute;bottom:0;height:38px;left:0;right:0;background:#eff6f5dc;backdrop-filter:blur(15px);color:#273542;display:flex;align-items:center;justify-content:center;border-top:1px solid #fff8}
+.guest-icons .edge-icon{margin-top:10px}
+.guest-icons{position:absolute;left:10px;top:10px;font-size:8px;color:white;text-shadow:0 1px 2px #000;display:grid;justify-items:center;gap:6px}
+.guest-desktop.windows{background:#a8c7da}
+.guest-desktop{height:calc(100% - 32px);position:relative;overflow:hidden}
+.win-logo{width:17px;height:17px;display:inline-block;background:conic-gradient(from 90deg at 46% 46%,transparent 0 90deg,#139def 90deg);position:relative;flex-shrink:0;background:linear-gradient(90deg,transparent 46%,#1e2023 46% 54%,transparent 54%),linear-gradient(0deg,transparent 46%,#1e2023 46% 54%,transparent 54%),#1ba2f1}
+.host-desktop .host-wallpaper {position:absolute; inset:0; overflow:hidden}
+.host-desktop .host-wallpaper:after {display:none}
+.host-desktop>.host-taskbar {position:absolute;bottom:0;left:0;right:0;z-index:1}
+.host-desktop:not(.mac-host)>.host-taskbar {height:48px;display:flex;align-items:center;justify-content:center;background:#202736ed;color:#eee;backdrop-filter:blur(24px)}
+.host-taskbar .task-icons {gap:20px;transform:none}
+.host-taskbar .tray {right:20px}
+.shell {background:#151619;position:absolute;width:var(--col);overflow:hidden;box-shadow:0 18px 44px #0004,0 2px 6px #0002,0 0 0 1px #0008,inset 0 0 0 1px #ffffff20;border-radius:9px}
+.library-window {top:0;left:0;z-index:1;height:235px;display:flex;flex-direction:column;transition:height .75s var(--ease),width .75s var(--ease),left .75s var(--ease)}
+#app {width:100%;flex:1;min-height:0;display:block;border:none}
+.host-desktop:not(.mac-host) .library-window .caption:after {content:"─　　 □　　 ✕";font:12px system-ui;margin-left:auto}
+.caption {background:#292a2e; height:32px;flex:none;color:#eee;display:flex;gap:6px;align-items:center;position:relative;padding:0 12px;font-weight:550;font-size:12px;border-bottom:1px solid #ffffff0c}
+.caption .glyph {width:18px;height:18px}
+.caption i {display:none}
+.console-window {bottom:0;height:calc(100% - 247px);display:flex;flex-flow:column;background:#0f0f18;transition:height .8s var(--ease),width .8s var(--ease),left .8s var(--ease);left:0}
+.transcript {flex:1;min-height:0;padding:14px 18px 0;overflow:hidden}
+.transcript .xterm {height:100%}
+.transcript .xterm-viewport {overflow:hidden!important}
+.prompt {display:flex;align-items:center;font:14px/1.5 "Cascadia Mono",Menlo,Consolas,monospace;background:#272730;padding:10px 12px;gap:10px;min-height:45px;margin:7px 12px 14px;flex:none}
+.prompt span:after {content:"";display:inline-block;vertical-align:middle;width:7px;height:16px;background:#ddd;animation:codexBlink 1s steps(1) infinite}
+.prompt span:empty:before {content:"Ask Codex to do anything";color:#9495a2}
+.console-window .codex-working {height:24px;font:12px/24px "Cascadia Mono",Menlo,monospace;padding:0 17px;color:#a5a5b2}
+.host-taskbar .task-view-icon {width:24px;height:24px}
+.host-desktop:not(.mac-host)>.host-taskbar .task-search {display:flex;align-items:center;gap:8px;background:#ffffff16;color:#eee;border:1px solid #ffffff20;border-radius:30px;width:174px;height:32px;padding:0 10px}
+.host-taskbar .task-search svg {width:18px;height:18px}
+.host-taskbar .task-search span,.host-taskbar .tray {font:12px system-ui}
+.host-taskbar .task-icons .win-logo {width:23px;height:23px}
+.xterm {
+    cursor: text;
+    position: relative;
+    user-select: none;
+    -ms-user-select: none;
+    -webkit-user-select: none;
+}
+
+.xterm.focus,
+.xterm:focus {
+    outline: none;
+}
+
+.xterm .xterm-helpers {
+    position: absolute;
+    top: 0;
+    z-index: 5;
+}
+
+.xterm .xterm-helper-textarea {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    position: absolute;
+    opacity: 0;
+    left: -9999em;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: -5;
+    white-space: nowrap;
+    overflow: hidden;
+    resize: none;
+}
+
+.xterm .composition-view {
+    background: #000;
+    color: #FFF;
+    display: none;
+    position: absolute;
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.xterm .composition-view.active {
+    display: block;
+}
+
+.xterm .xterm-viewport {
+    background-color: #000;
+    overflow-y: scroll;
+    cursor: default;
+    position: absolute;
+    right: 0;
+    left: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.xterm .xterm-screen {
+    position: relative;
+}
+
+.xterm .xterm-screen canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.xterm .xterm-scroll-area {
+    visibility: hidden;
+}
+
+.xterm-char-measure-element {
+    display: inline-block;
+    visibility: hidden;
+    position: absolute;
+    top: 0;
+    left: -9999em;
+    line-height: normal;
+}
+
+.xterm.enable-mouse-events {
+    cursor: default;
+}
+
+.xterm.xterm-cursor-pointer,
+.xterm .xterm-cursor-pointer {
+    cursor: pointer;
+}
+
+.xterm.column-select.focus {
+    cursor: crosshair;
+}
+
+.xterm .xterm-accessibility:not(.debug),
+.xterm .xterm-message {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    z-index: 10;
+    color: transparent;
+    pointer-events: none;
+}
+
+.xterm .xterm-accessibility-tree:not(.debug) *::selection {
+  color: transparent;
+}
+
+.xterm .xterm-accessibility-tree {
+  user-select: text;
+  white-space: pre;
+}
+
+.xterm .live-region {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.xterm-dim {
+    opacity: 1 !important;
+}
+
+.xterm-underline-1 { text-decoration: underline; }
+.xterm-underline-2 { text-decoration: double underline; }
+.xterm-underline-3 { text-decoration: wavy underline; }
+.xterm-underline-4 { text-decoration: dotted underline; }
+.xterm-underline-5 { text-decoration: dashed underline; }
+
+.xterm-overline {
+    text-decoration: overline;
+}
+
+.xterm-overline.xterm-underline-1 { text-decoration: overline underline; }
+.xterm-overline.xterm-underline-2 { text-decoration: overline double underline; }
+.xterm-overline.xterm-underline-3 { text-decoration: overline wavy underline; }
+.xterm-overline.xterm-underline-4 { text-decoration: overline dotted underline; }
+.xterm-overline.xterm-underline-5 { text-decoration: overline dashed underline; }
+
+.xterm-strikethrough {
+    text-decoration: line-through;
+}
+
+.xterm-screen .xterm-decoration-container .xterm-decoration {
+	z-index: 6;
+	position: absolute;
+}
+
+.xterm-screen .xterm-decoration-container .xterm-decoration.xterm-decoration-top-layer {
+	z-index: 7;
+}
+
+.xterm-decoration-overview-ruler {
+    z-index: 8;
+    position: absolute;
+    top: 0;
+    right: 0;
+    pointer-events: none;
+}
+
+.xterm-decoration-top {
+    z-index: 2;
+    position: relative;
+}
+
+
+.agent-sample-title {flex:none;display:flex;align-items:center;padding:0 9px;margin:0;height:23px;background:#2c2c31;color:#f3f3f6;font:500 11px system-ui;border:0}
+.agent-sample-title:after {content:"−　　 □　　 ×";margin-left:auto}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f0f2f8;--sub:#9ca5b6;--mint:#6ef0c7;--line:#2a303b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#0b0d12;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+
+html,body,#scene{width:100%;height:100%;overflow:hidden;margin:0}
+#scene{position:relative;isolation:isolate;user-select:none}
+#render,#stage{position:absolute;width:100%;height:100%;inset:0}
+#stage{pointer-events:none}
+/* The site shells keep the same local Windows desktop coordinate system. */
+.screen{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;overflow:hidden;isolation:isolate;font-family:"Segoe UI",system-ui,sans-serif;container-type:inline-size}
+.screen [hidden]{display:none!important}.screen .host-wallpaper{background-size:cover}
+.screen #desktop .host-taskbar{background:#202736ed;color:white;height:48px}.screen #desktop .task-icons{transform:none;gap:20px}.screen #desktop .task-search{display:flex;background:#ffffff20}.screen #desktop .task-search svg{width:18px;height:18px}.screen .host-taskbar .task-icons>svg{width:26px;height:26px}.screen .task-search{width:172px}.screen .tray .system-icons{display:flex;align-items:center;gap:10px;margin-right:14px}.screen .system-icons svg{width:17px;height:17px}.screen .tray>span:last-child{font:12px/1.2 system-ui}
+.screen .library-window{width:1210px;left:115px;height:722px;top:20px;transition:none}
+.screen .console-window{left:106px;top:72px;width:1228px;height:608px;transition:none}
+.screen .caption{height:39px;font-size:16px;padding:0 18px;gap:10px}
+.screen .caption:after{content:"─　　 □　　 ✕";font:14px system-ui;margin-left:auto}
+.screen .caption svg{width:21px;height:21px}
+.screen .transcript{padding:25px 28px 0}
+.screen .prompt{font:25px/1.38 "Cascadia Mono",Consolas,monospace;align-items:baseline;padding:12px 17px;margin:7px 24px 22px}
+.screen .prompt span:after{height:24px}
+.screen .codex-working{font-size:19px;padding:0 28px;height:35px}
+#desktop{position:absolute;inset:0}
+#vm{position:absolute;overflow:hidden;z-index:5;container-type:inline-size;background-size:cover}
+#vm .shortcut{position:relative;margin-top:12px;line-height:0}
+#vm .shortcut:after{content:'↗';position:absolute;left:-2px;bottom:-1px;width:13px;height:13px;line-height:13px;border-radius:2px;background:#fff;color:#1769a7;font-size:14px;font-weight:900;text-shadow:none}
+#vm .guest-icons>span{line-height:14px;text-shadow:0 1px 2px #000,0 0 3px #000}
+#gameTitle img{width:19px;height:19px;margin-right:7px}
+#gamePin{border-radius:5px;background:#ffffff16;position:relative;line-height:0;padding:5px}
+#gamePin img{width:23px;height:23px}
+#gamePin:after{content:'';position:absolute;bottom:-1px;left:8px;width:17px;height:3px;border-radius:4px;background:#68ceff}
+#gameTitle{position:absolute;top:12px;height:31px;font-size:16px;padding:0 13px;font-weight:500;border-radius:7px 7px 0 0;box-shadow:0 0 12px #0005}
+#vm .guest-icons{top:22px;left:10px;width:75px;font-size:12px;text-align:center}
+#vm .guest-icons svg{width:34px;height:34px}
+#vm .guest-taskbar{height:39px;background:#202736ed;color:white;justify-content:center}
+#vm .task-icons{display:flex;align-items:center;gap:18px;transform:none}
+#vm .task-icons>svg{width:22px;height:22px}#vm .task-search{background:#ffffff20;width:149px}#vm .task-search svg{width:14px;height:14px}
+#pointer{position:absolute;inset:0 auto auto 0;z-index:14}#pointer svg{width:26px;height:33px}#pointer{transform-origin:0 0;filter:drop-shadow(1px 2px 2px #000a)}#profile{position:absolute;top:13px;left:28px;z-index:4;width:1384px;height:736px;border-radius:10px;box-shadow:0 8px 36px #03071399}
+
+#lesson{position:absolute;left:0;top:0;width:1440px;height:762px;z-index:3}
+#profile{z-index:12}
+#codex .console-window{z-index:9}
+#left .library-window,#vm{transform-origin:0 0}
+#rail .console-window{left:1081px;width:347px;height:720px;top:20px;z-index:8}
+#rail .transcript{padding:17px 13px 0}
+#rail .caption{font-size:15px;height:37px;padding:0 12px}
+#rail .prompt{margin:4px 12px 13px;padding:7px;font-size:16px}
+#rail .codex-working{padding:3px 14px;font-size:15px}
+.screen{contain:paint;clip-path:inset(0)}
+#right>.host-taskbar{backdrop-filter:none}
+@media(max-width:680px){
+ #codex .prompt{font-size:39px;line-height:1.18}
+ #codex .prompt span:after{height:34px}
+}

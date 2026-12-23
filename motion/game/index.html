@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Background playtesting in a Windows VM | App Sandbox</title>
+<link rel="preload" href="scene.bin" as="fetch" crossorigin>
+<link rel="preload" href="bloom.gz" as="fetch" crossorigin>
+<link rel="stylesheet" href="screen.css">
+<script defer src="../xterm.js"></script>
+<script defer src="../app-documents.js"></script>
+<script defer src="scene.js?v=3"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+  <defs>
+
+    <linearGradient id="woodTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <linearGradient id="woodFrontLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+
+    <linearGradient id="woodFrontRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309" />
+      <stop offset="100%" stop-color="#92400E" />
+    </linearGradient>
+
+    <linearGradient id="woodInside" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F" />
+      <stop offset="100%" stop-color="#451A03" />
+    </linearGradient>
+
+
+    <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#FACC15" />
+    </linearGradient>
+
+
+    <linearGradient id="app1Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <linearGradient id="app1Left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="app1Right" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+
+  <rect width="512" height="512" fill="transparent" />
+
+
+  <g transform="translate(0, 30)">
+
+
+    <ellipse cx="256" cy="400" rx="220" ry="30" fill="rgba(0,0,0,0.15)" filter="blur(4px)" />
+
+
+
+
+
+    <g stroke-linejoin="round" stroke-linecap="round">
+
+
+      <polygon points="256,120 48,224 88,224 256,140" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+      <polygon points="256,120 464,224 424,224 256,140" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+
+
+      <polygon points="256,140 88,224 88,248 256,164" fill="url(#woodInside)" stroke="url(#woodInside)" stroke-width="8" />
+      <polygon points="256,140 424,224 424,248 256,164" fill="#692b0a" stroke="#692b0a" stroke-width="8" />
+
+
+      <polygon points="256,164 424,248 256,332 88,248" fill="url(#sandGrad)" stroke="url(#sandGrad)" stroke-width="8" />
+
+    </g>
+
+
+
+
+
+    <g fill="#A16207" opacity="0.5">
+      <circle cx="256" cy="200" r="3" />
+      <circle cx="200" cy="230" r="2.5" />
+      <circle cx="320" cy="220" r="2" />
+      <circle cx="150" cy="235" r="2.5" />
+      <circle cx="380" cy="235" r="2" />
+      <circle cx="256" cy="280" r="3" />
+      <circle cx="220" cy="270" r="2.5" />
+      <circle cx="300" cy="270" r="2.5" />
+      <circle cx="170" cy="250" r="2" />
+      <circle cx="350" cy="250" r="2" />
+    </g>
+
+
+
+
+
+    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+
+
+
+      <g transform="translate(135, 135) scale(1.5)">
+        <g stroke="#1D4ED8">
+
+          <polygon points="0,0 48,24 64,16 16,-8" fill="url(#app1Top)" />
+
+          <polygon points="48,88 64,80 64,16 48,24" fill="url(#app1Right)" />
+
+          <polygon points="0,64 48,88 48,24 0,0" fill="url(#app1Left)" />
+        </g>
+
+
+        <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
+
+          <rect x="4" y="4" width="40" height="56" rx="4" fill="#FFFFFF" stroke="none" />
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none" />
+
+          <circle cx="10" cy="10" r="2.5" fill="#EF4444" stroke="none" />
+          <circle cx="17" cy="10" r="2.5" fill="#FACC15" stroke="none" />
+          <circle cx="24" cy="10" r="2.5" fill="#22C55E" stroke="none" />
+
+          <rect x="10" y="24" width="24" height="6" rx="3" fill="#E2E8F0" stroke="none" />
+          <rect x="10" y="34" width="14" height="6" rx="3" fill="#E2E8F0" stroke="none" />
+          <rect x="10" y="44" width="20" height="6" rx="3" fill="#E2E8F0" stroke="none" />
+        </g>
+      </g>
+
+
+
+
+      <g transform="translate(290, 170) scale(1.5)">
+        <g stroke="#047857">
+
+          <polygon points="-16,-8 0,0 48,-24 32,-32" fill="url(#app2Top)" />
+
+          <polygon points="-16,56 0,64 0,0 -16,-8" fill="url(#app2Left)" />
+
+          <polygon points="0,64 48,40 48,-24 0,0" fill="url(#app2Right)" />
+        </g>
+
+
+        <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
+
+          <rect x="4" y="4" width="40" height="56" rx="4" fill="#064E3B" stroke="none" />
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none" />
+          <circle cx="38" cy="10" r="2.5" fill="#10B981" stroke="none" />
+
+          <path d="M 10,24 L 14,28 L 10,32" stroke="#34D399" stroke-width="2.5" fill="none" />
+          <rect x="18" y="28" width="6" height="4" fill="#34D399" stroke="none" />
+
+          <circle cx="14" cy="46" r="3" fill="#10B981" stroke="none" />
+          <circle cx="24" cy="46" r="3" fill="#10B981" stroke="none" />
+          <line x1="17" y1="46" x2="21" y2="46" stroke="#10B981" stroke-width="1.5" />
+        </g>
+      </g>
+
+    </g>
+
+
+
+
+
+
+    <g fill="#FDE047">
+      <ellipse cx="145" cy="238" rx="22" ry="11" />
+      <ellipse cx="176" cy="254" rx="28" ry="14" />
+      <ellipse cx="207" cy="268" rx="30" ry="15" />
+      <ellipse cx="231" cy="257" rx="20" ry="10" />
+    </g>
+
+
+    <g fill="#FDE047">
+      <ellipse cx="266" cy="256" rx="20" ry="10" />
+      <ellipse cx="290" cy="268" rx="30" ry="15" />
+      <ellipse cx="326" cy="250" rx="28" ry="14" />
+      <ellipse cx="362" cy="232" rx="22" ry="11" />
+    </g>
+
+
+
+
+
+    <g stroke-linejoin="round" stroke-linecap="round">
+
+
+      <polygon points="48,224 256,328 256,308 88,224" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+      <polygon points="464,224 256,328 256,308 424,224" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+
+
+      <polygon points="48,224 256,328 256,392 48,288" fill="url(#woodFrontLeft)" stroke="url(#woodFrontLeft)" stroke-width="8" />
+
+
+      <polygon points="256,328 464,224 464,288 256,392" fill="url(#woodFrontRight)" stroke="url(#woodFrontRight)" stroke-width="8" />
+
+    </g>
+
+  </g>
+</symbol></defs></svg>
+<div id="scene">
+<canvas id="render" aria-label="WebGL gaming desk with a Windows VM on the left and Godot, Discord and YouTube on the right"></canvas>
+<div id="stage" aria-hidden="true" inert>
+<div id="left" class="screen host-desktop"><div id="desktop"><div class="host-wallpaper"></div><div class="host-taskbar"></div><section class="library-window shell">
+      <div class="caption"><i></i><svg class="glyph" aria-hidden="true" viewBox="0 0 512 512"><use href="#asbmark"/></svg>App Sandbox</div>
+      <iframe title="App Sandbox VM list and Swarm Manager" id="app"></iframe>
+    </section>
+    </div><div id="vm" class="guest-desktop windows" hidden><div id="gameTitle" class="agent-sample-title" hidden>Hell Owes Me</div></div>
+<div id="codex"><section class="console-window shell" aria-label="Codex terminal">
+      <div class="caption"><i></i><span>Windows PowerShell</span></div>
+      <div class="transcript"></div>
+      <div class="codex-working" role="status"></div>
+      <div class="prompt"><b>›</b><span></span></div>
+    </section>
+</div>
+<div id="rail" hidden><section class="console-window shell" aria-label="Codex terminal">
+      <div class="caption"><i></i><span>Windows PowerShell</span></div>
+      <div class="transcript"></div>
+      <div class="codex-working" role="status"></div>
+      <div class="prompt"><b>›</b><span></span></div>
+    </section>
+</div>
+
+</div>
+<div id="right" class="screen host-desktop"><div class="host-wallpaper"></div><div class="host-taskbar"></div><canvas id="lesson" width="1440" height="762"></canvas><div id="pointer" hidden></div></div>
+</div></div></body></html>

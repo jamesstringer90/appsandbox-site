@@ -58,3 +58,15 @@ html,body,.guest-desktop {margin:0;overflow:hidden;width:100%;height:100%;aspect
 .guest-desktop.windows .task-search svg {width:clamp(8px,2cqw,15px);height:clamp(8px,2cqw,15px);flex:none}
 .guest-desktop.windows .task-search span,.guest-desktop.windows .tray {font:clamp(6px,1.25cqw,10px) system-ui}
 @media(max-width:550px){.guest-desktop.windows .guest-taskbar .task-search {display:none}}
+
+/* The shell shares the guest OS window frame with Orbit Studio. */
+.guest-desktop .rust-window{background:#101119;color:#f4f4fa;justify-content:flex-start}
+.ubuntu .rust-window{background:#2c0921}
+.mac .rust-window{background:#17181bef}
+.rust-output{font:clamp(7px,min(3.8vw,9vh),17px)/1.55 "Cascadia Mono",Menlo,Consolas,monospace;letter-spacing:0;text-align:left;overflow:hidden;min-height:0;margin:min(3vw,4vh);white-space:pre-wrap;overflow-wrap:anywhere}
+.rust-output b{color:#70e5a7;font-weight:600}
+.rust-output .rust-cmd b{color:#8accff}
+.rust-output .rust-bar{color:#70e5a7}
+.rust-output .rust-cmd:last-child:after{content:"";display:inline-block;background:#ddd;width:.48em;height:1em;vertical-align:-.16em;animation:rust-blink .8s step-end infinite}
+@keyframes rust-blink{50%{opacity:0}}
+@media(max-width:240px){.rust-window .agent-sample-title{font-size:8px}.windows .rust-window .agent-sample-title:after{content:"×"}}

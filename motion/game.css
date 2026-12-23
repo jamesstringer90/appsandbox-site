@@ -1,0 +1,36 @@
+.game-development>header{border-bottom:0}
+.game-development .dashboard{
+ --action:clamp(50vw,calc(100svh - 225px),56.25vw);
+ --overlap:min(142px,14.625vw)
+}
+.game-development .game-stage{background:linear-gradient(135deg,#ecebff,#c6c9ff 45%,#c0e0ff)}
+.game-stage img{object-fit:contain;object-position:center;background:#f2f6fc}
+.game-development .game-stage:after{background:linear-gradient(#fff 0%,#fcfdfffc 45%,#f8fafff7 59%,#f5f7ff7d 83%,transparent)}
+@media(max-width:680px){
+ .game-development .dashboard{--action:73vw;--overlap:15vw}
+ .game-development .dashboard .opening{padding-bottom:22px}
+ .game-development .dashboard .opening h1 span{display:block}
+}
+
+.game-benefits{padding-block:clamp(36px,5vw,72px)}
+.game-benefits p{color:var(--muted);line-height:1.62;text-wrap:pretty}
+.game-benefits p+p{margin-top:12px}
+.game-benefits p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.game-story,.game-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(36px,6vw,86px)}
+.game-story{align-items:center;margin-bottom:clamp(32px,4vw,56px)}
+.game-story h2{font-size:clamp(2rem,3.2vw,2.88rem);text-wrap:balance;margin-bottom:16px}
+.game-story p{font-size:1.08rem}
+.game-story .snippet{margin:0;min-width:0}
+.game-story pre{white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.55 ui-monospace,Consolas,monospace;padding:19px 21px 22px}
+.game-features section,.game-close{border-top:1px solid var(--line);padding-block:clamp(26px,3vw,42px)}
+.game-features h2,.game-close h2{font-size:clamp(1.4rem,2.1vw,1.85rem);margin-bottom:12px;text-wrap:balance;line-height:1.15}
+.game-close{display:flex;align-items:center;justify-content:space-between;gap:26px;padding-bottom:0}
+.game-links{display:flex;flex-wrap:wrap;gap:8px 25px;color:var(--blue);font-weight:700}
+.game-links a{text-decoration:underline;text-underline-offset:4px}
+.game-close .button{flex-shrink:0}
+@media(max-width:850px){
+ .game-story,.game-features{grid-template-columns:1fr}
+ .game-story{row-gap:24px}
+ .game-close{align-items:flex-start;flex-direction:column}
+ .game-story p{font-size:1rem}
+}

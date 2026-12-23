@@ -22,8 +22,10 @@ Windows Terminal icon: exact vector from https://github.com/microsoft/terminal/b
 
 Ubuntu Resolute Raccoon mascot: Canonical Ltd. Exact vector source https://www.omgubuntu.co.uk/wp-content/uploads/2026/02/ubuntu-mascot-dark.svg ; marks remain Canonical property. A permissive redistribution license for this mascot source has not been verified.
 
-Suzanne mesh geometry: Blender Authors, GPL-2.0-or-later. Derived from https://github.com/blender/blender/blob/main/source/blender/bmesh/operators/bmo_primitive.cc (monkeyv/monkeyf arrays). Geometry and corresponding readable source are included in scripts/design-build.js; full GPL text is in suzanne-GPL.txt.
+Suzanne mesh geometry: Blender Authors, GPL-2.0-or-later. Derived from https://github.com/blender/blender/blob/main/source/blender/bmesh/operators/bmo_primitive.cc (monkeyv/monkeyf arrays). Geometry and corresponding readable source are included in motion/design-build.js; full GPL text is in suzanne-GPL.txt.
 
-Ubuntu Regular and Ubuntu Medium: Copyright 2011 Canonical Ltd. Ubuntu Font Licence 1.0; see ubuntu-font.txt.
+The Orbit Studio module is distributed under GPL-2.0-or-later. Its editable source files are in source/orbit-studio/. The build script source/build.mjs embeds these files in motion/design-build.js. The modification notice and license are also available in motion/ATTRIBUTION.txt and motion/suzanne-GPL.txt.
 
-Suzanne corresponding editable source: source/orbit-studio/main.js, style.css and body.html. Regenerate scripts/design-build.js with node source/build-orbit.mjs; no package dependencies are required. The combined Orbit Studio module and its source are distributed under GPL-2.0-or-later. This does not resolve legal questions about the scope of a combined derivative work.
+Inter Regular and Bold: Copyright 2020 The Inter Project Authors. SIL Open Font License 1.1, see ../media/OFL.txt.
+
+xterm.js: MIT license, see xterm.txt and ../motion/xterm-LICENSE.txt.

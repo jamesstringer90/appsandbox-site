@@ -1,0 +1,60 @@
+/* SPDX-FileCopyrightText: 2023 Blender Authors
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * Suzanne geometry adapted from Blender source/blender/bmesh/operators/bmo_primitive.cc
+ * (monkeyv/monkeyf arrays). Modified for this website: geometry converted to JavaScript
+ * arrays; subdivision, normals, WebGL/software rendering and interactive controls integrated.
+ * Modification notice recorded 2026-11-06. Distributed without warranty.
+ * See licenses/suzanne-GPL.txt and licenses/ATTRIBUTION.txt.
+ */
+window.DesignProject={script:/* main.js */,css:/* style.css */,markup:/* body.html */,build:function() {
+        
+        const html = '<!doctype html><html><head><meta charset="utf-8"><style>' + this.css + "</style></head><bo" + "dy>" + this.markup + "<script>" + this.script + "<\/script></body></html>";
+        return {html};
+    }};
+
+// Animate a native build inside each guest using the same clock as the rest of the scene.
+DesignProject.showRustBuild = async function(scene, os, animate, onLaunch) {
+    const windows = os === 'windows';
+    const shell = windows ? 'PowerShell' : 'Terminal';
+    const prefix = windows ? 'PS> ' : os === 'mac' ? '% ' : '$ ';
+    const binary = windows ? '.\\target\\release\\orbit-studio.exe' : './target/release/orbit-studio';
+    const panel = scene.ownerDocument.createElement('div');
+    panel.className = 'agent-sample-app rust-window';
+    panel.innerHTML = '<div class="agent-sample-title"></div><div class="rust-output"></div>';
+    panel.firstElementChild.textContent = shell + '  —  orbit-studio';
+    const output = panel.lastElementChild;
+    scene.append(panel);
+    MacDesktop.setMenu(scene, 'Terminal');
+    function row(title, value = '', style = '') {
+        const item = scene.ownerDocument.createElement('div');
+        item.innerHTML = '<b></b><span></span>';
+        item.className = style;
+        item.firstElementChild.textContent = title;
+        item.lastElementChild.textContent = value;
+        output.append(item);
+        output.scrollTop = output.scrollHeight;
+        return item;
+    }
+    try {
+        const command = row(prefix, '', 'rust-cmd');
+        await animate(680, t => {
+            const text = 'cargo build --release';
+            command.lastElementChild.textContent = text.slice(0, Math.ceil(t*text.length));
+        });
+        await animate(340);
+        row('Compiling ', 'orbit-studio');
+        const bar = row('Building ', '', 'rust-bar');
+        await animate(1810, t => {
+            const n = Math.round(t*15);
+            bar.lastElementChild.textContent = '[' + '='.repeat(n) + '>' + ' '.repeat(15-n) + ']';
+        });
+        bar.remove();
+        row('Finished ', '`release` profile [optimized]');
+        await animate(550);
+        onLaunch(binary);
+        row(prefix, binary, 'rust-cmd');
+        await animate(1460);
+    } finally {
+        panel.remove();
+    }
+};

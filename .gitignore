@@ -3,3 +3,8 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+*.blend
+*.blend[0-9]*
+*.blend.gz
+/dist/

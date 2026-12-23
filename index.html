@@ -1,74 +1,272 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>App Sandbox · Interactive desktop</title>
-<meta name="description" content="Watch your AI agents test one build across Windows, Ubuntu and macOS in App Sandbox Swarm Manager. Explore the desktop demo and download App Sandbox for Mac or Windows.">
-<link rel="icon" href="assets/1bd6d68bc7bcb9cb.svg">
-<link rel="stylesheet" href="styles/site.css">
-<link rel="stylesheet" href="styles/mac-desktop.css">
-<link rel="stylesheet" href="styles/xterm.css">
-<link rel="stylesheet" href="styles/agent-demo.css">
-<link rel="stylesheet" href="styles/swarm.css">
-</head>
-<body>
-<main class="host-desktop" aria-label="App Sandbox interactive preview">
-  <div class="host-wallpaper"></div>
-  <nav class="shortcuts" aria-label="Desktop">
-    <a aria-label="Download App Sandbox" href="#download" aria-haspopup="dialog"><img src="assets/1bd6d68bc7bcb9cb.svg" alt="">Download<br>App Sandbox</a>
-    <a aria-label="App Sandbox on GitHub" href="https://github.com/jamesstringer90/appsandbox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.49 11.49 0 0 1 6 0c2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>App Sandbox<br>on GitHub</a>
-  </nav>
-  <section class="workarea">
-    <section class="library-window shell">
-      <div class="caption"><i></i><img src="assets/1bd6d68bc7bcb9cb.svg" alt="">App Sandbox</div>
-      <iframe title="App Sandbox VM list and Swarm Manager" id="app"></iframe>
-    </section>
-    <section class="console-window shell" aria-label="Codex demonstration">
-      <div class="caption"><i></i><span>Build and test Orbit Studio</span></div>
-      <div class="transcript"></div>
-      <div class="codex-working" role="status"></div>
-      <div class="prompt"><b>›</b><span></span></div>
-    </section>
-  </section>
-  <div class="host-taskbar"></div>
-  <div class="host-choice" role="group" aria-label="Host computer">
-    <button data-host-choice="windows">
-      <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"/></svg>
-      I’m on a PC
-    </button>
-    <button data-host-choice="mac">
-      <svg aria-hidden="true" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z"/></svg>
-      I’m on a Mac
-    </button>
-  </div>
-</main>
-<dialog id="download" aria-labelledby="download-title" aria-describedby="download-description">
-  <form method="dialog">
-    <h1 id="download-title">Download App Sandbox</h1>
-    <p id="download-description">Select the package for your host computer.</p>
-    <table class="download-table"><thead><tr><th>Operating system</th><th>Architecture</th><th aria-label="Package"></th></tr></thead>
-      <tbody>
-        <tr><td>Windows</td><td>Intel / AMD · x64</td><td><a aria-label="Download Windows x64" data-download="win-x64" href="https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-win-x64.zip">Download</a></td></tr>
-        <tr><td>Windows</td><td>ARM64</td><td><a aria-label="Download Windows ARM64" data-download="win-arm64" href="https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-win-arm64.zip">Download</a></td></tr>
-        <tr><td>macOS</td><td>Apple silicon · ARM64</td><td><a aria-label="Download macOS Apple silicon" data-download="mac-arm64" href="https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-mac-arm64.zip">Download</a></td></tr>
-      </tbody>
-    </table>
-    <div class="download-actions">
-      <a href="https://github.com/jamesstringer90/appsandbox/releases/latest" data-release-label>Latest release</a>
-      <button autofocus>Close</button>
-    </div>
-  </form>
-</dialog>
-<script src="scripts/latest-release.js"></script>
-<script src="scripts/host-detection.js"></script>
-<script src="scripts/desktop-art.js"></script>
-<script src="scripts/mac-desktop.js?v=dfa7b4d611"></script>
-<script src="scripts/desktops.js"></script>
-<script src="scripts/xterm.js"></script>
-<script src="scripts/design-build.js?v=694165d8cd"></script>
-<script src="scripts/app-documents.js?v=1b98974fa5"></script>
-<script src="scripts/swarm.js?v=805da06510"></script>
-<script src="scripts/local-clocks.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App Sandbox | Give AI agents their own computer</title><meta name="description" content="Give AI agents their own GPU-accelerated virtual machines on your PC or Mac. Run computer use tasks in the background while you keep working."><link rel="canonical" href="https://appsandbox.io/"><meta property="og:type" content="website"><meta property="og:url" content="https://appsandbox.io/"><meta property="og:title" content="App Sandbox | Give AI agents their own computer"><meta property="og:description" content="Give AI agents their own GPU-accelerated virtual machines on your PC or Mac. Run computer use tasks in the background while you keep working."><meta property="og:image" content="https://appsandbox.io/media/app-sandbox-list.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/1bd6d68bc7bcb9cb.svg"><link rel="preload" href="/media/700Bold.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design.css?v=28"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "App Sandbox", "url": "https://appsandbox.io/", "description": "Give AI agents their own GPU-accelerated virtual machines on your PC or Mac. Run computer use tasks in the background while you keep working.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "App Sandbox", "url": "https://appsandbox.io/"}, "applicationCategory": "DeveloperApplication", "operatingSystem": ["Windows 11 Home", "Windows 11 Pro", "macOS 27 or newer on Apple silicon"], "softwareVersion": "0.1.19", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://appsandbox.io/license/", "downloadUrl": "https://appsandbox.io/download/", "author": {"@type": "Person", "name": "James Stringer"}, "screenshot": "https://appsandbox.io/media/app-sandbox-list.png"}</script><script defer src="/design.js?v=29"></script><link rel="stylesheet" href="/motion/experience.css?v=28"><script defer src="/motion/desktop-art.js?v=14"></script><script defer src="/motion/desktops.js?v=14"></script><script defer src="/motion/design-build.js?v=20"></script><script defer src="/motion/app-documents.js?v=14"></script><script defer src="/motion/play.js?v=28"></script></head><body class="home"><a class="skip" href="#main">Skip to content</a><svg class="assetdefs" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+  <defs>
+
+    <linearGradient id="woodTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <linearGradient id="woodFrontLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+
+    <linearGradient id="woodFrontRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309" />
+      <stop offset="100%" stop-color="#92400E" />
+    </linearGradient>
+
+    <linearGradient id="woodInside" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F" />
+      <stop offset="100%" stop-color="#451A03" />
+    </linearGradient>
+
+
+    <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#FACC15" />
+    </linearGradient>
+
+
+    <linearGradient id="app1Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <linearGradient id="app1Left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="app1Right" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+
+  <rect width="512" height="512" fill="transparent" />
+
+
+  <g transform="translate(0, 30)">
+
+
+    <ellipse cx="256" cy="400" rx="220" ry="30" fill="rgba(0,0,0,0.15)" filter="blur(4px)" />
+
+
+
+
+
+    <g stroke-linejoin="round" stroke-linecap="round">
+
+
+      <polygon points="256,120 48,224 88,224 256,140" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+      <polygon points="256,120 464,224 424,224 256,140" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+
+
+      <polygon points="256,140 88,224 88,248 256,164" fill="url(#woodInside)" stroke="url(#woodInside)" stroke-width="8" />
+      <polygon points="256,140 424,224 424,248 256,164" fill="#692b0a" stroke="#692b0a" stroke-width="8" />
+
+
+      <polygon points="256,164 424,248 256,332 88,248" fill="url(#sandGrad)" stroke="url(#sandGrad)" stroke-width="8" />
+
+    </g>
+
+
+
+
+
+    <g fill="#A16207" opacity="0.5">
+      <circle cx="256" cy="200" r="3" />
+      <circle cx="200" cy="230" r="2.5" />
+      <circle cx="320" cy="220" r="2" />
+      <circle cx="150" cy="235" r="2.5" />
+      <circle cx="380" cy="235" r="2" />
+      <circle cx="256" cy="280" r="3" />
+      <circle cx="220" cy="270" r="2.5" />
+      <circle cx="300" cy="270" r="2.5" />
+      <circle cx="170" cy="250" r="2" />
+      <circle cx="350" cy="250" r="2" />
+    </g>
+
+
+
+
+
+    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+
+
+
+      <g transform="translate(135, 135) scale(1.5)">
+        <g stroke="#1D4ED8">
+
+          <polygon points="0,0 48,24 64,16 16,-8" fill="url(#app1Top)" />
+
+          <polygon points="48,88 64,80 64,16 48,24" fill="url(#app1Right)" />
+
+          <polygon points="0,64 48,88 48,24 0,0" fill="url(#app1Left)" />
+        </g>
+
+
+        <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
+
+          <rect x="4" y="4" width="40" height="56" rx="4" fill="#FFFFFF" stroke="none" />
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none" />
+
+          <circle cx="10" cy="10" r="2.5" fill="#EF4444" stroke="none" />
+          <circle cx="17" cy="10" r="2.5" fill="#FACC15" stroke="none" />
+          <circle cx="24" cy="10" r="2.5" fill="#22C55E" stroke="none" />
+
+          <rect x="10" y="24" width="24" height="6" rx="3" fill="#E2E8F0" stroke="none" />
+          <rect x="10" y="34" width="14" height="6" rx="3" fill="#E2E8F0" stroke="none" />
+          <rect x="10" y="44" width="20" height="6" rx="3" fill="#E2E8F0" stroke="none" />
+        </g>
+      </g>
+
+
+
+
+      <g transform="translate(290, 170) scale(1.5)">
+        <g stroke="#047857">
+
+          <polygon points="-16,-8 0,0 48,-24 32,-32" fill="url(#app2Top)" />
+
+          <polygon points="-16,56 0,64 0,0 -16,-8" fill="url(#app2Left)" />
+
+          <polygon points="0,64 48,40 48,-24 0,0" fill="url(#app2Right)" />
+        </g>
+
+
+        <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
+
+          <rect x="4" y="4" width="40" height="56" rx="4" fill="#064E3B" stroke="none" />
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none" />
+          <circle cx="38" cy="10" r="2.5" fill="#10B981" stroke="none" />
+
+          <path d="M 10,24 L 14,28 L 10,32" stroke="#34D399" stroke-width="2.5" fill="none" />
+          <rect x="18" y="28" width="6" height="4" fill="#34D399" stroke="none" />
+
+          <circle cx="14" cy="46" r="3" fill="#10B981" stroke="none" />
+          <circle cx="24" cy="46" r="3" fill="#10B981" stroke="none" />
+          <line x1="17" y1="46" x2="21" y2="46" stroke="#10B981" stroke-width="1.5" />
+        </g>
+      </g>
+
+    </g>
+
+
+
+
+
+
+    <g fill="#FDE047">
+      <ellipse cx="145" cy="238" rx="22" ry="11" />
+      <ellipse cx="176" cy="254" rx="28" ry="14" />
+      <ellipse cx="207" cy="268" rx="30" ry="15" />
+      <ellipse cx="231" cy="257" rx="20" ry="10" />
+    </g>
+
+
+    <g fill="#FDE047">
+      <ellipse cx="266" cy="256" rx="20" ry="10" />
+      <ellipse cx="290" cy="268" rx="30" ry="15" />
+      <ellipse cx="326" cy="250" rx="28" ry="14" />
+      <ellipse cx="362" cy="232" rx="22" ry="11" />
+    </g>
+
+
+
+
+
+    <g stroke-linejoin="round" stroke-linecap="round">
+
+
+      <polygon points="48,224 256,328 256,308 88,224" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+      <polygon points="464,224 256,328 256,308 424,224" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+
+
+      <polygon points="48,224 256,328 256,392 48,288" fill="url(#woodFrontLeft)" stroke="url(#woodFrontLeft)" stroke-width="8" />
+
+
+      <polygon points="256,328 464,224 464,288 256,392" fill="url(#woodFrontRight)" stroke="url(#woodFrontRight)" stroke-width="8" />
+
+    </g>
+
+  </g>
+</symbol><g id="i-agent" stroke-width="1.55">
+        <rect x="1.5" y="3.8" width="9" height="6.9" rx="2"/>
+        <path d="M6 1.4v2M4.35 7.1v.35M7.65 7.1v.35"/>
+    </g><symbol id="i-log" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1"/></symbol><symbol id="i-swarm" viewBox="0 0 24 24">
+        <use href="#i-agent"/><use href="#i-agent" x="12"/>
+        <use href="#i-agent" y="12"/><use href="#i-agent" x="12" y="12"/>
+    </symbol><symbol id="i-window-options" viewBox="0 0 24 24"><path d="M21 10v4l-2.4.5-1.2 2 .8 2.3-3.4 2-1.6-1.8h-2.4l-1.6 1.8-3.4-2 .8-2.3-1.2-2L3 14v-4l2.4-.5 1.2-2-.8-2.3 3.4-2L10.8 5h2.4l1.6-1.8 3.4 2-.8 2.3 1.2 2z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4L20 11q1.5 1 0 2L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-connect-idd" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></symbol><symbol id="i-ssh" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol><symbol id="i-shutdown" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.25a8 8 0 1 0 10 0"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 2L9 19l-6 2zM14 5l5 5"/></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q0 2 2 2h7q2 0 2-2l1-13M10 10v7m4-7v7"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></symbol><symbol id="i-memory" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="1.5"/><path d="M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"/></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="m2 14 3-9h14l3 9M6 16h.1m3.4 0h.1"/><rect x="2" y="13" width="20" height="7" rx="2"/></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="12" rx="2"/><circle cx="9" cy="11" r="3"/><path d="M16 9h2m-2 4h2M6 17v3h9v-3"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m0-1q12 0 12-6"/></symbol><symbol id="i-windows11" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"/></symbol><symbol id="i-ubuntu2604lts" viewBox="0 0 32 32">
+        <g id="ubuntu-segment"><circle cx="3.6" cy="16" r="3.15"/><path fill="none" stroke="currentColor" stroke-width="4.1" d="M7.8 10.7A9.8 9.8 0 0 1 20 7.05"/></g>
+        <use href="#ubuntu-segment" transform="rotate(120 16 16)"/><use href="#ubuntu-segment" transform="rotate(240 16 16)"/>
+    </symbol><symbol id="i-macos27" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z"/></symbol></defs></svg>
+<header><div class="wrap bar"><a class="word" href="/"><svg class="glyph" aria-hidden="true" viewBox="0 0 512 512"><use href="#asbmark"/></svg>App Sandbox</a><nav aria-label="Main" id="nav"><a href="/computer-use/">Computer use</a><a href="/gaming/">Game development</a><a href="/guides/">Guides</a><a href="/developers/">Developers</a><a class="mobilegit" href="https://github.com/jamesstringer90/appsandbox">GitHub</a></nav><div class="actions"><a aria-label="GitHub repository" href="https://github.com/jamesstringer90/appsandbox" class="git"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.7.08-.7 1.13.09 1.73 1.17 1.73 1.17 1 1.73 2.65 1.22 3.3.94.09-.73.39-1.22.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.25 1.17-3.04-.12-.28-.5-1.43.1-2.99 0 0 .96-.3 3.12 1.17a10.8 10.8 0 0 1 5.68 0c2.16-1.47 3.11-1.17 3.11-1.17.61 1.56.23 2.71.12 2.99a4.36 4.36 0 0 1 1.15 3.04c0 4.35-2.64 5.3-5.16 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.53A11.3 11.3 0 0 0 12 .9Z"/></svg><span>GitHub</span></a><a class="button small" href="/download/">Download</a><button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></div></header><main id="main"><section class="showcase"><div class="orbit-scene"><div class="opening"><div><h1>Give your AI agent <span>its own desktop.</span></h1><p>Run computer use agents like Skydive in local GPU-accelerated VMs while you keep using your mouse and keyboard.</p></div><div class="buttons"><a class="button blue" href="/download/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download free</a><a class="button white" href="#setup">Get started</a></div></div><iframe class="orbit-desktop" src="/desktop/" title="App Sandbox · Build and test Orbit Studio, a Rust desktop app, with Codex"></iframe></div>
+<div class="availability">Free and open source &nbsp; · &nbsp; Windows 11 Home &amp; Pro &nbsp; · &nbsp; Apple silicon with macOS 27+ &nbsp; <a href="#setup">Set up your agent →</a></div></section>
+<section class="wrap usecases" aria-label="What you can do with App Sandbox"><a href="/developers/"><b>Cross-platform testing</b>Test your app in Windows and Ubuntu side by side, or add macOS on an Apple silicon Mac.</a><a href="/computer-use/"><b>Computer use in the background</b>AI agents click and type in their own VMs, leaving your mouse and keyboard free.</a><a href="/gaming/"><b>Game development</b>Let an agent playtest your Windows build in a VM while you keep working in your editor.</a></section><section class="wrap onboard" id="setup" aria-labelledby="set-title">
+<h2 id="set-title">Set up your AI agent</h2>
+<details class="pick" open><summary><span id="selection"></span><b>Change</b></summary>
+<div class="settings">
+<label>My computer<select id="my-host"><option value="win">Windows 11</option><option value="mac">Mac (Apple silicon)</option></select></label>
+<label>VM operating system<select id="my-guest"><option value="windows">Windows 11</option><option value="ubuntu">Ubuntu</option><option value="macos">macOS (Mac required)</option></select></label>
+<label>AI assistant<select id="my-agent"><option value="codex">Codex CLI</option><option value="claude">Claude Code</option><option value="chat">ChatGPT desktop</option></select></label>
+<button type="button" id="apply-choices">Done</button>
+</div></details>
+<div class="guide-body">
+<div class="guide-nav" aria-label="Setup steps" role="group">
+<button type="button" aria-controls="install-step" aria-current="step"><b>1</b> Install<span> App Sandbox</span></button>
+<button type="button" aria-controls="vm-step"><b>2</b> Create<span> a VM</span></button>
+<button type="button" aria-controls="connect-step"><b>3</b> Connect<span> your agent</span></button>
+<button type="button" aria-controls="test-step"><b>4</b> Test<span> computer use</span></button>
+</div>
+<div class="guide-content">
+<div id="instructions">
+<section id="install-step"><h3>Install App Sandbox</h3>
+<p id="packageinfo">Choose x64 for Intel or AMD, or Arm64 for Windows on Arm. Extract the ZIP.</p>
+<a class="get-app" id="getzip" href="/download/#win-x64">Download App Sandbox for Windows</a>
+<p id="hostinfo">Right-click <b>AppSandbox.exe</b> and choose <b>Run as administrator</b>. Enable Virtual Machine Platform if prompted. Restart if requested, then reopen App Sandbox.</p>
+</section>
+<section id="vm-step"><h3 id="create-vm">Create a Windows 11 VM</h3>
+<div data-guest="windows"><p>Download the Windows 11 ISO <span data-host-only="win">for <a href="https://www.microsoft.com/software-download/windows11">Intel or AMD (x64)</a> or <a href="https://www.microsoft.com/software-download/windows11arm64">Windows on Arm (Arm64)</a></span><span data-host-only="mac" hidden>for <a href="https://www.microsoft.com/software-download/windows11arm64">Arm64</a></span>.</p><p>In <b>New Sandbox</b>, choose <b>Windows 11</b>, name the VM and select the ISO.</p></div>
+<div data-guest="ubuntu" hidden><p>Download the <a href="https://ubuntu.com/download/desktop">Ubuntu 26.04 LTS Desktop ISO</a>. <span data-host-only="win">Choose AMD64 for Intel or AMD, or Arm64 for Windows on Arm.</span><span data-host-only="mac" hidden>Choose Arm64 for Apple silicon.</span></p><p>In <b>New Sandbox</b>, choose <b>Ubuntu 26.04 LTS</b>, name the VM and select the ISO.</p></div>
+<div data-guest="macos" hidden><p>In <b>New Sandbox</b>, choose <b>macOS 27</b> and name the VM. App Sandbox downloads the installer from Apple and uses Apple’s virtual GPU for Metal graphics.</p></div>
+<p>Set CPU, memory and disk space. <span id="guest-gpu">Choose the GPU you want to share. </span>Under <b>Guest access</b>, set your credentials. For command access, enable <b>SSH server</b> and <b>Deploy SSH key</b>.</p>
+<p>Click <b>Create Sandbox</b>. After installation, click <b>Open</b>, sign in and leave the VM running.</p>
+<a href="/get-started/#guest">Compare VM installers</a>
+</section>
+<section id="connect-step"><h3 id="connectheading">Connect Codex CLI</h3>
+<p>Install <b id="agentname">Codex CLI</b> on your computer and sign in. In App Sandbox, click <b>MCP online</b> and choose your assistant.</p><p id="clientdetails">Follow the registration and launch instructions for your assistant in the Model Context Protocol (MCP) panel.</p>
+<div class="guide-links"><a id="fullguide" href="/computer-use/#codex-cli">Connection guide</a></div></section>
+<section id="test-step"><h3>Try computer use</h3>
+<p>In the VM, leave a blank <b id="guest-editor">Notepad</b> document open and focused. Send this prompt to your agent, then type on your own desktop.</p>
+<div class="snippet"><div><span>First task</span><button type="button" class="copy">Copy prompt</button></div><pre>Use App Sandbox MCP. Run vm_list. If several VMs are running, ask me which to use. Only proceed in a running VM with a blank <span id="prompt-editor">Notepad</span> document focused. Request input control, type “Hello from my VM”, capture the screen and release control.</pre></div>
+<p>Your typing stays on your desktop. The agent’s message appears in the VM.</p></section>
+</div>
+<div class="guide-footer" hidden><button type="button" id="step-back">← Back</button><button type="button" id="step-next"></button><a href="/computer-use/#swarm" id="more-vms">Monitor multiple agents →</a></div>
+</div></div></section><div class="shade"><section class="wrap block gpu" id="gpu-sharing"><div><div class="eyebrow">GPU sharing on PC and Mac</div><h2>Keep your setup. Add a GPU-accelerated VM.</h2><p>App Sandbox is free and runs on the PC or Mac you already have. No second GPU required. Windows 11 Home works without a Pro upgrade, a separate Hyper-V install or a switch to Linux.</p><p>Your VMs share your GPU. Each runs software on its own isolated desktop. Try third-party software without installing it on your main system, or let an agent test an app while you keep using your mouse and keyboard.</p><p>Check how a 3D project renders in Windows and Ubuntu side by side. On an Apple silicon Mac, you can test the macOS version too.</p><div class="rowlinks"><a href="/platforms/">See what runs on your PC or Mac</a></div></div><div class="workdesk ui-detail" data-art="gpu" data-system="pc" data-surface="gpu" role="img" aria-label="A user starts Windows 11 and Ubuntu VMs in Swarm Manager, opens Orbit Studio on both desktops and rotates two 3D models using the same GPU."><div class="wintitle"><i></i><svg class="asbmini" viewBox="0 0 512 512" aria-hidden="true"><use href="#asbmark"/></svg>App Sandbox</div><div class="app-viewport"><iframe class="app-ui" title="App Sandbox" inert tabindex="-1" aria-hidden="true"></iframe></div></div></section></div>
+<section class="wrap block goals" id="goals" aria-labelledby="goal-title"><h2 id="goal-title">What do you want to do?</h2><div class="links">
+<a href="/mac/"><h3>Run Windows apps on my Mac</h3><span>Open a Windows 11 desktop alongside your Mac apps on Apple silicon.</span></a>
+<a href="/ubuntu/"><h3>Try Linux without replacing Windows</h3><span>Run Ubuntu in a window and keep your files and settings for next time.</span></a>
+<a href="/windows-11-home/"><h3>Try new apps without cluttering my desktop</h3><span>Install them in a separate VM that shares your GPU, even on Windows 11 Home.</span></a>
+<a href="/developers/#verify"><h3>Check that my fix works</h3><span>Reproduce a bug in the old build, then repeat the same steps in the new one.</span></a>
+<a href="/computer-use/"><h3>Let my AI agent work without taking over my mouse</h3><span>Give your agent a separate desktop so its clicks and typing stay inside the VM.</span></a>
+<a href="/computer-use/#open"><h3>Give each AI agent its own computer</h3><span>Each agent works in a separate virtual machine with its own desktop, apps and files.</span></a>
+<a href="/gaming/"><h3>Test my game before I ship it</h3><span>Use automated playtesting to catch missing textures or a broken level while you keep building.</span></a>
+<a href="/developers/"><h3>Test my app on three operating systems</h3><span>Have AI agents check Windows, Ubuntu and macOS builds in parallel on one Mac.</span></a>
+</div><a class="textlink" href="/guides/">Browse all guides</a></section><section class="wrap block questions"><div><div class="eyebrow">Getting started</div><h2>Common questions</h2></div><div><details><summary>Can I use App Sandbox without an AI agent?</summary><p>Yes. Open a VM like any other app. Try new software or keep a separate desktop for a project. Your apps and files stay on the VM’s disk between sessions.</p></details><details><summary>What can I run?</summary><p>On a Windows 11 Home or Pro PC, create Windows 11 and Ubuntu desktops. On an Apple silicon Mac, you can also create macOS desktops. <a href="/platforms/">Compare host and guest support</a>.</p></details><details><summary>How do I create my first VM?</summary><p><a href="/download/">Download App Sandbox</a> and extract the ZIP. On Windows, run AppSandbox.exe as administrator and enable Virtual Machine Platform if prompted. On Mac, open <strong>AppSandbox</strong>. Choose <strong>New Sandbox</strong>, select your Windows 11 or Ubuntu installer and click <strong>Create Sandbox</strong>. For a macOS VM on Mac, App Sandbox downloads the installer from Apple.</p></details><details><summary>Is App Sandbox free?</summary><p>Yes. App Sandbox is free and open source under the MIT license. You bring your operating system and the apps you want to use.</p></details><details><summary>Can I close the viewer while an agent works?</summary><p>Yes. Leave the VM running. Codex CLI and Claude Code can send input and take screenshots through App Sandbox MCP with the viewer closed. <a href="/computer-use/#test">Check your setup</a>.</p></details><details><summary>Who makes App Sandbox?</summary><p>James Stringer, creator of Easy-GPU-PV. App Sandbox LLC signs the Windows binaries with an EV certificate. Apple notarizes the signed Mac app. See the <a href="https://github.com/jamesstringer90/appsandbox">source code</a> and <a href="https://github.com/jamesstringer90/appsandbox/releases">signed releases</a>.</p></details></div></section></main><footer><div class="wrap foot"><div><a class="word" href="/"><svg class="glyph" aria-hidden="true" viewBox="0 0 512 512"><use href="#asbmark"/></svg>App Sandbox</a><p>Free, open-source virtual machines for Windows and Mac.</p></div><div><b>Product</b><a href="/download/">Download</a><a href="/platforms/">System requirements</a><a href="https://github.com/jamesstringer90/appsandbox/releases">GitHub Releases</a></div><div><b>Learn</b><a href="/get-started/">Get started</a><a href="/guides/">All guides</a><a href="/api/">API and MCP reference</a></div><div><b>Community</b><a href="https://github.com/jamesstringer90/appsandbox/issues">GitHub Issues</a><a href="https://discord.gg/gzKH2C3yzD">Discord</a><a href="https://github.com/jamesstringer90/appsandbox">GitHub</a></div></div><div class="wrap credit"><span>© 2026 James Stringer</span><a href="/license/">MIT license</a><a href="/license/#third-party">Third-party notices</a></div></footer></body></html>

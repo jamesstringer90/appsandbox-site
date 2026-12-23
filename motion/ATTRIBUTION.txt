@@ -1,0 +1,10 @@
+/* SPDX-FileCopyrightText: 2023 Blender Authors
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ * Suzanne geometry adapted from Blender source/blender/bmesh/operators/bmo_primitive.cc
+ * (monkeyv/monkeyf arrays). Modified for this website: geometry converted to JavaScript
+ * arrays; subdivision, normals, WebGL/software rendering and interactive controls integrated.
+ * Modification notice recorded 2026-11-06. Distributed without warranty.
+ * See suzanne-GPL.txt and ATTRIBUTION.txt.
+ */
+
+Source as distributed on this site: design-build.js

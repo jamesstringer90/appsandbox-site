@@ -1,0 +1,26 @@
+{
+  "/packages/AppSandbox-0.1.19-mac-arm64.zip": {
+    "url": "https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-mac-arm64.zip",
+    "size": 43849963,
+    "sha": "1387add02e850023bdbd6a9ef55094c760a7dc4f331e983a3385048c3864b01a",
+    "api": "https://api.github.com/repos/jamesstringer90/appsandbox/releases/assets/912764662"
+  },
+  "/packages/AppSandbox-0.1.19-win-arm64.zip": {
+    "url": "https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-win-arm64.zip",
+    "size": 40502846,
+    "sha": "093dea8ddcaed5d330c5cc0e9ce4c3c9f6897b1b86f983b889840bf4129dfffd",
+    "api": "https://api.github.com/repos/jamesstringer90/appsandbox/releases/assets/912723841"
+  },
+  "/packages/AppSandbox-0.1.19-win-x64.zip": {
+    "url": "https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-win-x64.zip",
+    "size": 9519316,
+    "sha": "35dc3063b48230121124978e615a78aaa531dd6b0e1e94ad78a2491858c59709",
+    "api": "https://api.github.com/repos/jamesstringer90/appsandbox/releases/assets/912723334"
+  },
+  "/packages/gpu-test.zip": {
+    "url": "https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.2/gpu-test.zip",
+    "size": 317854,
+    "sha": "61fce335986f558543bae7f4651c76e06732643780e179167b402736b162b5e4",
+    "api": "https://api.github.com/repos/jamesstringer90/appsandbox/releases/assets/441138048"
+  }
+}
