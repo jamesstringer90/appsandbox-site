@@ -1,6 +1,5 @@
 import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { clientGuide } from './client-guide.mjs'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const read = path => readFileSync(path, 'utf8')
@@ -13,7 +12,6 @@ const orbit = read('source/orbit-studio/module.js.in').replace(
   (_, file) => JSON.stringify(read('source/orbit-studio/' + file))
 )
 writeFileSync('motion/design-build.js', orbit)
-writeFileSync('motion/client-guide.js', clientGuide())
 const pulse = ['packed', 'launch', 'driver', 'edit', 'work', 'studio', 'mac',
   'screens', 'garden', 'surfaces', 'desktop', 'main']
 writeFileSync('motion/pulse/scene.js', bundle(pulse.map(name => 'pulse/' + name)))

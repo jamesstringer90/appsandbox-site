@@ -1,6 +1,6 @@
 # App Sandbox website
 
-This checkout serves the 15 pages in [sitemap.xml](sitemap.xml) and their interactive desktops. The site uses root-relative links. Serve the checkout at the root of an HTTP origin with directory indexes enabled. The generated files are committed, so a static host needs no build step or external asset service.
+This checkout serves the 16 pages in [sitemap.xml](sitemap.xml) and their interactive desktops. The site uses root-relative links. Serve the checkout at the root of an HTTP origin with directory indexes enabled. The generated files are committed, so a static host needs no build step or external asset service.
 
 ## Hosting
 
@@ -16,7 +16,6 @@ Use Node.js 22.14+ or 24. No npm packages are required.
 | Editable inputs | Generated files |
 | --- | --- |
 | [Orbit Studio](source/orbit-studio/) including Suzanne | `motion/design-build.js` |
-| [Client guide](source/client-guide.mjs) and `motion/app-documents.js` | `motion/client-guide.js` |
 | [PULSE](motion/pulse/) scripts | `motion/pulse/scene.js` |
 | [Game](motion/game/) scripts and `motion/desktops.js` | `motion/game/scene.js` |
 | `404/index.html` | `404.html` |

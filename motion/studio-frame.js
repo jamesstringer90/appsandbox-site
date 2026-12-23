@@ -69,25 +69,3 @@
   }
  })
 })()
-
-;(()=>{
- const link=document.getElementById('client-guide')
- const clients={'#codex-cli':'codex','#claude-code':'claude','#chatgpt-desktop':'desktop','#copilot':'copilot'}
- let guide
- async function open(client){
-  try{
-   guide??=import('/motion/client-guide.js?v=26').then(({mount})=>mount(document.getElementById('client-panel').attachShadow({mode:'open'})))
-   const show=await guide
-   show(client)
-  }catch{location.assign('/#setup')}
- }
- link.addEventListener('click',e=>{e.preventDefault();open()})
- function fromGuide(){
-  if(!clients[location.hash]&&location.hash!=='#client-guide')return
-  document.getElementById('connect').scrollIntoView()
-  link.focus({preventScroll:true})
-  open(clients[location.hash])
- }
- fromGuide()
- window.addEventListener('hashchange',fromGuide)
-})()

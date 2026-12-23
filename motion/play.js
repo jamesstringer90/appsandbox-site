@@ -45,7 +45,7 @@ function launch(onMac){
             mac && ['mac-qa','mac','macOS 27','macos27']
         ].filter(Boolean).map(([name, os, osName, osType]) => ({
             name, os, osName, osType, id:name, cpuCores:4, ramMb:8192, hddGb:64, networkMode:1,
-            gpuMode:1, gpuName:os==='mac' ? 'Apple M5 Max' : mac ? 'App Sandbox Metal GPU' : 'NVIDIA GeForce RTX 5080',
+            gpuMode:1, gpuName:os==='mac' ? 'Apple M5 Max' : mac ? 'App Sandbox Metal GPU' : host.dataset.gpu || 'NVIDIA GeForce RTX 5080',
             agentVersion:'v0.1.19', sshEnabled:true, buildingVhdx:true
         }));
 
@@ -62,7 +62,7 @@ function launch(onMac){
  }))
  const root = mac ? '/Users/user/Library/Application Support/AppSandbox' : 'C:\\ProgramData\\AppSandbox';
         function hostInfo() {
-            const running = machines.filter(vm=>vm.running).length;
+            const running = type==='get-started' ? 0 : machines.filter(vm=>vm.running).length;
             return {
                 mcpOnline:true,mcpEndpoint:'http://127.0.0.1:51152/mcp',
                 mcpDiscoveryPath:root+(mac?'/':'\\')+'host.json',
@@ -686,6 +686,111 @@ function launch(onMac){
   if(token===epoch)launch(false)
  }
 
+ // Inert frames cannot open the native select popup. Draw its real options
+ // in the illustration and commit the choice through the app's GPU selector.
+ async function windowsSetup(ui,panel){
+  const d=doc(),gpu=find('#gpu-mode'),field=gpu.parentElement
+  const hardware=find('#create-vm-overlay h4')
+  const css=d.createElement('style')
+  css.textContent=`
+   #create-vm-overlay{font-family:"Segoe UI",system-ui,sans-serif}
+   #create-vm-overlay .modal-form-body{scrollbar-width:thin;scrollbar-color:#77787c transparent}
+   #create-vm-overlay .adapter-field{flex:1.3 0 140px}
+   #create-vm-overlay .modal-buttons .primary:enabled{opacity:1}
+   #gpu-mode{border-color:#67a6fa}
+   .adapter-menu{position:fixed;z-index:1100;padding:3px;font-family:"Segoe UI",system-ui,sans-serif;background:#303135;border:1px solid #56585e;border-radius:5px;box-shadow:0 6px 16px #0008;font-size:13px;color:white}
+   .adapter-menu div{padding:5px 8px;line-height:17px;border-radius:3px}
+   .adapter-menu div.over{background:#285b9f}
+   .adapter-pointer{position:fixed;z-index:1101;pointer-events:none;width:16px;height:21px;filter:drop-shadow(0 1px 2px #0008)}
+   .adapter-pointer svg{width:100%;height:100%}
+  `
+  d.head.append(css)
+  field.classList.add('adapter-field')
+  const menu=d.createElement('div'),pointer=d.createElement('div')
+  menu.className='adapter-menu'
+  pointer.className='adapter-pointer'
+  pointer.innerHTML='<svg viewBox="0 0 17 22"><path d="M1 1v17l4.6-4 3.1 6.8 3.6-1.6-3.1-6.6h6.5Z" fill="white" stroke="#101010" stroke-linejoin="round"/></svg>'
+  for(const option of gpu.options){
+   const row=d.createElement('div')
+   row.textContent=option.text
+   menu.append(row)
+  }
+  menu.hidden=pointer.hidden=true
+  d.body.append(menu,pointer)
+  const placeMenu=()=>{
+   const box=gpu.getBoundingClientRect()
+   menu.style.width=box.width+'px'
+   menu.style.left=box.left+'px'
+   menu.style.top=Math.min(box.bottom+2,ui.innerHeight-menu.offsetHeight-6)+'px'
+  }
+  ui.addEventListener('resize',()=>{if(!menu.hidden)placeMenu()})
+  const selectRtx=()=>ui.setGpuSelection('gpu-mode',{gpuMode:1,gpuId:'gpu0'})
+  const topOf=el=>panel.scrollTop+el.getBoundingClientRect().top-panel.getBoundingClientRect().top
+  const hardwareTop=()=>Math.max(0,topOf(hardware)+7)
+  find('#image-path').value='C:\\ISO\\Win11_x64.iso'
+  find('#vm-name').value='win-qa'
+  find('#ram-size').value=8192
+  find('#hdd-size').value=128
+  ui.revalidateVmName()
+  ui.updateCreateButtons()
+  const still=()=>{
+   menu.hidden=pointer.hidden=true
+   selectRtx()
+   panel.scrollTop=hardwareTop()
+  }
+  still()
+  if(reduce.matches)return
+  reduce.addEventListener('change',()=>{if(reduce.matches)still()})
+  const point=(x,y)=>{
+   pointer.style.left=x+'px'
+   pointer.style.top=y+'px'
+  }
+  const highlight=el=>el.animate([{outline:'2px solid #499aff00'},{outline:'2px solid #499aff'},{outline:'2px solid #499aff00'}],1000)
+  for(let pass=0;;pass++){
+   if(pass){
+    find('#ssh-enabled').checked=false
+    ui.onSshToggle()
+    panel.scrollTop=0
+    await wait(1400)
+    const target=hardwareTop()
+    await animate(700,t=>panel.scrollTop=target*t)
+   }
+   ui.setGpuSelection('gpu-mode',{gpuMode:1})
+   await wait(350)
+   const box=gpu.getBoundingClientRect(),x=box.right-19,y=box.top+15
+   pointer.hidden=false
+   await animate(650,t=>point(x+67*(1-t),y+41*(1-t)))
+   menu.children[gpu.selectedIndex].classList.add('over')
+   menu.hidden=false
+   placeMenu()
+   await wait(400)
+   const target=menu.lastElementChild
+   const cy=menu.offsetTop+target.offsetTop+target.offsetHeight/2
+   await animate(750,t=>{
+    const py=y+(cy-y)*t
+    point(x-26*t,py)
+    if(py>=menu.offsetTop)for(const row of menu.children){
+     const dy=py-menu.offsetTop-row.offsetTop
+     row.classList.toggle('over',dy>=0&&dy<row.offsetHeight)
+    }
+   })
+   await wait(1000)
+   still()
+   target.classList.remove('over')
+   highlight(gpu)
+   await wait(4000)
+   const from=panel.scrollTop,to=panel.scrollHeight-panel.clientHeight
+   await animate(650,t=>panel.scrollTop=from+(to-from)*t)
+   for(const id of ['#ssh-enabled','#ssh-deploy-key']){
+    await wait(550)
+    const box=find(id)
+    box.click()
+    highlight(box.parentElement)
+   }
+   await wait(1100)
+   await animate(750,t=>panel.scrollTop=to*(1-t))
+  }
+ }
  async function detail(){
   const ui=frame.contentWindow
   if(type==='library'){
@@ -707,6 +812,7 @@ function launch(onMac){
   }
   ui.openCreateModal()
   const panel=find('#create-vm-overlay .modal-form-body')
+  if(type==='get-started')return windowsSetup(ui,panel)
   const list=type==='mac'?[machines[2],machines[0],machines[1]]:type==='ubuntu'?[machines[1]]:type==='windows-11-home'?[machines[0]]:machines
   for(let i=0;;i++){
    const vm=list[i%list.length]
@@ -719,37 +825,13 @@ function launch(onMac){
    iso.value=vm.os==='mac'?'':path
    name.value=vm.name;ui.revalidateVmName()
    panel.scrollTop=0
-   const firstVm=type==='get-started'
-   if(firstVm){
-    find('#ssh-enabled').checked=false
-    ui.onSshToggle()
-    find('#ram-size').value=8192
-    find('#hdd-size').value=128
-   }
    await wait(2100)
    const gpu=find('#gpu-mode')
    const offset=Math.max(0,gpu.getBoundingClientRect().top-panel.getBoundingClientRect().top-panel.clientHeight*.4)
    if(offset>0){
     await animate(700,t=>panel.scrollTop=offset*t)
-    if(!firstVm){
-     await wait(1900)
-     await animate(700,t=>panel.scrollTop=offset*(1-t))
-    }
-   }
-   if(firstVm){
-    const highlight=el=>el.animate([{outline:'2px solid #499aff00'},{outline:'2px solid #499aff'},{outline:'2px solid #499aff00'}],1200)
-    highlight(gpu)
-    await wait(1750)
-    const from=panel.scrollTop,to=panel.scrollHeight-panel.clientHeight
-    await animate(650,t=>panel.scrollTop=from+(to-from)*t)
-    for(const id of ['#ssh-enabled','#ssh-deploy-key']){
-     await wait(650)
-     const box=find(id)
-     box.click()
-     highlight(box.parentElement)
-    }
-    await wait(1650)
-    await animate(750,t=>panel.scrollTop=to*(1-t))
+    await wait(1900)
+    await animate(700,t=>panel.scrollTop=offset*(1-t))
    }
    await wait(650)
   }

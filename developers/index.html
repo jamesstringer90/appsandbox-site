@@ -247,7 +247,7 @@
 <p>Keep the dashboard in a window or give it a dedicated screen. When you spot a bug, take control of that VM and try the same steps yourself while the other agents keep testing.</p>
 <p><a href="/computer-use/#swarm">See how to monitor multiple agents</a></p>
 <h2 id="agents">Run the same test with an AI agent swarm</h2>
-<p id="mcp">Open <b>MCP online</b> in App Sandbox and <a href="/computer-use/#connect">connect your AI client</a>. For agent swarming across platforms, give each agent the same test and a different VM. One can check the Windows installer while the others try the Ubuntu and macOS builds. Each agent controls its own mouse and keyboard through MCP.</p>
+<p id="mcp">Open <b>MCP online</b> in App Sandbox and <a href="/connect/">connect your AI client</a>. For agent swarming across platforms, give each agent the same test and a different VM. One can check the Windows installer while the others try the Ubuntu and macOS builds. Each agent controls its own mouse and keyboard through MCP.</p>
 <div class="snippet"><div><span>QA prompt</span><button type="button" class="copy">Copy prompt</button></div><pre>Use App Sandbox MCP to list my VMs and confirm which build goes on each one with me. Run one agent per VM in parallel. Open the sample project, change the material to coral, save it and reopen it. Check that it’s still coral. Report pass or fail for each OS, include the first failing step and its log, then release input in every VM.</pre></div>
 <h2 id="tasks">Automate builds and tests over SSH</h2>
 <p id="http">Use the <a href="/api/#http">local HTTP API</a> or the <a href="/api/#python">Python SDK</a> from your own test runner. Start App Sandbox on the host, list your VMs and save each persistent VM ID alongside its build target.</p>

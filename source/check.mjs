@@ -7,7 +7,7 @@ import { join } from 'node:path'
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const read = name => readFileSync(name, 'utf8')
 const required = path => assert.ok(existsSync(path) && statSync(path).isFile(), path)
-const bundles = ['motion/design-build.js','motion/client-guide.js','motion/pulse/scene.js',
+const bundles = ['motion/design-build.js','motion/pulse/scene.js',
   'motion/game/scene.js','404.html']
 const saved = bundles.map(read)
 await import('../worker/build.mjs')
@@ -16,7 +16,7 @@ const {default: worker} = await import('../dist/worker.mjs')
 const origin = 'https://appsandbox.io'
 const get = path => worker.fetch(new Request(origin + path))
 const pages = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname)
-assert.equal(new Set(pages).size, 15)
+assert.equal(new Set(pages).size, 16)
 const checksums = JSON.parse(read('checksums.json'))
 const downloads = JSON.parse(read('worker/packages.json'))
 for (const [path, asset] of Object.entries(downloads)) {
@@ -77,4 +77,4 @@ assert.equal(statSync('motion/pulse/materials/canopy.bin').size % 16, 0)
 assert.equal(JSON.parse(read('motion/pulse/path.json')).cameras[683].length, 16)
 for (const path of ['motion/suzanne-GPL.txt','motion/ATTRIBUTION.txt','motion/xterm-LICENSE.txt',
   'media/OFL.txt','source/orbit-studio/main.js','licenses/ATTRIBUTION.txt']) required(path)
-console.log('Verified 15 pages, static references, generated scripts, meshes and download metadata.')
+console.log('Verified 16 pages, static references, generated scripts, meshes and download metadata.')

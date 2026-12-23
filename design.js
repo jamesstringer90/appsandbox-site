@@ -69,7 +69,7 @@ if($('#setup .pick')){
  $('#connectheading').textContent='Connect '+a
  $('#agentname').textContent=a
  $('#clientdetails').textContent=k==='chat'?'In Settings → MCP servers → Add server, choose Streamable HTTP. Name it appsandbox and enter the URL shown in App Sandbox. For Authorization, enter Bearer, a space and the token from the local connection file. Keep it private. Save, restart ChatGPT and check /mcp.':('In '+terminal+', '+(k==='claude'?'open your project folder and run the registration command once, preserving the single quotes.':'run the registration command shown once.')+' Then run the second command to load the current token and launch '+(k==='claude'?'Claude Code':'Codex')+'. Start a new session.')
- $('#fullguide').href='/computer-use/#'+({codex:'codex-cli',claude:'claude-code',chat:'chatgpt-desktop'})[k]
+ $('#fullguide').href='/connect/?host='+choice('host')+'#'+({codex:'codex-cli',claude:'claude-code',chat:'chatgpt-desktop'})[k]
 }
  for(const item of document.querySelectorAll('#setup select'))item.onchange=configure
  const params=new URLSearchParams(location.search)
