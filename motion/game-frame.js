@@ -18,5 +18,5 @@
   if(event.data==='game-failed')fallback()
  })
  frame.addEventListener('error',fallback)
- frame.src='/motion/game/'
+ frame.src='/motion/game/?v=4'
 })()

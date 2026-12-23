@@ -1,3 +1,41 @@
+// The iframe stays transparent to input. Observe only mouse movement on
+// its containing figure so touch, wheel and trackpad scrolling stay native.
+function heroMotion(){
+ const stage=window.frameElement?.closest('.stage-3d')
+ if(!stage)return ()=>[0,0]
+ const page=stage.ownerDocument.defaultView
+ const reduced=page.matchMedia('(prefers-reduced-motion: reduce)')
+ let x=0,y=0,tx=0,ty=0,previous=0,scrollUntil=0
+ const center=()=>{tx=ty=0}
+ const reset=()=>{center();x=y=previous=0}
+ const scroll=()=>{center();scrollUntil=performance.now()+140}
+ const move=e=>{
+  if(e.pointerType!=='mouse'||e.buttons||reduced.matches||performance.now()<scrollUntil)return
+  const rect=stage.getBoundingClientRect()
+  if(!rect.width||!rect.height)return
+  const unit=t=>Math.max(-1,Math.min(1,t*2-1))
+  tx=unit((e.clientX-rect.left)/rect.width)
+  ty=-unit((e.clientY-rect.top)/rect.height)
+ }
+ const handlers=[[stage,'pointermove',move],[stage,'pointerleave',center],
+  [stage,'pointercancel',center],[page,'scroll',scroll],[page,'blur',center],
+  [document,'visibilitychange',reset],[reduced,'change',reset]]
+ for(const [el,event,fn] of handlers)el.addEventListener(event,fn,{passive:true})
+ window.addEventListener('pagehide',e=>{
+  reset()
+  if(!e.persisted)for(const [el,event,fn] of handlers)el.removeEventListener(event,fn)
+ })
+ return now=>{
+  const dt=previous?Math.min(80,now-previous):0
+  previous=now
+  const amount=1-Math.exp(-dt/135)
+  const ease=(v,target)=>Math.abs(v-target)<.001?target:v+(target-v)*amount
+  x=ease(x,tx);y=ease(y,ty)
+  return [x,y]
+ }
+}
+
+;
 'use strict';
 // A gzip stream of byte planes. Decode directly into the interleaved WebGL layout.
 async function unpack(url,layout){
@@ -925,7 +963,7 @@ function terminal(shell){
  function txt(ctx,x,y,str,col=ink,w=400,sz=30){
  ctx.font=w+' '+sz+'px Menlo,"DejaVu Sans Mono",monospace';ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(str,x,y)
  }
- const prompt='use app sandbox mcp to spin up 3 vms in swarm manager and design me some headphones cad pcb wiring and a slick 15 sec ad';
+ const prompt='Use App Sandbox MCP to spin up 3 VMs in Swarm Manager and design a pair of headphones. I’ll need a CAD model, PCB layout, wiring diagram and a slick 15-second ad.';
  const sentAt=5.5,typingStart=.38,typingEnd=leadIn+sentAt-1.6;
  // Play short runs with a gradual change of pace across each phrase.
  // A thumb tap and the next letter share a beat, including at a line wrap.
@@ -1812,6 +1850,28 @@ async function init(){
  };
  // Reuse the display chooser and agent sequence without the hero title, typing or return pan.
  const secondDisplay=new URLSearchParams(location.search).get('display')==='second';
+ const offset=heroMotion();
+ // Orbit about the point where the camera looks across the desk. Apply
+ // the same rotation to the room, screen planes, lighting and SVG glyphs.
+ function orbit(view,x,y){
+  if(!x&&!y)return view;
+  const yaw=.062*x,pitch=.036*y;
+  const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
+  const rotated=view.slice();
+  // Blend the focus from laptop to monitor along the existing camera track.
+  const focus=smooth(0,14,view[12]);
+  const px=.91-5.1*focus,py=1.17-.91*focus,pz=2.97-1.69*focus;
+  for(let i=0;i<4;i++){
+   const u=view[i],v=view[4+i],w=view[8+i];
+   const right=c*u-s*v,forward=s*u+c*v;
+   rotated[i]=right;
+   rotated[4+i]=a*forward-b*w;
+   rotated[8+i]=b*forward+a*w;
+   rotated[12+i]+=px*(u-right)+py*(v-rotated[4+i])+pz*(w-rotated[8+i]);
+  }
+  return rotated;
+ }
+ let lastX=0,lastY=0;
  const startFrame=secondDisplay?(leadIn+10.5)*24:0;
  const endFrame=secondDisplay?(leadIn+34.5)*24:duration;
  nowFrame=startFrame;
@@ -1825,13 +1885,16 @@ async function init(){
   if(projectReady||next<(secondDisplay?leadIn+13.65:13.65)*24)nowFrame=next;
   const i=Math.floor(nowFrame),stamp=term.sample(nowFrame/24,i);
   const opening=nowFrame<panStart+panLength+1;
-  if(i!==last||stamp!==terminalTime||(opening&&nowFrame>panStart)){
+  const [x,y]=offset(now);
+  if(x!==lastX||y!==lastY||i!==last||stamp!==terminalTime||(opening&&nowFrame>panStart)){
+   lastX=x;lastY=y;
    if(projectReady&&i>260&&built<cuts.length*3){
     const due=Math.min(cuts.length*3,1+Math.floor((i-260)/9));
     if(built<due)thumbnail();
     if(i>=21.75*24)while(built<cuts.length*3)thumbnail()
    }
-   render(i,null,stamp,opening?openingCamera(nowFrame):null);last=i;
+   const base=opening?openingCamera(nowFrame):path.cameras[shot(i).camera];
+   render(i,null,stamp,orbit(base,x,y));last=i;
    if(!started){
     started=true;
     // Keep the poster up and the prompt clock at zero while the first draw is pending.

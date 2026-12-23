@@ -9,7 +9,7 @@ const mime = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.json':'application/json', '.xml':'application/xml',
   '.txt':'text/plain; charset=utf-8', '.woff':'font/woff', '.svg':'image/svg+xml',
-  '.png':'image/png', '.webp':'image/webp', '.py':'text/plain; charset=utf-8',
+  '.jpg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.py':'text/plain; charset=utf-8',
   '.zip':'application/zip'
 }
 const packages = JSON.parse(readFileSync('worker/packages.json'))

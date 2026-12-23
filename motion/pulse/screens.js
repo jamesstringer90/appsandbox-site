@@ -19,7 +19,7 @@ function terminal(shell){
  function txt(ctx,x,y,str,col=ink,w=400,sz=30){
  ctx.font=w+' '+sz+'px Menlo,"DejaVu Sans Mono",monospace';ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(str,x,y)
  }
- const prompt='use app sandbox mcp to spin up 3 vms in swarm manager and design me some headphones cad pcb wiring and a slick 15 sec ad';
+ const prompt='Use App Sandbox MCP to spin up 3 VMs in Swarm Manager and design a pair of headphones. I’ll need a CAD model, PCB layout, wiring diagram and a slick 15-second ad.';
  const sentAt=5.5,typingStart=.38,typingEnd=leadIn+sentAt-1.6;
  // Play short runs with a gradual change of pace across each phrase.
  // A thumb tap and the next letter share a beat, including at a line wrap.

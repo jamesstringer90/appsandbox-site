@@ -14,7 +14,7 @@ const orbit = read('source/orbit-studio/module.js.in').replace(
 writeFileSync('motion/design-build.js', orbit)
 const pulse = ['packed', 'launch', 'driver', 'edit', 'work', 'studio', 'mac',
   'screens', 'garden', 'surfaces', 'desktop', 'main']
-writeFileSync('motion/pulse/scene.js', bundle(pulse.map(name => 'pulse/' + name)))
-const game = bundle(['game/windows', 'desktops', 'game/graphics', 'game/editor', 'game/main'])
+writeFileSync('motion/pulse/scene.js', bundle(['hero-motion', ...pulse.map(name => 'pulse/' + name)]))
+const game = bundle(['hero-motion', 'game/windows', 'desktops', 'game/graphics', 'game/editor', 'game/main'])
 writeFileSync('motion/game/scene.js', '(()=>{\n' + game + '\n})()')
 copyFileSync('404/index.html', '404.html')

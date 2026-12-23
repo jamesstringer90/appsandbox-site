@@ -422,6 +422,7 @@ async function start(){
   let scale=min(devicePixelRatio||1,2,2560/stageEl.clientWidth,1600/stageEl.clientHeight,Math.sqrt(3600000/stageEl.clientWidth/stageEl.clientHeight))
   canvas.width=Math.round(stageEl.clientWidth*scale);canvas.height=Math.round(stageEl.clientHeight*scale);dirty=true;still.resize();live.resize();aa.resize()
  }
+ const offset=heroMotion()
  let sw=0,sh=0;window.addEventListener("pageshow",()=>sw=0)
  document.onvisibilitychange=()=>{prev=null;dirty=true}
  function frame(now){
@@ -433,7 +434,11 @@ async function start(){
   }
   if(prev!=null)at=(at+limit((now-prev)/1000,0,.5))%duration
   prev=now;clock=at
-  const target=shotCamera(clock-lead), moving=target.some((x,i)=>x!==view[i])
+  const target=shotCamera(clock-lead)
+  const [x,y]=offset(now)
+  target[3]+=.062*x
+  target[4]+=.036*y
+  const moving=target.some((x,i)=>x!==view[i])
   view=target;dirty=dirty||moving
   const settled=!moving
   const {eye,mat}=camera(view)
