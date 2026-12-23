@@ -88,7 +88,7 @@
 .featuredesk .description p{max-width:78ch}
 .matrix .guests .glyph{width:56px;height:56px;display:block;margin:0 auto 10px;color:#2256ab;animation:rise .7s ease both}
 .matrix .guests a:nth-child(2) .glyph{color:#bf481f;animation-delay:.1s}
-.matrix .guests a:nth-child(3) .glyph{color:#6343a5;animation-delay:.2s}
+.matrix .guests a:nth-child(3) .glyph{animation-delay:.2s}
 @keyframes rise{from{opacity:.3;transform:translateY(8px)}}
 .graph-art .bars{transform-origin:0;animation:fillbar 1.05s ease-out both}
 @keyframes fillbar{from{transform:scaleX(.04)}}
