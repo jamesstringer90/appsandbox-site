@@ -19,7 +19,7 @@ const pages = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => n
 const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko']
 const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase()
 const english = pages.filter(path => !locales.slice(1).some(lang => path.startsWith(prefix(lang) + '/')))
-assert.equal(english.length, 17)
+assert.equal(english.length, 18)
 assert.ok(english.includes('/ubuntu-desktop-on-windows/'))
 assert.equal(pages.length, english.length * locales.length)
 assert.deepEqual(new Set(pages), new Set(english.flatMap(path => locales.map(lang => prefix(lang) + path))))
@@ -40,6 +40,12 @@ for (const url of pages) {
   const html = await res.text()
   const locale = locales.slice(1).find(lang => url.startsWith(prefix(lang) + '/')) || 'en'
   const route = url.slice(prefix(locale).length)
+  const vmPath = prefix(locale) + '/virtual-machines/'
+  assert.ok(html.match(/<nav[^>]*id="nav">.*?<\/nav>/s)?.[0].includes('href="' + vmPath + '"'), url)
+  if (route === '/virtual-machines/') {
+    assert.ok(!html.includes('noindex'), url)
+    required(prefix(locale).slice(1) + (locale === 'en' ? '' : '/') + 'media/virtual-machines.jpg')
+  }
   if (route === '/computer-use/') {
     const suffix = locale === 'en' ? '' : '.' + locale.toLowerCase()
     for (const [stage, shot] of [['class="stage-3d"', 'opening'], ['id="second-display"', 'second']]) {
@@ -103,4 +109,4 @@ assert.equal(statSync('motion/pulse/materials/canopy.bin').size % 16, 0)
 assert.equal(JSON.parse(read('motion/pulse/path.json')).cameras[683].length, 16)
 for (const path of ['motion/suzanne-GPL.txt','motion/ATTRIBUTION.txt','motion/xterm-LICENSE.txt',
   'media/OFL.txt','source/orbit-studio/main.js','licenses/ATTRIBUTION.txt']) required(path)
-console.log('Verified 17 pages in 5 languages, static references, generated scripts, meshes and download metadata.')
+console.log('Verified 18 pages in 5 languages, static references, generated scripts, meshes and download metadata.')
