@@ -29,3 +29,8 @@ The Orbit Studio module is distributed under GPL-2.0-or-later. Its editable sour
 Inter Regular and Bold: Copyright 2020 The Inter Project Authors. SIL Open Font License 1.1, see ../media/OFL.txt.
 
 xterm.js: MIT license, see xterm.txt and ../motion/xterm-LICENSE.txt.
+
+Ubuntu 26.04 LTS desktop.png — Konstantinosm2106, 19 April 2026, via Wikimedia Commons. GPL-2.0-or-later.
+https://commons.wikimedia.org/wiki/File:Ubuntu_26.04_LTS_desktop.png
+Scaled to 1000 × 563 for the web. Original image: https://upload.wikimedia.org/wikipedia/commons/1/12/Ubuntu_26.04_LTS_desktop.png
+See ubuntu-desktop-GPL-2.txt. The separate App Sandbox illustration and Orbit Studio overlay are not part of the original screenshot.

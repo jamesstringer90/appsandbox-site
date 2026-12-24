@@ -11,6 +11,11 @@
         fitHeading();
         new ResizeObserver(fitHeading).observe(opening);
     }
+    if (opening) {
+        matchMedia('(max-width:820px)').addEventListener('change', () => {
+            if (frame.appSandbox) launch(frame.appSandbox.mac);
+        });
+    }
     let visible = true;
     new IntersectionObserver(([entry]) => {visible=entry.isIntersecting}).observe(host);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,10 +78,11 @@
         const doc = () => frame.contentDocument;
         const find = selector => doc().querySelector(selector);
         const send = (type, data = {}) => frame.contentWindow.onHostMessage({type, ...data});
+        const compact = opening && matchMedia('(max-width:820px)').matches;
         const machines = [
             ['win-qa','windows','Windows 11','windows11'],
             ['ubuntu-qa','ubuntu','Ubuntu 26.04 LTS','ubuntu2604lts'],
-            mac && ['mac-qa','mac','macOS 27','macos27']
+            mac && !compact && ['mac-qa','mac','macOS 27','macos27']
         ].filter(Boolean).map(([name, os, osName, osType]) => ({
             name, os, osName, osType, id:name, cpuCores:4, ramMb:8192, hddGb:64, networkMode:1,
             gpuMode:1, gpuName:os==='mac' ? 'Apple M5 Max' : mac ? 'App Sandbox Metal GPU' : 'NVIDIA GeForce RTX 5080',
@@ -132,7 +138,7 @@
         },{signal});
         syncDownload();
         document.addEventListener('visibilitychange',scheduleResume,{signal});
-        const platforms = mac ? 'Windows 11、Ubuntu 和 macOS' : 'Windows 11 和 Ubuntu';
+        const platforms = mac && !compact ? 'Windows 11、Ubuntu 和 macOS' : 'Windows 11 和 Ubuntu';
         function animate(duration, paint = () => {}) {
             return new Promise((resolve, reject) => {
                 let elapsed = 0, last = performance.now();
@@ -370,9 +376,11 @@
             await agent.click(get('[data-tool=orbit]'));
             const canvas=get('canvas');
             const yaw=flags.cameraYaw;
-            const dx=Math.min(98,canvas.clientWidth*.32);
+            const dx=Math.min(98,Math.round(canvas.clientWidth*.32));
             await agent.drag(canvas,dx,-30,1550);
             await agent.drag(canvas,-dx-26,12,1700);
+            // The guest updates its camera readout in its own animation frame.
+            await new Promise(resolve => view.defaultView.requestAnimationFrame(() => resolve()));
             await wait(420);
             const rotated=flags.cameraYaw!==yaw;
             const passed=coral && divided && rotated && flags.tool==='orbit' && flags.orbit==='passed';
@@ -400,6 +408,9 @@
             line('• 我會在每臺虛擬機器上編譯相同的原始碼並比較結果。','36');
             await wait(900);
             const build=DesignProject.build();
+            if (compact) {
+                build.html=build.html.replace('</head>', '<link rel="stylesheet" href="/styles/orbit-compact.css"></head>');
+            }
             line('• 透過 App Sandbox MCP 建立本機虛擬機器','1');
             for (const [index,vm] of machines.entries()) await provision(vm,index);
             line('• 開啟 App Sandbox Swarm Manager','1');
@@ -434,16 +445,23 @@
             await wait(1100);
             testing=false;
             maximize(false);
+            const brief = compact;
+            if (brief) {
+                host.classList.add('qa-summary');
+                term.reset();
+                term.write('\x1b[?25l');
+            }
             host.classList.remove('inspect');
             MacDesktop.setMenu($('.mac-host-background'),'Terminal');
             working.textContent='';
-            line('');
+            if (!brief) line('');
             line('• Orbit Studio 測試報告','1');
             for (const {label,passed} of results) {
-                line('  '+label.padEnd(12)+(passed?'透過':'需要複核'),passed?'32':'31');
+                line('  '+label.padEnd(12)+(passed?'通過':'需要複核'),passed?'32':'31');
                 await wait(360);
             }
-            if (passed) {
+            // Keep the per-VM results visible on phones.
+            if (passed && !brief) {
                 line('  材質、網格和視角一致。','32');
                 await wait(2200);
                 await ask('好的，為這個分支建立 PR，在說明中附上測試結果。',3200);
@@ -457,14 +475,14 @@
                 await wait(600);
                 line('');
                 line('• 完成。PR 已包含測試報告。','32');
-            } else {
+            } else if (!passed) {
                 line(match?'• 有一項檢查需要複核。':'• 各平台的場景不同。','31');
             }
             working.textContent='';
             host.classList.add('done');
             lead.node.remove();
             if (!reduce.matches) {
-                await wait(4800);
+                await wait(brief ? 6500 : 4800);
                 if (!signal.aborted && !download.open && !host.matches('.dialog,.launch-menu')) launch(mac);
             }
         }

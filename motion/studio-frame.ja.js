@@ -23,9 +23,9 @@
   for(const entry of entries){
    if(!entry.isIntersecting)continue
    observer.unobserve(entry.target)
-   if(entry.target===stage)frame.src='/motion/pulse/ja.html?v=29'
+   if(entry.target===stage)frame.src='/motion/pulse/ja.html?v=31'
    else if(entry.target===secondary){
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)replay.src='/motion/pulse/ja.html?v=29&display=second'
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)replay.src='/motion/pulse/ja.html?v=31&display=second'
    }else {
     window.loadGuestArtwork()
     for(const name of ['mac-desktop.ja.js?v=14','desktops.ja.js?v=14','design-build.ja.js?v=20','local-clocks.ja.js?v=14','app-documents.ja.js?v=14','play.ja.js?v=22'])load(name)

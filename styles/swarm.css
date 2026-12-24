@@ -189,7 +189,7 @@ html.embedded main.host-desktop{--bottom:68px;--side:max(4vw,(100vw - 1260px) / 
 @media(max-width:1050px){.embedded .host-desktop>.host-taskbar .task-search{display:none}.embedded .host-taskbar .task-icons{gap:14px}}
 @media(max-width:820px){
  .embedded main.host-desktop{--bottom:54px;--side:3vw}
- .embedded .host-desktop .workarea{--library-height:clamp(132px,37%,206px)}
+ .embedded .host-desktop .workarea{--library-height:clamp(254px,48%,290px)}
  .embedded .host-desktop>.host-taskbar{display:none!important}
  .embedded .host-choice,.embedded .mac-host .host-choice{left:50%;transform:translateX(-50%);bottom:8px}
  .embedded .prompt{font-size:clamp(12px,3.26vw,14px);line-height:1.35;margin:4px 8px 9px;gap:6px;padding:8px}
@@ -197,9 +197,17 @@ html.embedded main.host-desktop{--bottom:68px;--side:max(4vw,(100vw - 1260px) / 
  .embedded .transcript{padding:7px 10px 0}
  .embedded .codex-working:empty{display:none}
  .embedded .host-desktop.show:not(.inspect,.dialog,.launch-menu) .library-window{visibility:visible}
+ /* The console always reserves the same space as the visible manager above it. */
+ .embedded .host-desktop .workarea .console-window{height:calc(100% - var(--library-height) - 10px);transition:none}
+ .embedded .host-desktop .workarea .library-window{transition:none}
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes window-in{from{opacity:0;translate:0 17px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
  .embedded .console-window{animation:window-in .45s cubic-bezier(.2,.7,.3,1) both}
  .embedded .library-window{animation:window-in .52s .1s cubic-bezier(.2,.7,.3,1) both}
+}
+@media(max-width:820px) {
+ .embedded .host-desktop.qa-summary .workarea{--library-height:calc(100% - 104px)}
+ .embedded .qa-summary .console-window :is(.prompt,.caption,.codex-working){display:none}
+ .embedded .qa-summary .transcript{padding:11px 14px 0}
 }

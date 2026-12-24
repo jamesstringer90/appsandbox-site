@@ -1,0 +1,27 @@
+/* Preserve the three actions used by the QA script even in small VM tiles. */
+@media (max-width:340px), (max-height:205px) {
+ body{grid-template-rows:18px minmax(0,1fr)}
+ header{padding:0 5px;justify-content:center}
+ header strong{font-size:9px;white-space:nowrap;margin:0}
+ footer,header small,#export,.axis,.nav,#camera-readout,.panel>:not(#add-sphere,.swatches){display:none}
+ main{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) 23px}
+ .viewport{grid-column:1/-1;grid-row:1}
+ .viewport-tools{left:3px;top:3px;padding:1px}
+ .viewport-tools button{height:15px;width:15px;padding:1px}
+ .panel,.panel.inspector{display:flex;justify-content:center;align-items:center;padding:0;overflow:hidden;border:0}
+ .panel .swatches{display:flex;gap:5px;padding:0}
+ .swatch{width:12px;height:12px;border-width:1px}
+ #add-sphere{font-size:9px;width:auto;white-space:nowrap;padding:0}
+}
+@media (max-width:145px), (max-height:115px){
+ .viewport-tools button:not([data-tool=orbit]){display:none}
+ .viewport-tools{background:none;border:none;left:0;top:0}
+ .viewport-tools button{width:12px;height:12px}
+ .panel .swatches{gap:4px}
+ .swatch{height:9px;width:9px}
+ #add-sphere{font-size:0}
+ #add-sphere:before{content:"◇ +";font-size:11px}
+ main{grid-template-columns:33% 67%;grid-template-rows:minmax(0,1fr) 17px}
+ body{grid-template-rows:14px minmax(0,1fr)}
+ header strong{font-size:8px}
+}

@@ -33,6 +33,7 @@ Each VM keeps its installed apps and files between sessions. You choose the AI c
 - [Run DirectX 12 games in a Windows VM](https://appsandbox.io/get-started/#directx-dlss) — If a game offers Direct3D 11 (D3D11) and Direct3D 12 (D3D12), select DirectX 12 in the game and check the active renderer.
 - [Use NVIDIA DLSS in a Windows VM](https://appsandbox.io/get-started/#dlss) — Assign an NVIDIA RTX GPU to the Windows VM on a Windows PC. Supported games can use DLSS without extra VM setup.
 - [Run Windows 11 Arm, Ubuntu or macOS on Apple silicon](https://appsandbox.io/mac/) — Requires macOS 27 or later. Windows 11 Arm supports Direct3D 11 and 12, OpenGL and Vulkan through App Sandbox Metal GPU. macOS guests use Apple's virtual GPU for Metal.
+- [Ubuntu Desktop on Windows 11](https://appsandbox.io/ubuntu-desktop-on-windows/) — Keep WSL for the terminal and run a full GPU-accelerated Ubuntu desktop in a separate VM.
 - [Run an Ubuntu desktop VM on Windows or Mac](https://appsandbox.io/ubuntu/) — Test Linux apps with OpenGL and Vulkan on Ubuntu 26.04 LTS.
 
 ## Project history and signed releases

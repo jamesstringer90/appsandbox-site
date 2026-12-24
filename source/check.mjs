@@ -19,7 +19,8 @@ const pages = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => n
 const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko']
 const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase()
 const english = pages.filter(path => !locales.slice(1).some(lang => path.startsWith(prefix(lang) + '/')))
-assert.equal(english.length, 16)
+assert.equal(english.length, 17)
+assert.ok(english.includes('/ubuntu-desktop-on-windows/'))
 assert.equal(pages.length, english.length * locales.length)
 assert.deepEqual(new Set(pages), new Set(english.flatMap(path => locales.map(lang => prefix(lang) + path))))
 const checksums = JSON.parse(read('checksums.json'))
@@ -95,4 +96,4 @@ assert.equal(statSync('motion/pulse/materials/canopy.bin').size % 16, 0)
 assert.equal(JSON.parse(read('motion/pulse/path.json')).cameras[683].length, 16)
 for (const path of ['motion/suzanne-GPL.txt','motion/ATTRIBUTION.txt','motion/xterm-LICENSE.txt',
   'media/OFL.txt','source/orbit-studio/main.js','licenses/ATTRIBUTION.txt']) required(path)
-console.log('Verified 16 pages in 5 languages, static references, generated scripts, meshes and download metadata.')
+console.log('Verified 17 pages in 5 languages, static references, generated scripts, meshes and download metadata.')

@@ -1,6 +1,6 @@
 # App Sandbox website
 
-This checkout serves 16 pages in five languages (80 URLs) listed in [sitemap.xml](sitemap.xml) and their interactive desktops. The site uses root-relative links. Serve the checkout at the root of an HTTP origin with directory indexes enabled. The generated files are committed, so a static host needs no build step or external asset service.
+This checkout serves 17 pages in five languages (85 URLs) listed in [sitemap.xml](sitemap.xml) and their interactive desktops. The site uses root-relative links. Serve the checkout at the root of an HTTP origin with directory indexes enabled. The generated files are committed, so a static host needs no build step or external asset service.
 
 ## Hosting
 
