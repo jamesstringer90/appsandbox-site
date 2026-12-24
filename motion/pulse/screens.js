@@ -6,7 +6,8 @@ function box(c,x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.roundRect(x,y,
 const smooth=(a,b,t)=>{let q=Math.min(1,Math.max(0,(t-a)/(b-a)));return q*q*(3-2*q)};
 function gradient(g,...colors){colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
 function terminal(shell){
- const back=surface(2400,1551),ctx=surface(2400,1551);back.scale(1.5,1.5);ctx.scale(1.5,1.5);
+ const back=surface(shell.width,shell.height),ctx=surface(shell.width,shell.height);
+ for(const layer of [back,ctx])layer.scale(shell.width/1600,shell.height/1034);
  const c=back;
  c.drawImage(shell,0,0,1600,1034);
  c.shadowBlur=45;c.shadowOffsetY=18;c.shadowColor='#05052099';box(c,149,125,1302,749,19,'#17171b');c.shadowColor='transparent';

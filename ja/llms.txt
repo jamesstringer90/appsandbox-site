@@ -5,6 +5,7 @@
 - [App Sandbox](https://appsandbox.io/ja/) — PC や Mac で AI エージェントに GPU 対応の専用仮想マシンを割り当て、作業を続けながらバックグラウンドでコンピューター操作を任せられます。
 - [Windows 11 Home で GPU 対応の仮想マシンを使う](https://appsandbox.io/ja/windows-11-home/) — Windows 11 Home の仮想マシンで Windows や Ubuntu を実行。Pro にアップグレードせずに別のデスクトップにアプリを入れ、GPU を共有できます。
 - [1 台の Mac で Windows、Ubuntu、macOS を実行](https://appsandbox.io/ja/mac/) — Apple シリコン搭載 Mac で Codex や Claude Code に専用のデスクトップを割り当て、作業を続けながらローカル仮想マシンで Windows、Ubuntu、macOS を実行できます。
+- [Windows 11 で Ubuntu デスクトップを使う](https://appsandbox.io/ja/ubuntu-desktop-on-windows/) — ターミナルには WSL を使いながら、独立した VM で GPU 加速対応の Ubuntu デスクトップ環境を丸ごと実行できます。
 - [Windows や Mac の VM で Ubuntu を使う](https://appsandbox.io/ja/ubuntu/) — Windows 11 または Apple シリコン搭載 Mac 上の Ubuntu 26.04 LTS デスクトップ VM で Linux アプリをテスト。普段のデスクトップやアプリを開いたまま使えます。
 - [Skydive などのコンピューター操作エージェントを VM で実行](https://appsandbox.io/ja/computer-use/) — ChatGPT Skydive が仮想マシン（VM）で作業している間も、手元のマウスとキーボードは自由に使えます。App Sandbox なら、複数のエージェントにそれぞれ専用の VM を割り当て、作業の様子を並べて確認できます。
 - [GPU アクセラレーション対応の仮想マシンを作成](https://appsandbox.io/ja/get-started/) — Windows 11 Home、Pro、Apple シリコンで GPU 対応 VM を作成。DirectX 12、Vulkan、OpenGL、Metal の対応状況を比較し、Windows VM で NVIDIA DLSS を使えます。

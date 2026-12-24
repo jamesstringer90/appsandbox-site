@@ -5,6 +5,7 @@
 - [App Sandbox](https://appsandbox.io/zh-cn/) — 在你的 PC 或 Mac 上为 AI 智能体分配专属 GPU 加速虚拟机。智能体在后台操作电脑，你可以继续工作。
 - [在 Windows 11 家庭版上运行 GPU 加速虚拟机](https://appsandbox.io/zh-cn/windows-11-home/) — 在 Windows 11 家庭版上通过虚拟机运行 Windows 或 Ubuntu。在独立桌面安装应用，共享 GPU，无需升级到专业版。
 - [在同一台 Mac 上运行 Windows、Ubuntu 和 macOS](https://appsandbox.io/zh-cn/mac/) — 在搭载 Apple 芯片的 Mac 上为 Codex 或 Claude Code 分配独立桌面。你工作时，本地虚拟机可同时运行 Windows、Ubuntu 或 macOS。
+- [Windows 11 上的 Ubuntu 桌面](https://appsandbox.io/zh-cn/ubuntu-desktop-on-windows/) — 用 WSL 处理命令行任务，同时在独立虚拟机里运行完整的 GPU 加速 Ubuntu 桌面。
 - [在 Windows 或 Mac 的虚拟机里运行 Ubuntu](https://appsandbox.io/zh-cn/ubuntu/) — 在 Windows 11 电脑或搭载 Apple 芯片的 Mac 上，通过 Ubuntu 26.04 LTS 桌面虚拟机测试 Linux 应用，同时保持原有桌面和应用运行。
 - [在虚拟机中运行 Skydive 等电脑操作智能体](https://appsandbox.io/zh-cn/computer-use/) — 在虚拟机里运行 ChatGPT Skydive，不占用自己的鼠标和键盘。使用 App Sandbox 为每个智能体分配独立桌面，并排查看它们的工作进展。
 - [创建 GPU 加速虚拟机](https://appsandbox.io/zh-cn/get-started/) — 在 Windows 11 家庭版、专业版或搭载 Apple 芯片的 Mac 上创建 GPU 加速虚拟机。对比 DirectX 12、Vulkan、OpenGL 和 Metal 支持，并在 Windows 虚拟机中使用 NVIDIA DLSS。

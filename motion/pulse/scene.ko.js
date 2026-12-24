@@ -950,7 +950,8 @@ function box(c,x,y,w,h,r,color){c.fillStyle=color;c.beginPath();c.roundRect(x,y,
 const smooth=(a,b,t)=>{let q=Math.min(1,Math.max(0,(t-a)/(b-a)));return q*q*(3-2*q)};
 function gradient(g,...colors){colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
 function terminal(shell){
- const back=surface(2400,1551),ctx=surface(2400,1551);back.scale(1.5,1.5);ctx.scale(1.5,1.5);
+ const back=surface(shell.width,shell.height),ctx=surface(shell.width,shell.height);
+ for(const layer of [back,ctx])layer.scale(shell.width/1600,shell.height/1034);
  const c=back;
  c.drawImage(shell,0,0,1600,1034);
  c.shadowBlur=45;c.shadowOffsetY=18;c.shadowColor='#05052099';box(c,149,125,1302,749,19,'#17171b');c.shadowColor='transparent';
@@ -1562,9 +1563,11 @@ async function init(){
  ]);
  const mac=(w,h,app='Finder',scale=2)=>macDesktop(atlas,w,h,app,scale);
  const ui={symbols};
- const term=terminal(mac(1600,1034,'Terminal',1.5));
+ const maxDimension=2560;
+ const term=terminal(mac(1600,1034,'Terminal',maxDimension/1600));
  const screen=manager(ui,mac(960,540,'App Sandbox'),mac(478,250.5,'Final Cut Pro'));
- const laptop=texture(),monitor=texture(),background=texture();
+ // The laptop is mipmapped on upload. Use linear interpolation within and between levels.
+ const laptop=texture(null,true),monitor=texture(),background=texture();
  const cursors=Array.from({length:32},(_,i)=>texture(pointer((i>>1)%4,i%2,i&8,i&16),true));
 
  const plane=program(`
@@ -1839,9 +1842,10 @@ async function init(){
  let last=-1,nowFrame=0,previous=null,active=false,raf=0,projectReady=false,started=false;
  let horizontal=1,vertical=1,waiting=false;
  const size=()=>{
-  const w=Math.min(1920,Math.max(720,Math.round(board.clientWidth*devicePixelRatio)));
-  if(!board.clientWidth||!board.clientHeight)return;
-  const h=Math.round(w*board.clientHeight/board.clientWidth);
+  const {clientWidth:width,clientHeight:height}=board;
+  if(!width||!height)return;
+  const scale=Math.min(maxDimension/width,maxDimension/height,Math.max(720/width,devicePixelRatio||1));
+  const w=Math.max(1,Math.round(width*scale)),h=Math.max(1,Math.round(height*scale));
   const extra=secondDisplay?0:Math.min(146,board.clientHeight*.26/1.26);
   vertical=1-extra/board.clientHeight;
   horizontal=vertical*h*16/(w*9);

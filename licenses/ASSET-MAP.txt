@@ -15,3 +15,5 @@ motion/desktop-art.js → Windows reference-derived wallpaper, Canonical mascot,
 motion/mac-desktop.js → original wallpaper and authored system-icon approximations; see ATTRIBUTION.txt.
 
 media/400Regular.woff and media/700Bold.woff → Inter, media/OFL.txt.
+
+media/ubuntu-26-04-desktop.png → Ubuntu 26.04 LTS desktop.png, Wikimedia Commons, see ATTRIBUTION.txt.

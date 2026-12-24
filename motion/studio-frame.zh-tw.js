@@ -23,9 +23,9 @@
   for(const entry of entries){
    if(!entry.isIntersecting)continue
    observer.unobserve(entry.target)
-   if(entry.target===stage)frame.src='/motion/pulse/zh-tw.html?v=29'
+   if(entry.target===stage)frame.src='/motion/pulse/zh-tw.html?v=31'
    else if(entry.target===secondary){
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)replay.src='/motion/pulse/zh-tw.html?v=29&display=second'
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)replay.src='/motion/pulse/zh-tw.html?v=31&display=second'
    }else {
     window.loadGuestArtwork()
     for(const name of ['mac-desktop.zh-tw.js?v=14','desktops.zh-tw.js?v=14','design-build.zh-tw.js?v=20','local-clocks.zh-tw.js?v=14','app-documents.zh-tw.js?v=14','play.zh-tw.js?v=22'])load(name)
