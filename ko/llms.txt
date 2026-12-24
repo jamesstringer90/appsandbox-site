@@ -1,0 +1,20 @@
+# App Sandbox · 한국어
+
+> PC나 Mac에서 AI 에이전트마다 GPU 가속 가상 머신을 할당하세요. 에이전트가 백그라운드에서 컴퓨터를 사용하는 동안 내 작업을 계속할 수 있습니다.
+
+- [App Sandbox](https://appsandbox.io/ko/) — PC나 Mac에서 AI 에이전트마다 GPU 가속 가상 머신을 할당하세요. 에이전트가 백그라운드에서 컴퓨터를 사용하는 동안 내 작업을 계속할 수 있습니다.
+- [Windows 11 Home에서 GPU 가속 VM 실행](https://appsandbox.io/ko/windows-11-home/) — Windows 11 Home의 가상 머신에서 Windows 또는 Ubuntu를 실행하세요. Pro 업그레이드 없이 별도의 데스크톱에 앱을 설치하고 GPU를 공유할 수 있습니다.
+- [Mac 한 대에서 Windows, Ubuntu, macOS 실행](https://appsandbox.io/ko/mac/) — Apple Silicon Mac에서 Codex나 Claude Code에 전용 데스크톱을 주세요. 작업을 계속하면서 로컬 가상 머신에서 Windows, Ubuntu 또는 macOS를 실행하세요.
+- [Windows 또는 Mac의 VM에서 Ubuntu 실행](https://appsandbox.io/ko/ubuntu/) — Windows 11 또는 Apple Silicon Mac의 Ubuntu 26.04 LTS 데스크톱 VM에서 Linux 앱을 테스트하세요. 평소 쓰는 데스크톱과 앱은 그대로 열어 두세요.
+- [VM에서 Skydive와 다른 컴퓨터 사용 에이전트 실행](https://appsandbox.io/ko/computer-use/) — 마우스와 키보드를 계속 사용하면서 VM에서 ChatGPT Skydive를 실행하세요. App Sandbox로 에이전트마다 전용 데스크톱을 할당하고 여러 작업을 나란히 지켜보세요.
+- [GPU 가속 가상 머신 만들기](https://appsandbox.io/ko/get-started/) — Windows 11 Home, Pro 또는 Apple Silicon에서 GPU 가속 VM을 만드세요. DirectX 12, Vulkan, OpenGL, Metal 지원 범위를 비교하고 Windows VM에서 NVIDIA DLSS를 사용하세요.
+- [지원 호스트 및 게스트 운영 체제](https://appsandbox.io/ko/platforms/) — Windows 11 PC 또는 Apple Silicon Mac에서 실행할 수 있는 Windows, Ubuntu, macOS 가상 머신과 게스트별 GPU 지원 범위를 확인하세요.
+- [게임 개발과 AI 플레이 테스트](https://appsandbox.io/ko/gaming/) — App Sandbox MCP로 GPU 가속 Windows VM에서 게임을 테스트하세요. 에이전트가 게임을 조작하는 동안 PC를 계속 사용할 수 있습니다.
+- [뷰어에서 VM 제어하기](https://appsandbox.io/ko/viewer/) — 창 모드와 전체 화면을 전환하고 게스트에 단축키를 보내며 데스크톱 간에 파일을 옮기세요.
+- [Windows 및 Mac용 App Sandbox 다운로드](https://appsandbox.io/ko/download/) — Windows 11 x64, Windows on Arm 또는 Apple Silicon용 무료 빌드를 다운로드하고 첫 가상 머신을 설정하세요.
+- [App Sandbox 및 VM 업데이트](https://appsandbox.io/ko/upgrade/) — 데스크톱 앱은 내 컴퓨터에서, 게스트 구성 요소는 각 가상 머신에서 실행됩니다. 게스트 파일을 교체하지 않고 필요한 부분만 업데이트하세요.
+- [가상 머신 API, MCP 도구 및 Python SDK](https://appsandbox.io/ko/api/) — App Sandbox MCP, Python 또는 HTTP로 로컬 가상 머신을 제어하세요. 마우스와 키보드 입력을 보내고 파일을 전송하며 스크린샷을 찍을 수 있습니다.
+- [크로스 플랫폼 앱 테스트 자동화](https://appsandbox.io/ko/developers/) — Mac 한 대의 Windows, Ubuntu, macOS VM이나 PC 한 대의 Windows, Ubuntu VM에서 앱을 테스트하세요. MCP, Python 또는 HTTP API로 QA를 자동화하세요.
+- [App Sandbox 라이선스](https://appsandbox.io/ko/license/) — App Sandbox는 무료 오픈 소스 소프트웨어입니다. 자체 소스 코드에는 MIT 라이선스가 적용되며 번들 구성 요소는 각각 원래 라이선스를 따릅니다.
+- [App Sandbox 가이드](https://appsandbox.io/ko/guides/) — Windows와 Mac에서 가상 머신 설정, 3D 앱 실행, 게임 테스트 및 AI 에이전트 연결 방법을 알아보세요.
+- [AI 클라이언트를 App Sandbox에 연결하기](https://appsandbox.io/ko/connect/) — Windows 또는 macOS에서 MCP를 통해 Codex CLI, Claude Code, ChatGPT 데스크톱이나 GitHub Copilot을 App Sandbox에 연결하세요. 읽기 전용 VM 목록 조회로 연결을 확인하세요.

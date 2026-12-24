@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html data-route="/api/" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><script src="/language.js"></script><title>虚拟机 API、MCP 工具和 Python SDK | App Sandbox</title><meta content="通过 App Sandbox MCP、Python 或 HTTP 控制本地虚拟机。发送鼠标和键盘输入，传输文件并截屏。" name="description"/><meta content="max-image-preview:large" name="robots"/><link href="https://appsandbox.io/zh-cn/api/" rel="canonical"/><meta content="website" property="og:type"/><meta content="https://appsandbox.io/zh-cn/api/" property="og:url"/><meta content="虚拟机 API、MCP 工具和 Python SDK | App Sandbox" property="og:title"/><meta content="通过 App Sandbox MCP、Python 或 HTTP 控制本地虚拟机。发送鼠标和键盘输入，传输文件并截屏。" property="og:description"/><meta content="https://appsandbox.io/media/app-sandbox-list.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="/assets/1bd6d68bc7bcb9cb.svg" rel="icon"/><link as="font" crossorigin="" href="/media/700Bold.woff" rel="preload" type="font/woff"/><link href="/design.css?v=28" rel="stylesheet"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"虚拟机 API、MCP 工具和 Python SDK","url":"https://appsandbox.io/zh-cn/api/","description":"通过 App Sandbox MCP、Python 或 HTTP 控制本地虚拟机。发送鼠标和键盘输入，传输文件并截屏。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"App Sandbox","url":"https://appsandbox.io/zh-cn/"},"headline":"API、MCP 工具和 Python SDK","author":{"@type":"Organization","name":"App Sandbox"},"image":"https://appsandbox.io/media/connect-mcp.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://appsandbox.io/zh-cn/api/#webpage","url":"https://appsandbox.io/zh-cn/api/","primaryImageOfPage":{"@type":"ImageObject","url":"https://appsandbox.io/media/connect-mcp.png","width":1836,"height":870}}}</script><script defer="" src="/zh-cn/design.js"></script><link href="/motion/experience.css?v=28" rel="stylesheet"/><script defer="" src="/motion/app-documents.zh-cn.js?v=14"></script><script defer="" src="/motion/play.zh-cn.js"></script><link href="https://appsandbox.io/api/" hreflang="en" rel="alternate"/><link href="https://appsandbox.io/zh-cn/api/" hreflang="zh-CN" rel="alternate"/><link href="https://appsandbox.io/zh-tw/api/" hreflang="zh-TW" rel="alternate"/><link href="https://appsandbox.io/ja/api/" hreflang="ja" rel="alternate"/><link href="https://appsandbox.io/ko/api/" hreflang="ko" rel="alternate"/><link href="https://appsandbox.io/api/" hreflang="x-default" rel="alternate"/><meta content="en_US" property="og:locale:alternate"/><meta content="zh_CN" property="og:locale"/><meta content="zh_TW" property="og:locale:alternate"/><meta content="ja_JP" property="og:locale:alternate"/><meta content="ko_KR" property="og:locale:alternate"/><link href="/language.css" rel="stylesheet"/></head><body class="guide"><a class="skip" href="#main">跳到正文</a><svg aria-hidden="true" class="assetdefs" height="0" style="position:absolute" width="0"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+  <defs>
+
+    <linearGradient id="woodTop" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"></stop>
+      <stop offset="100%" stop-color="#F59E0B"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontLeft" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"></stop>
+      <stop offset="100%" stop-color="#B45309"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontRight" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309"></stop>
+      <stop offset="100%" stop-color="#92400E"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodInside" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"></stop>
+      <stop offset="100%" stop-color="#451A03"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="sandGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"></stop>
+      <stop offset="100%" stop-color="#FACC15"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app1Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"></stop>
+      <stop offset="100%" stop-color="#60A5FA"></stop>
+    </linearGradient>
+    <linearGradient id="app1Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"></stop>
+      <stop offset="100%" stop-color="#2563EB"></stop>
+    </linearGradient>
+    <linearGradient id="app1Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"></stop>
+      <stop offset="100%" stop-color="#1D4ED8"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"></stop>
+      <stop offset="100%" stop-color="#34D399"></stop>
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"></stop>
+      <stop offset="100%" stop-color="#047857"></stop>
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"></stop>
+      <stop offset="100%" stop-color="#059669"></stop>
+    </linearGradient>
+  </defs>
+
+
+  <rect fill="transparent" height="512" width="512"></rect>
+
+
+  <g transform="translate(0, 30)">
+
+
+    <ellipse cx="256" cy="400" fill="rgba(0,0,0,0.15)" filter="blur(4px)" rx="220" ry="30"></ellipse>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="256,120 48,224 88,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="256,120 464,224 424,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodInside)" points="256,140 88,224 88,248 256,164" stroke="url(#woodInside)" stroke-width="8"></polygon>
+      <polygon fill="#692b0a" points="256,140 424,224 424,248 256,164" stroke="#692b0a" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#sandGrad)" points="256,164 424,248 256,332 88,248" stroke="url(#sandGrad)" stroke-width="8"></polygon>
+
+    </g>
+
+
+
+
+
+    <g fill="#A16207" opacity="0.5">
+      <circle cx="256" cy="200" r="3"></circle>
+      <circle cx="200" cy="230" r="2.5"></circle>
+      <circle cx="320" cy="220" r="2"></circle>
+      <circle cx="150" cy="235" r="2.5"></circle>
+      <circle cx="380" cy="235" r="2"></circle>
+      <circle cx="256" cy="280" r="3"></circle>
+      <circle cx="220" cy="270" r="2.5"></circle>
+      <circle cx="300" cy="270" r="2.5"></circle>
+      <circle cx="170" cy="250" r="2"></circle>
+      <circle cx="350" cy="250" r="2"></circle>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+
+
+
+      <g transform="translate(135, 135) scale(1.5)">
+        <g stroke="#1D4ED8">
+
+          <polygon fill="url(#app1Top)" points="0,0 48,24 64,16 16,-8"></polygon>
+
+          <polygon fill="url(#app1Right)" points="48,88 64,80 64,16 48,24"></polygon>
+
+          <polygon fill="url(#app1Left)" points="0,64 48,88 48,24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
+
+          <rect fill="#FFFFFF" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none"></path>
+
+          <circle cx="10" cy="10" fill="#EF4444" r="2.5" stroke="none"></circle>
+          <circle cx="17" cy="10" fill="#FACC15" r="2.5" stroke="none"></circle>
+          <circle cx="24" cy="10" fill="#22C55E" r="2.5" stroke="none"></circle>
+
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="24" x="10" y="24"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="14" x="10" y="34"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="20" x="10" y="44"></rect>
+        </g>
+      </g>
+
+
+
+
+      <g transform="translate(290, 170) scale(1.5)">
+        <g stroke="#047857">
+
+          <polygon fill="url(#app2Top)" points="-16,-8 0,0 48,-24 32,-32"></polygon>
+
+          <polygon fill="url(#app2Left)" points="-16,56 0,64 0,0 -16,-8"></polygon>
+
+          <polygon fill="url(#app2Right)" points="0,64 48,40 48,-24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
+
+          <rect fill="#064E3B" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none"></path>
+          <circle cx="38" cy="10" fill="#10B981" r="2.5" stroke="none"></circle>
+
+          <path d="M 10,24 L 14,28 L 10,32" fill="none" stroke="#34D399" stroke-width="2.5"></path>
+          <rect fill="#34D399" height="4" stroke="none" width="6" x="18" y="28"></rect>
+
+          <circle cx="14" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <circle cx="24" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <line stroke="#10B981" stroke-width="1.5" x1="17" x2="21" y1="46" y2="46"></line>
+        </g>
+      </g>
+
+    </g>
+
+
+
+
+
+
+    <g fill="#FDE047">
+      <ellipse cx="145" cy="238" rx="22" ry="11"></ellipse>
+      <ellipse cx="176" cy="254" rx="28" ry="14"></ellipse>
+      <ellipse cx="207" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="231" cy="257" rx="20" ry="10"></ellipse>
+    </g>
+
+
+    <g fill="#FDE047">
+      <ellipse cx="266" cy="256" rx="20" ry="10"></ellipse>
+      <ellipse cx="290" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="326" cy="250" rx="28" ry="14"></ellipse>
+      <ellipse cx="362" cy="232" rx="22" ry="11"></ellipse>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="48,224 256,328 256,308 88,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="464,224 256,328 256,308 424,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontLeft)" points="48,224 256,328 256,392 48,288" stroke="url(#woodFrontLeft)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontRight)" points="256,328 464,224 464,288 256,392" stroke="url(#woodFrontRight)" stroke-width="8"></polygon>
+
+    </g>
+
+  </g>
+</symbol><g id="i-agent" stroke-width="1.55">
+        <rect height="6.9" rx="2" width="9" x="1.5" y="3.8"></rect>
+        <path d="M6 1.4v2M4.35 7.1v.35M7.65 7.1v.35"></path>
+    </g><symbol id="i-log" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8m-8 4h8m-8 4h5"></path></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1" stroke-width="3.5"></path></symbol><symbol id="i-swarm" viewBox="0 0 24 24">
+        <use href="#i-agent"></use><use href="#i-agent" x="12"></use>
+        <use href="#i-agent" y="12"></use><use href="#i-agent" x="12" y="12"></use>
+    </symbol><symbol id="i-window-options" viewBox="0 0 24 24"><path d="M21 10v4l-2.4.5-1.2 2 .8 2.3-3.4 2-1.6-1.8h-2.4l-1.6 1.8-3.4-2 .8-2.3-1.2-2L3 14v-4l2.4-.5 1.2-2-.8-2.3 3.4-2L10.8 5h2.4l1.6-1.8 3.4 2-.8 2.3 1.2 2z"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"></path></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"></path></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4L20 11q1.5 1 0 2L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"></path></symbol><symbol id="i-connect-idd" viewBox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="4"></rect><path d="M12 17v3m-4 0h8"></path></symbol><symbol id="i-ssh" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"></path></symbol><symbol id="i-shutdown" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.25a8 8 0 1 0 10 0"></path></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 2L9 19l-6 2zM14 5l5 5"></path></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q0 2 2 2h7q2 0 2-2l1-13M10 10v7m4-7v7"></path></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect height="14" rx="2" width="14" x="5" y="5"></rect><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"></path></symbol><symbol id="i-memory" viewBox="0 0 24 24"><rect height="11" rx="1.5" width="20" x="2" y="6"></rect><path d="M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"></path></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="m2 14 3-9h14l3 9M6 16h.1m3.4 0h.1"></path><rect height="7" rx="2" width="20" x="2" y="13"></rect></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect height="12" rx="2" width="20" x="2" y="5"></rect><circle cx="9" cy="11" r="3"></circle><path d="M16 9h2m-2 4h2M6 17v3h9v-3"></path></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect height="5" rx="1" width="6" x="9" y="3"></rect><rect height="5" rx="1" width="6" x="2" y="16"></rect><rect height="5" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4M5 16v-4h14v4"></path></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"></circle><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M6 8v8m0-1q12 0 12-6"></path></symbol><symbol id="i-windows11" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"></path></symbol><symbol id="i-ubuntu2604lts" viewBox="0 0 32 32">
+        <g id="ubuntu-segment"><circle cx="3.6" cy="16" r="3.15"></circle><path d="M7.8 10.7A9.8 9.8 0 0 1 20 7.05" fill="none" stroke="currentColor" stroke-width="4.1"></path></g>
+        <use href="#ubuntu-segment" transform="rotate(120 16 16)"></use><use href="#ubuntu-segment" transform="rotate(240 16 16)"></use>
+    </symbol><symbol id="i-macos27" viewBox="0 0 32 32"><path d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z" fill-rule="evenodd"></path></symbol></defs></svg><header><div class="wrap bar"><a class="word" href="/zh-cn/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><nav aria-label="主菜单" id="nav"><a href="/zh-cn/computer-use/">电脑操作</a><a href="/zh-cn/gaming/">游戏开发</a><a href="/zh-cn/guides/">指南</a><a href="/zh-cn/developers/">开发者</a><a class="mobilegit" href="https://github.com/jamesstringer90/appsandbox">GitHub</a></nav><div class="actions"><details class="locales"><summary aria-label="语言"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg><span>简中</span></summary><div class="languages"><a href="/api/" hreflang="en" lang="en">English</a><a aria-current="true" href="/zh-cn/api/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/zh-tw/api/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/api/" hreflang="ja" lang="ja">日本語</a><a href="/ko/api/" hreflang="ko" lang="ko">한국어</a></div></details><a aria-label="GitHub 仓库" class="git" href="https://github.com/jamesstringer90/appsandbox"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.7.08-.7 1.13.09 1.73 1.17 1.73 1.17 1 1.73 2.65 1.22 3.3.94.09-.73.39-1.22.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.25 1.17-3.04-.12-.28-.5-1.43.1-2.99 0 0 .96-.3 3.12 1.17a10.8 10.8 0 0 1 5.68 0c2.16-1.47 3.11-1.17 3.11-1.17.61 1.56.23 2.71.12 2.99a4.36 4.36 0 0 1 1.15 3.04c0 4.35-2.64 5.3-5.16 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.53A11.3 11.3 0 0 0 12 .9Z"></path></svg><span>GitHub</span></a><a class="button small" href="/zh-cn/download/">下载</a><button aria-controls="nav" aria-expanded="false" aria-label="导航" id="menu"><svg height="21" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="21"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button></div></div></header><main id="main"><div class="wrap shell"><div class="intro arthead"><div class="crumb"><a href="/zh-cn/guides/">指南</a>   / 开发者文档</div><h1>API 和 MCP 参考</h1><div class="workdesk ui-detail" data-art="api" data-surface="api" data-system="pc"><div class="wintitle"><i></i><svg aria-hidden="true" class="asbmini" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</div><div class="app-viewport"><iframe aria-hidden="true" class="app-ui" inert="" tabindex="-1" title="App Sandbox"></iframe></div></div><div class="description"><p>使用本地 App Sandbox 服务管理虚拟机、发送输入并检查结果。HTTP API、MCP 工具和 Python SDK 共用同一台主机。</p><div class="quick"><a href="#connect-and-discover-capabilities">连接 <span aria-hidden="true">→</span></a><a href="#vm-identity-and-status">查找虚拟机 <span aria-hidden="true">→</span></a><a href="#viewers-and-screenshots">截屏 <span aria-hidden="true">→</span></a></div></div></div><div class="columns"><div class="toc"><b>本页内容</b><a href="#start-appsandbox">启动 App Sandbox</a><a href="#connect-and-discover-capabilities">连接并查询支持的功能</a><a href="#vm-identity-and-status">虚拟机标识和状态</a><a href="#create-and-manage-vms">创建和管理虚拟机</a><a href="#templates-snapshots-and-branches">模板、快照和分支</a><a href="#swarm-manager">Swarm Manager</a><a href="#file-transfers">文件传输</a><a href="#viewers-and-screenshots">查看器和截图</a><a href="#desktop-input-and-user-control">桌面输入和用户控制</a><a href="#ssh-and-key-deployment">SSH 和密钥部署</a><a href="#status-events">状态事件</a><a href="#http-routes">HTTP 路由</a><a href="#http-status-and-errors">HTTP 状态码和错误</a></div><article class="article"><h2 id="start-appsandbox">启动 App Sandbox</h2>
+<p><strong>正常打开 AppSandbox 图形界面时，API 和 MCP 服务都会自动启动。</strong> 直接打开 AppSandbox 即可使用这两项服务。也可以选择无界面模式，在不显示管理窗口的情况下运行相同的服务。Swarm Manager 和主机显示器检测需要桌面应用。</p>
+<p>要使用无界面模式，请在具有管理员权限的终端中启动主机程序。</p>
+<p>Windows 上，请通过 <strong>以管理员身份运行</strong>选项打开 PowerShell 或 Windows 终端，然后运行以下命令。无界面主机程序必须以管理员权限运行，才能创建和运行虚拟机并提供本地 API 和 MCP 端点。</p>
+<div class="snippet"><div><span>PowerShell</span><button class="copy" type="button">复制</button></div><pre>appsandbox.exe --headless</pre></div>
+<p>macOS：</p>
+<div class="snippet"><div><span>sh</span><button class="copy" type="button">复制</button></div><pre>sudo /Applications/AppSandbox.app/Contents/MacOS/AppSandbox --headless</pre></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>主机</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows</td>
+<td>Windows 11（内部版本 22000 或更高版本）、对应架构的 x64 或 ARM64 版 AppSandbox、管理员权限和“虚拟机平台”功能</td>
+</tr>
+<tr class="even">
+<td>macOS</td>
+<td>搭载 Apple 芯片的 Mac，运行 macOS 27 或更高版本，支持虚拟化。使用 <code>sudo</code> 提权可直接启动无界面模式</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 macOS 上，使用 <code>sudo</code> 启动时，会使用调用者的虚拟机注册信息和恢复镜像缓存。对于原生 macOS 虚拟机，请从当前登录用户的会话启动，并确保其登录钥匙串已解锁。单独的 root 安全会话可能导致 macOS 无法安装或启动。无界面模式同样有此要求。</p>
+<p>虚拟机运行图形桌面。即使没有打开查看器窗口，也可以截屏和执行桌面自动化操作。</p>
+<h2 id="connect-and-discover-capabilities">连接并查询支持的功能</h2>
+<p>服务监听 <code>127.0.0.1</code>。AppSandbox 将选定的端点和每次启动生成的持有者令牌写入 <code>host.json</code>：</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>主机</th>
+<th>服务发现文件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows</td>
+<td><code>%ProgramData%\AppSandbox\host.json</code></td>
+</tr>
+<tr class="even">
+<td>macOS</td>
+<td><code>~/Library/Application Support/AppSandbox/host.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>文件包含 <code>endpoint</code>， <code>port</code>， <code>token</code>， <code>pid</code>， <code>version</code>， <code>apiVersion</code>， <code>mcpEndpoint</code>和 <code>mcpTransport</code>。启动 AppSandbox 后再读取该文件，确保客户端使用当前的连接信息。请像保护密码一样保护令牌。连接成功的客户端可以控制虚拟机并访问主机文件。请勿将 <code>host.json</code> 及其内容放入提示词、日志或版本控制系统。</p>
+<h3 id="python">Python SDK</h3>
+<p><a href="/sdk/app-sandbox-python.zip">下载 Python SDK 和四个示例（ZIP）</a>，用于列出、启动和停止虚拟机，以及流式接收状态事件。</p>
+<p>复制 <a href="/sdk/asb.py"><code>asb.py</code></a> 到脚本所在的目录，或者将 <code>tools/headless-api</code> 添加到 Python 路径。SDK 仅依赖 Python 标准库。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>import asb
+
+c = asb.connect()
+print(c.host())
+print(c.version()["capabilities"])</pre></div>
+<p><code>asb.connect()</code> 会查找正在运行的主机程序并检查响应。也支持显式指定连接参数，例如 <code>asb.connect(endpoint=..., token=...)</code>。</p>
+<p>查询方法返回解析后的 JSON。发生 HTTP 错误时会抛出 <code>asb.ApiError</code> 异常。异常对象提供 <code>status</code> 和 <code>body</code>。资源不存在时会抛出 <code>asb.ApiNotFound</code>，它也继承自 <code>KeyError</code>。操作方法返回 <code>(http_status, body)</code>，调用方应先检查状态，再使用结果。</p>
+<h3 id="http">HTTP</h3>
+<p>将服务发现文件中的 <code>endpoint</code> 与以下前缀下的路由组合使用： <code>/v1</code>。请发送 <code>Authorization: Bearer &lt;token&gt;</code> 以验证请求身份。另需发送 <code>Content-Type: application/json</code> 以标识 JSON 请求体。 <code>GET /v1/version</code> 无需身份验证。请发送 <code>{}</code> 作为没有选项的 POST 或 PUT 操作的请求体。</p>
+<p><code>GET /v1/operations</code> 返回操作目录，包含每项操作的名称、HTTP 方法、路径和输入架构。在 Python 中可通过以下方法查看： <code>c.operations()</code>，调用操作时使用 <code>c.operation(operation_name, **arguments)</code>。</p>
+<p>直接调用 HTTP 接口时，请在 <code>operations</code> 中查找匹配的 <code>name</code>。使用该条目的 <code>method</code>，并将 <code>path</code> 搭配 <code>/v1</code>前缀使用。将路径参数（例如 <code>{vm_id}</code>）替换为实际值。仅将剩余的 <code>inputSchema</code> 参数放入 JSON 请求体。</p>
+<h3 id="mcp">MCP</h3>
+<ol type="1">
+<li>打开 App Sandbox，在工具栏中选择 <strong>MCP online</strong>。</li>
+<li>选择 <strong>ChatGPT 桌面版</strong>， <strong>Codex CLI</strong>， <strong>Claude Code</strong>， <strong>VS Code 中的 GitHub Copilot</strong> 或 <strong>其他 MCP 客户端</strong>。请按照这台电脑上对应客户端的说明操作。</li>
+<li>新建会话，发送只读检查请求。</li>
+</ol>
+<blockquote>
+<p>请使用 App Sandbox 的 vm_list 工具列出我的虚拟机及其当前状态，不做任何修改。</p>
+</blockquote>
+<p>手动设置时，选择 <strong>Streamable HTTP</strong>。使用 <code>mcpEndpoint</code>，取自 <code>host.json</code>，作为 URL，然后发送 <code>Authorization: Bearer &lt;token&gt;</code> 并填入当前令牌。该端点为 <code>/mcp</code>，与 API 共用监听端口。远程连接器无法直接访问这台电脑的回环地址。</p>
+<p>App Sandbox 每次重启都会更换令牌。请重新运行应用中显示的启动命令，或更新客户端请求头。如果端口有变化，也请更新 URL。</p>
+<h3 id="run-a-test-across-vms">跨虚拟机运行测试</h3>
+<p>为每个执行任务的智能体分配一台虚拟机。AI 客户端负责管理智能体并指定它们可以使用的工具。智能体可以操作一台虚拟机，同时你使用另一台。</p>
+<ol type="1">
+<li>调用 <code>api_version</code> 查询主机支持的功能，再调用 <code>vm_list</code> 获取持久 ID。将每个条目的 <code>id</code> 作为 <code>vm_id</code>。使用 <code>template_list</code> 获取模板 ID。</li>
+<li>要启动已停止的虚拟机，请使用 <code>vm_start</code>。持续关注 <a href="#status-events">状态事件</a> 或检查 <code>vm_status</code>，直到每台虚拟机都已上线。打开 <a href="#swarm-manager">Swarm Manager</a> 即可查看运行情况。</li>
+<li><a href="#file-transfers">传输构建产物</a> 并确认传输完成。使用 <a href="#streaming-ssh-sessions">SSH</a> 查看命令输出，使用 <code>screenshot</code> 查看实际桌面。两者都不会接管虚拟机输入。</li>
+<li>测试用户界面时，先 <a href="#desktop-input-and-user-control">请求控制权</a>，再向该虚拟机发送 <code>input</code> 操作。重新截屏以检查结果。最后调用 <code>input_finish</code> 并关闭所有 SSH 会话。</li>
+</ol>
+<h3 id="mcp-tools">MCP 工具</h3>
+<p>使用 <code>tools/list</code> 获取所连接版本的工具和参数架构。每项 API 操作都有对应的 MCP 工具。三个事件工具负责管理 MCP 会话中的订阅。</p>
+<p>例如，要读取虚拟机状态，请将示例中的 ID 替换为 <code>id</code>，取自 <code>vm_list</code>。HTTP 使用 <code>GET /v1/vm-ids/vm-0123456789abcdef</code>。MCP 接收该 ID 的位置是 <code>arguments</code>，与其他工具选项一同传入。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">复制</button></div><pre>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "vm_status",
+    "arguments": {"vm_id": "vm-0123456789abcdef"}
+  }
+}</pre></div>
+<details>
+<summary>实现 Streamable HTTP 客户端</summary>
+
+<ol type="1">
+<li>通过 POST 发送 JSON-RPC 2.0 <code>initialize</code> 请求至 <code>/mcp</code>，提供请求 ID，省略会话请求头。支持的协议版本为 <code>2025-03-26</code>， <code>2025-06-18</code> 和 <code>2025-11-25</code>。</li>
+<li>后续请求请携带服务端返回的 <code>Mcp-Session-Id</code> 请求头和协商确定的 <code>MCP-Protocol-Version</code>，并继续发送持有者令牌。如果发送 <code>Origin</code>，请使用 <code>http://127.0.0.1:&lt;port&gt;</code> 或 <code>http://localhost:&lt;port&gt;</code>，并代入服务器端口。</li>
+<li>POST <code>notifications/initialized</code> 时不带 ID。预期 HTTP 状态为 <code>202</code>。请发送 <code>tools/list</code> 和 <code>tools/call</code> 时使用带 ID 的 POST 请求。</li>
+<li>使用 <code>DELETE /mcp</code> 结束会话。如果会话返回 HTTP <code>404</code>，请重新初始化并重新订阅事件。 <code>GET /mcp</code> 返回 <code>405</code>。要通过 HTTP 流式接收事件，请使用 <a href="#status-events"><code>GET /v1/events</code></a>。</li>
+</ol>
+</details>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>工具组</th>
+<th>工具</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>服务发现</td>
+<td><code>api_version</code>， <code>host_status</code>， <code>vm_list</code></td>
+</tr>
+<tr class="even">
+<td>Swarm Manager</td>
+<td><code>host_monitors</code>， <code>grid_open</code>， <code>grid_fullscreen</code>， <code>grid_status</code>， <code>grid_configure</code>， <code>grid_close</code></td>
+</tr>
+<tr class="odd">
+<td>虚拟机</td>
+<td><code>vm_status</code>， <code>vm_create</code>， <code>vm_edit</code>， <code>vm_start</code>， <code>vm_shutdown</code>， <code>vm_stop</code>， <code>vm_delete</code></td>
+</tr>
+<tr class="even">
+<td>模板</td>
+<td><code>template_list</code>， <code>template_status</code>， <code>template_create</code>， <code>template_delete</code></td>
+</tr>
+<tr class="odd">
+<td>查看器</td>
+<td><code>display_status</code>， <code>display_configure</code>， <code>display_open</code>， <code>display_close</code>， <code>send_sas</code></td>
+</tr>
+<tr class="even">
+<td>文件</td>
+<td><code>file_list</code>， <code>file_transfer_start</code>， <code>file_transfer_batch</code>， <code>file_transfer_list</code>， <code>file_transfer_status</code>， <code>file_transfer_cancel</code></td>
+</tr>
+<tr class="odd">
+<td>截图</td>
+<td><code>screenshot</code></td>
+</tr>
+<tr class="even">
+<td>桌面输入</td>
+<td><code>input_status</code>， <code>input_request_control</code>， <code>input_wait_for_control</code>， <code>input</code>， <code>input_finish</code></td>
+</tr>
+<tr class="odd">
+<td>SSH</td>
+<td><code>ssh_info</code>， <code>ssh_open</code>， <code>ssh_read</code>， <code>ssh_write</code>， <code>ssh_close</code></td>
+</tr>
+<tr class="even">
+<td>快照</td>
+<td><code>snapshot_list</code>， <code>snapshot_take</code>， <code>snapshot_delete</code>， <code>snapshot_rename</code>， <code>snapshot_delete_branch</code></td>
+</tr>
+<tr class="odd">
+<td>事件</td>
+<td><code>events_subscribe</code>， <code>events_read</code>， <code>events_unsubscribe</code></td>
+</tr>
+<tr class="even">
+<td>主机</td>
+<td><code>host_shutdown</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>即使 HTTP 状态为以下值，也要检查工具结果： <code>200</code>。</strong> JSON-RPC 失败时，顶层包含 <code>error</code>。工具调用失败时，会设置 <code>result.isError</code> 为 <code>true</code>，并将 API 错误放入 <code>result.structuredContent.error</code>。请先读取其中的 <code>code</code> 和 <code>message</code>，再决定是否重试。</p>
+<p>成功时，读取 <code>result.structuredContent</code>。截图操作将元数据放在这里，PNG 则位于以下字段的图像块中： <code>result.content</code>。读取 SSH 时，文本块包含可读输出，原始字节以 base64 形式存放在 <code>structuredContent</code>。</p>
+<h3 id="port-configuration">端口配置</h3>
+<p>API 和 MCP 默认共用端口 <code>51152</code>。如要指定端口，请修改 <code>ApiPort</code>，该设置位于现有的 <code>[Settings]</code> 配置节中，配置文件为 <code>vms.cfg</code>，与 <code>host.json</code>位于同一目录。请先关闭 AppSandbox，再进行修改。</p>
+<div class="snippet"><div><span>ini</span><button class="copy" type="button">复制</button></div><pre>[Settings]
+ApiPort=51152</pre></div>
+<p>取值必须为整数，允许范围是 <code>1</code> 至 <code>65535</code>。启动时读取该值。如果端口已占用，AppSandbox 将逐次加一，直到找到可用端口或达到 <code>65535</code>。选定的端口在本次运行中保持不变。API 和 MCP 的 URL 会显示在应用日志中，并写入 <code>host.json</code>。</p>
+<h3 id="platform-support">平台支持情况</h3>
+<p><code>version()["capabilities"]</code> 列出以下功能的支持情况： <code>snapshots</code>， <code>templates</code>， <code>screenshots</code>， <code>input</code>， <code>sshSessions</code>， <code>gpuSelection</code>， <code>diskResize</code>， <code>fileTransfers</code>， <code>guestOs</code>， <code>templateGuestOs</code>和 <code>networkModes</code>。 <code>guestOsNames</code> 将虚拟机系统标识映射为显示名称。在 Mac 上， <code>metalGpuMemory</code> 还会指出主机是否支持设置 App Sandbox Metal GPU 的显存。选择操作或虚拟机类型前，请先检查主机功能。即使工具出现在列表中，主机也不一定支持。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>功能</th>
+<th>Windows 主机</th>
+<th>macOS 主机</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>虚拟机操作系统</td>
+<td>Windows 11、Ubuntu 26.04 LTS</td>
+<td>Windows 11、Ubuntu 26.04 LTS、macOS 27</td>
+</tr>
+<tr class="even">
+<td>模板</td>
+<td>Windows 虚拟机</td>
+<td>Windows 和 macOS 虚拟机</td>
+</tr>
+<tr class="odd">
+<td>快照和分支</td>
+<td>支持</td>
+<td>不支持</td>
+</tr>
+<tr class="even">
+<td>截图和桌面输入</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr class="odd">
+<td>流式 SSH 和 SSH 密钥部署</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr class="even">
+<td>打开或关闭虚拟机查看器</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr class="odd">
+<td>选择 GPU 的参数 <code>gpuId</code></td>
+<td>主机 GPU</td>
+<td>Windows 和 Ubuntu 可使用 App Sandbox Metal GPU（如可用）</td>
+</tr>
+<tr class="even">
+<td>文件和文件夹传输</td>
+<td>支持</td>
+<td>支持</td>
+</tr>
+<tr class="odd">
+<td>网络模式</td>
+<td><code>0</code> 无网络， <code>1</code> NAT， <code>2</code> 外部网络， <code>3</code> 内部网络</td>
+<td><code>1</code> NAT</td>
+</tr>
+</tbody>
+</table></div>
+<p>系统标识为 <code>windows11</code>， <code>ubuntu2604lts</code>和 <code>macos27</code>，分别对应 Windows 11、Ubuntu 26.04 LTS 和 macOS 27。不支持其他 Linux 发行版或 Ubuntu 版本。使用 <code>osName</code> 和 <code>guestOsNames</code> 获取显示名称。</p>
+<p>Windows 和 Ubuntu 虚拟机支持 <a href="#input-actions">直接输入 Unicode 文本和使用虚拟手柄</a>，需安装兼容的虚拟机组件。原生 macOS 虚拟机接受映射后的物理按键，以及主机键盘布局能够输入的文本。</p>
+<p>在 Windows 和 Ubuntu 虚拟机中截屏需要安装对应的 AppSandbox 显示组件。原生 macOS 使用虚拟机显示画面截屏。无论查看器是否打开，都可以截屏、使用 SSH 或发送桌面输入。</p>
+<h2 id="vm-identity-and-status">虚拟机标识和状态</h2>
+<p>虚拟机 ID 格式为 <code>vm-0123456789abcdef</code>，模板 ID 格式为 <code>template-0123456789abcdef</code>。虚拟机和模板操作分别使用各自的资源类型。 <code>list()</code> 返回虚拟机列表， <code>templates()</code> 返回已完成的模板列表。使用模板 ID 查询模板构建进度。</p>
+<p>Python 虚拟机方法接受名称，也可显式指定 <code>vm_id=</code> 关键字参数。模板方法接受名称或 <code>template_id=</code>。MCP 操作需显式传入 <code>vm_id</code> 或 <code>template_id</code> 参数。例如：</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>vm_id = c.vm_id("dev")
+print(c.status(vm_id=vm_id))</pre></div>
+<p>名称不区分大小写。如果一个名称匹配多个资源，查询会被拒绝。多次调用中需要指向同一资源时，请使用 ID。</p>
+<p><code>vm_list</code> 返回 <code>vms</code> 数组。将虚拟机的 <code>id</code> 作为 <code>vm_id</code> 传给 <code>vm_status</code>。 <code>template_list</code> 返回 <code>templates</code> 数组，包含已完成的模板。要跟踪构建进度，请将 <code>id</code>，取自 <code>template_create</code> 作为 <code>template_id</code> 传给 <code>template_status</code>。</p>
+<p>两种主机的虚拟机状态对象均包含以下字段：</p>
+<div class="snippet"><div><span>text</span><button class="copy" type="button">复制</button></div><pre>id, name, osType, osName, diskDirectory, state, running, agentOnline,
+installComplete, building, progress, sshState, sshPort, ramMb,
+hddGb, cpuCores, gpuMode, networkMode, displayOpen, gpuId, gpuName,
+diskResizeSupported, fileTransferSupported, agentVersion</pre></div>
+<p>Windows 还会返回 <code>netAdapter</code>。macOS 另含 <code>gpuMemoryMb</code>， <code>gpuAcceptedMemoryMb</code> 和 <code>gpuWorkerReady</code>。如果虚拟机未报告代理程序版本， <code>agentVersion</code> 为 <code>"unknown"</code>。</p>
+<p>两种主机均使用首个匹配条件确定 <code>state</code>：</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>building</code></td>
+<td>正在准备虚拟机磁盘或安装环境</td>
+</tr>
+<tr class="even">
+<td><code>booting</code></td>
+<td>正在启动虚拟机</td>
+</tr>
+<tr class="odd">
+<td><code>stopped</code></td>
+<td>电源已关闭</td>
+</tr>
+<tr class="even">
+<td><code>stopping</code></td>
+<td>虚拟机正在运行，关机请求处理中</td>
+</tr>
+<tr class="odd">
+<td><code>installing</code></td>
+<td>已开机，安装尚未完成</td>
+</tr>
+<tr class="even">
+<td><code>booting</code></td>
+<td>安装完成，虚拟机正在运行，等待代理程序就绪</td>
+</tr>
+<tr class="odd">
+<td><code>online</code></td>
+<td>安装完成，虚拟机代理程序已上线</td>
+</tr>
+</tbody>
+</table></div>
+<p>虚拟机代理程序是安装在虚拟机内的服务，其版本号记录在 <code>agentVersion</code>中。AI 客户端单独运行。</p>
+<p>使用 <code>running</code> 检查虚拟机是否开机，使用 <code>agentOnline</code> 检查虚拟机代理程序是否可用。 <code>building</code> 和 <code>progress</code> 报告部署进度。 <code>displayOpen</code> 表明查看器是否已打开。桌面输入控制权单独由以下方法报告： <code>input_status()</code>。</p>
+<h2 id="create-and-manage-vms">创建和管理虚拟机</h2>
+<p><code>create()</code> 异步创建并自动启动虚拟机。收到 <code>202</code> 响应即表示请求已受理。可通过轮询状态或订阅事件跟踪进度。安装用时取决于虚拟机系统和主机资源。</p>
+<p>本例在 Windows 主机上创建 Windows 虚拟机。请使用与虚拟机架构匹配的安装镜像。在 macOS 上运行 Windows 和 Ubuntu 虚拟机需要 ARM64 镜像。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>code, created = c.create(
+    name="dev",
+    osType="windows11",
+    imagePath=r"C:\ISOs\Windows.iso",
+    ramMb=8192,
+    cpuCores=4,
+    networkMode=1,
+    gpuMode=1,
+    adminUser="user",
+    adminPass="test123",
+    sshEnabled=True,
+    sshDeployKey=True,
+)
+if code != 202:
+    raise RuntimeError(created)
+vm_id = created["id"]
+print(c.wait_online(vm_id=vm_id, timeout=2400))</pre></div>
+<p>对于原生 macOS 虚拟机，省略 <code>imagePath</code>。AppSandbox 会自动从 Apple 下载 macOS 恢复镜像，后续安装将复用缓存。也可以选用就绪的 macOS 模板，通过 <code>templateId</code> 或 <code>templateName</code> 指定要克隆的模板。</p>
+<h3 id="creation-settings">创建设置</h3>
+<p>以下 JSON 字段可用于 <code>vm_create</code> (<code>POST /v1/vms</code>) 或 <code>template_create</code> (<code>POST /v1/templates</code>)。路径均指运行 App Sandbox 的主机上的路径。请提供 <code>adminUser</code> 和 <code>adminPass</code>，即使服务发现架构中仅将 <code>name</code> 和 <code>osType</code> 标为必填。</p>
+<p>新建 Windows 或 Ubuntu 虚拟机时，按主机类型选择图形配置：</p>
+<ul>
+<li><strong>Windows</strong> — 设置 <code>gpuMode</code> 为 <code>1</code> 即可使用默认 GPU，或者传入 <code>gpuId</code>，取自 <code>host_status.gpus</code>。两个字段都省略时，默认选择 <code>0</code> （不共享 GPU）。</li>
+<li><strong>Mac</strong> — 省略这两个字段时，如果虚拟机系统列在 GPU 的 <code>defaultFor</code> 数组中，则使用 Metal。要明确指定 Metal，请传入 <code>gpuId: "appsandbox-metal"</code>。如果仅设置 <code>gpuMode: 1</code>，则会跳过自动选择 Metal 的步骤。</li>
+</ul>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>键名</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td>必填，虚拟机主机名。可包含字母、数字和连字符，不能是纯数字，也不能以连字符开头或结尾。Windows 最多 15 个字符，Ubuntu 和 macOS 最多 63 个字符。Ubuntu 名称必须小写。虚拟机和模板之间不能重名。</td>
+</tr>
+<tr class="even">
+<td><code>osType</code></td>
+<td>必填。请从以下字段选择取值： <code>capabilities.guestOs</code>，或 <code>templateGuestOs</code> （创建模板时）。请使用 <code>windows11</code>， <code>ubuntu2604lts</code>，或 <code>macos27</code> 等主机列出的标识。</td>
+</tr>
+<tr class="odd">
+<td><code>imagePath</code></td>
+<td>Windows 或 Ubuntu 26.04 LTS 安装 ISO 镜像在主机上的路径。从镜像创建虚拟机时必填。若要安装 <code>macos27</code>，省略此字段即可自动下载并缓存 macOS 恢复镜像。使用模板时也请省略此字段。</td>
+</tr>
+<tr class="even">
+<td><code>templateName</code> / <code>templateId</code></td>
+<td>选择一个与虚拟机系统匹配且已就绪的模板。 <code>templateId</code> 使用 <code>template-…</code> 格式的标识。只能指定一种选择方式。</td>
+</tr>
+<tr class="odd">
+<td><code>diskDirectory</code></td>
+<td>虚拟机存储目录的父目录。省略或留空时，使用主机的 <code>defaultDiskDirectory</code>。</td>
+</tr>
+<tr class="even">
+<td><code>ramMb</code></td>
+<td>至少 4096 MB，且必须为偶数。省略或为零时，使用主机内存的一半，最低 4096 MB，最高 12288 MB。上限仅适用于自动配置，手动分配可超过此值。</td>
+</tr>
+<tr class="odd">
+<td><code>hddGb</code></td>
+<td>Ubuntu 26.04 LTS 最低 40 GB，默认 40 GB。Windows 和 macOS 最低 64 GB，默认 64 GB。省略或为零时使用默认值。克隆模板时，默认值取系统最低要求与模板磁盘容量中的较大值，克隆磁盘不得小于模板磁盘。</td>
+</tr>
+<tr class="even">
+<td><code>cpuCores</code></td>
+<td>至少为 1。省略或为零时使用 4。</td>
+</tr>
+<tr class="odd">
+<td><code>gpuMode</code></td>
+<td><code>0</code> 无网络， <code>1</code> 默认 GPU 模式。加速能力取决于主机和虚拟机平台。</td>
+</tr>
+<tr class="even">
+<td><code>gpuId</code></td>
+<td>从以下列表中选择 ID： <code>host()["gpus"]</code>。在 Mac 上，选择 <code>appsandbox-metal</code> （如果 Windows 或 Ubuntu 虚拟机的列表中有此选项）。构建模板或使用 macOS 虚拟机时省略。</td>
+</tr>
+<tr class="odd">
+<td><code>gpuMemoryMb</code></td>
+<td>App Sandbox Metal GPU 的显存预算，单位为 MiB。最小值和默认值均为 2048。设为零时使用默认值。可用显存还取决于虚拟机内存和其他运行中的虚拟机。</td>
+</tr>
+<tr class="even">
+<td><code>networkMode</code></td>
+<td>默认值为 <code>1</code>，即 NAT。支持的值列在 <code>capabilities.networkModes</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>netAdapter</code></td>
+<td>对于 Windows 主机上的 External 模式，请使用主机网卡名称，或现有交换机的 <code>netAdapter</code> 值，可通过以下方法获取： <code>host()</code>。</td>
+</tr>
+<tr class="even">
+<td><code>adminUser</code></td>
+<td>必填，虚拟机账户名。Ubuntu 最多 32 个字符，首字符需匹配 <code>[a-z_]</code>，后续字符须匹配 <code>[a-z0-9_-]</code>。Windows 最多 20 个字符，遵循 Windows 账户命名规则，且虚拟机内的账户名不能与虚拟机同名。原生 macOS 最多 63 个 UTF-8 字节，不能包含空格或使用保留名称。</td>
+</tr>
+<tr class="odd">
+<td><code>adminPass</code></td>
+<td>必填，虚拟机账户密码，不得为空。Ubuntu 至少 6 个字符，最多 255 个 UTF-8 字节。Windows 最多 127 个 UTF-16 代码单元。原生 macOS 至少 4 个字符，最多 127 个 UTF-8 字节。</td>
+</tr>
+<tr class="even">
+<td><code>testMode</code></td>
+<td>仅限 Windows 11 虚拟机。禁用安全启动并启用 Windows 测试签名。</td>
+</tr>
+<tr class="odd">
+<td><code>sshEnabled</code></td>
+<td>配置 SSH 并转发本地回环端口。</td>
+</tr>
+<tr class="even">
+<td><code>sshDeployKey</code></td>
+<td>部署 AppSandbox 公钥以免密登录 SSH。要求 <code>sshEnabled: true</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>isTemplate</code></td>
+<td>通过虚拟机创建路由创建模板。 <code>create_template()</code> 提供专用的模板创建方法。不能从另一个模板创建模板。</td>
+</tr>
+</tbody>
+</table></div>
+<p>请求应按声明的类型使用 JSON 整数、布尔值和字符串。含有未知字段、重复 JSON 键、格式错误的 JSON、无效 Unicode、NUL 字符或超大请求体的请求会被拒绝。JSON 请求体上限为 65,535 字节。SDK 原样发送内存值，请传入偶数 MB。</p>
+<h3 id="python-methods">Python 方法</h3>
+<p>以下针对虚拟机的方法也可以使用 <code>vm_id=...</code> 代替 <code>name</code>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>结果或作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>version()</code></td>
+<td><code>{product, version, apiVersion, hostOs, capabilities}</code></td>
+</tr>
+<tr class="even">
+<td><code>host()</code></td>
+<td>主机容量、虚拟机资源总量、 <code>defaultDiskDirectory</code>和 <code>gpus</code></td>
+</tr>
+<tr class="odd">
+<td><code>list()</code></td>
+<td>虚拟机状态对象</td>
+</tr>
+<tr class="even">
+<td><code>vm_id(name)</code></td>
+<td>将名称解析为持久虚拟机 ID</td>
+</tr>
+<tr class="odd">
+<td><code>status(name)</code></td>
+<td>单个虚拟机状态对象</td>
+</tr>
+<tr class="even">
+<td><code>create(**cfg)</code></td>
+<td><code>(status, body)</code>，创建并自动启动虚拟机</td>
+</tr>
+<tr class="odd">
+<td><code>edit(name, **fields)</code></td>
+<td><code>(status, body)</code>，编辑已停止的虚拟机</td>
+</tr>
+<tr class="even">
+<td><code>start(name, snap_index=-1, branch_index=-1, branch_name=None, open_display=None)</code></td>
+<td><code>(status, body)</code>，从当前磁盘或支持的快照或分支启动</td>
+</tr>
+<tr class="odd">
+<td><code>shutdown(name)</code></td>
+<td><code>(status, body)</code>，请求正常关机</td>
+</tr>
+<tr class="even">
+<td><code>stop(name)</code></td>
+<td><code>(status, body)</code>，强制断电</td>
+</tr>
+<tr class="odd">
+<td><code>delete_vm(name)</code></td>
+<td><code>(status, body)</code>，删除虚拟机及其存储</td>
+</tr>
+<tr class="even">
+<td><code>wait(name, target_states, timeout=300, interval=2)</code></td>
+<td>持续轮询，直到 <code>state</code> 匹配指定的字符串或状态集合。抛出 <code>TimeoutError</code> 表示超时</td>
+</tr>
+<tr class="odd">
+<td><code>wait_online(name, timeout=900)</code></td>
+<td>等待状态变为 <code>online</code></td>
+</tr>
+<tr class="even">
+<td><code>shutdown_daemon(force=False)</code></td>
+<td><code>(status, body)</code>，停止 AppSandbox。有虚拟机运行时无法退出，除非强制停止</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>host()</code> 返回 <code>hostCores</code>， <code>hostRamMb</code>， <code>freeGb</code>， <code>vmCores</code>， <code>vmRamMb</code>， <code>vmHddGb</code>， <code>defaultDiskDirectory</code>和 <code>gpus</code>。GPU 条目包含 <code>id</code> 和 <code>name</code>。Windows 还会报告 <code>location</code>。在 Mac 上，Metal 条目包含 <code>minMemoryMb</code>， <code>maxMemoryMb</code>， <code>defaultMemoryMb</code> 和 <code>defaultFor</code>。创建虚拟机时，同时省略 <code>gpuMode</code> 和 <code>gpuId</code> 即可对以下列表中的虚拟机系统启用 Metal： <code>defaultFor</code>。Mac 上构建 Windows 模板时使用软件渲染。从模板部署虚拟机时选择 Metal。检查 <code>gpuWorkerReady</code> 和 <code>gpuAcceptedMemoryMb</code> 这两个运行状态字段，确认加速已启用。</p>
+<p><code>edit()</code> 接受 <code>ramMb</code>， <code>cpuCores</code>， <code>gpuMode</code>， <code>gpuId</code>， <code>networkMode</code>，以及特定平台的 <code>gpuMemoryMb</code> 或 <code>netAdapter</code>。使用 <code>hddGb</code> 可永久扩展磁盘，前提是虚拟机配备兼容的代理程序且没有快照或分支。系统卷将在下次启动时扩展。虚拟机必须处于停止状态，且配置已解锁。名称在创建后固定不变。查询失败时会抛出异常，操作失败时会在 <code>(status, body)</code> 结果中返回错误。</p>
+<h2 id="templates-snapshots-and-branches">模板、快照和分支</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python 方法</th>
+<th>结果或作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>templates()</code></td>
+<td>已完成的模板，包含 <code>id</code>， <code>name</code>， <code>osType</code>， <code>osName</code>， <code>hddGb</code>， <code>ready</code>， <code>state</code>， <code>building</code>和 <code>progress</code></td>
+</tr>
+<tr class="even">
+<td><code>template(name)</code> / <code>template(template_id=...)</code></td>
+<td>模板状态，包括正在进行的构建</td>
+</tr>
+<tr class="odd">
+<td><code>create_template(**cfg)</code></td>
+<td><code>(status, body)</code>，使用创建设置创建模板</td>
+</tr>
+<tr class="even">
+<td><code>delete_template(name)</code> / <code>delete_template(template_id=...)</code></td>
+<td><code>(status, body)</code>，删除模板或在支持的平台上取消模板构建</td>
+</tr>
+<tr class="odd">
+<td><code>snapshots(name)</code></td>
+<td>快照列表，含分支信息</td>
+</tr>
+<tr class="even">
+<td><code>snapshots_full(name)</code></td>
+<td>快照、 <code>baseBranches</code>和 <code>current: {snapIndex, branchIndex}</code></td>
+</tr>
+<tr class="odd">
+<td><code>snap_take(name, snapname=None)</code></td>
+<td><code>(status, body)</code>，在虚拟机停止时创建快照</td>
+</tr>
+<tr class="even">
+<td><code>snap_rename(name, index, new_name, branch_index=-1)</code></td>
+<td><code>(status, body)</code>，重命名快照或所选分支</td>
+</tr>
+<tr class="odd">
+<td><code>snap_delete(name, index)</code></td>
+<td><code>(status, body)</code>，删除快照</td>
+</tr>
+<tr class="even">
+<td><code>snap_delete_branch(name, index, branch_index)</code></td>
+<td><code>(status, body)</code>，删除分支</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种主机上的 Windows 虚拟机以及 macOS 主机上的 macOS 虚拟机都支持模板。快照和分支需要 Windows 主机。若虚拟机或正在进行的复制任务依赖某个模板，删除该模板的请求可能被拒绝。</p>
+<p>在 macOS 主机上，安装磁盘或复制模板期间不能删除资源。请等待相应阶段结束后再删除。</p>
+<p>从快照启动时指定分支名称即可创建分支：</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>c.start("dev", snap_index=2, branch_name="experiment", open_display=False)</pre></div>
+<p>对于 <code>vm_start</code> 或 HTTP <code>POST /v1/vm-ids/{vm_id}/start</code>，请使用 <code>snapIndex</code> 搭配 <code>branchName</code> 创建分支，或搭配 <code>branchIndex</code> 选择已有分支。省略这三个参数时从当前磁盘启动。使用 <code>snapIndex: -2</code> 指定基础磁盘。快照工具使用 <code>snapshot_index</code> 作为路径索引。 <code>snapshot_rename</code> 接受 <code>name</code> 和可选的 <code>branchIndex</code>。 <code>snapshot_delete_branch</code> 接受 <code>branch_index</code>。</p>
+<p>使用 <code>snap_index=-2</code> 操作基础磁盘的分支。基础磁盘本身不是可删除的快照，但其分支可以重命名或删除。快照和分支索引必须是操作支持范围内的整数。</p>
+<h2 id="swarm-manager">Swarm Manager</h2>
+<p>Swarm Manager 会显示所有运行中的虚拟机，包括启动时指定了 <code>openDisplay: false</code>的虚拟机。打开后，独立查看器会合并到同一工作区。关闭后返回 List，虚拟机继续运行。工作区需要 Windows 或 macOS 桌面应用。无界面主机会返回 <code>501 not_supported</code>，表示不支持这些工具。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>MCP 工具</th>
+<th>参数和结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>host_monitors</code></td>
+<td>读取 <code>monitors</code>。每项包含 <code>id</code>， <code>name</code>， <code>primary</code>、桌面边界（<code>x</code>， <code>y</code>， <code>width</code>， <code>height</code>）和 <code>gridFullscreen</code>。以主显示器为基准，向右和向下为坐标增大的方向。</td>
+</tr>
+<tr class="even">
+<td><code>grid_open</code></td>
+<td>打开普通窗口或退出全屏。</td>
+</tr>
+<tr class="odd">
+<td><code>grid_fullscreen</code></td>
+<td>传入 <code>monitorId</code>，取自 <code>host_monitors</code>。省略 <code>expandedVmId</code> 或使用 <code>"all"</code> 即可显示所有虚拟机。传入运行中的虚拟机 ID 可将其放大。</td>
+</tr>
+<tr class="even">
+<td><code>grid_status</code></td>
+<td>读取 <code>active</code>、布局和排序后的 <code>panes</code>。在 List 中返回 <code>{"active":false}</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>grid_configure</code></td>
+<td>修改活动工作区中的一项或多项设置。</td>
+</tr>
+<tr class="even">
+<td><code>grid_close</code></td>
+<td>返回 List，保持虚拟机运行。</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，让智能体在右侧显示器上全屏打开 Swarm Manager，将 60% 的宽度分给 Windows 虚拟机，其他虚拟机在旁边上下排列。智能体可按位置匹配显示器，调用 <code>grid_fullscreen</code> 并传入显示器 ID，然后调用 <code>grid_configure</code>，将 Windows 虚拟机排在首位。请将示例 ID 替换为正在运行的虚拟机的实际 ID。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">复制</button></div><pre>{"layout":"left","mainPercent":60,"order":["vm-0123456789abcdef"],"expandedVmId":"all"}</pre></div>
+<ul>
+<li><code>layout</code> 接受 <code>auto</code>， <code>grid</code>， <code>columns</code>， <code>stack</code>， <code>left</code>， <code>right</code>， <code>top</code> 或 <code>bottom</code>。后四个值将第一台虚拟机放在对应的一侧。设置 <code>mainPercent</code> 时可从 30 到 75 取值，步长为 5。</li>
+<li><code>order</code> 最多接受 32 个不重复的运行中虚拟机 ID。未列出的虚拟机排在后面。使用 <code>[]</code> 恢复虚拟机库中的顺序。 <code>expandedVmId</code> 选择一台虚拟机，或设为 <code>"all"</code>。</li>
+<li><code>reset: true</code> 先恢复默认值，再应用其他设置。</li>
+</ul>
+<p>更改异步生效。请求获受理后，检查 <code>grid_status</code> 确认状态，再检查 <code>host_monitors</code> 确认全屏位置。如果在切换时遇到冲突，请先检查状态再重试。窗格边界（<code>left</code>， <code>top</code>， <code>right</code>， <code>bottom</code>）使用主机窗口内的坐标。向虚拟机发送输入时，请使用该虚拟机截图上的像素坐标。</p>
+<p>Python 的操作名称和参数键与 MCP 相同。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>print(c.operation("host_monitors"))
+print(c.operation("grid_status"))</pre></div>
+<h2 id="file-transfers">文件传输</h2>
+<p>复制前，请检查 <code>fileTransferSupported</code>，它位于 <code>vm_status</code> 中。即使虚拟机没有网络、SSH 或剪贴板共享，也可使用这些工具将构建产物复制到虚拟机或收集测试文件。需要兼容的虚拟机代理程序。文件内容在主机和虚拟机间直接传输。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>MCP 工具</th>
+<th>除以下参数外的其他参数 <code>vm_id</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>file_list</code></td>
+<td>设置 <code>side</code> 为 <code>host</code> 或 <code>guest</code>。省略 <code>path</code> 时使用主目录。传入 <code>nextOffset</code> 作为 <code>offset</code> 可获取下一页。 <code>limit</code> 的最大值为 512。</td>
+</tr>
+<tr class="even">
+<td><code>file_transfer_start</code></td>
+<td>设置 <code>direction</code> 为 <code>toGuest</code> 或 <code>fromGuest</code>， <code>mode</code> 为 <code>file</code> 或 <code>directory</code>和 <code>hostPath</code> 和 <code>guestPath</code> 则设为完整的准确路径，须包含目标名称。</td>
+</tr>
+<tr class="odd">
+<td><code>file_transfer_batch</code></td>
+<td>使用相同的方向和两个目录路径。传入 <code>items</code>，最多列出 128 个直接子项，每项包含 <code>name</code> 和 <code>mode</code>。</td>
+</tr>
+<tr class="even">
+<td><code>file_transfer_list</code></td>
+<td>列出虚拟机最近的传输任务。</td>
+</tr>
+<tr class="odd">
+<td><code>file_transfer_status</code></td>
+<td>将返回的 <code>transferId</code> 作为 <code>transfer_id</code>传入。批量操作中，每个条目都有独立的 ID，见 <code>transfers</code>。</td>
+</tr>
+<tr class="even">
+<td><code>file_transfer_cancel</code></td>
+<td>传入 <code>transfer_id</code>，然后检查状态，直到任务结束。</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>file_list</code> 返回 <code>path</code>， <code>entries</code>， <code>totalEntries</code> 和 <code>nextOffset</code>。停止翻页的条件是 <code>nextOffset</code> 为空。</p>
+<ol type="1">
+<li>成功启动传输或批量传输时，返回 HTTP <code>202</code>。单次复制返回一个任务，其中包含 <code>transferId</code>。批量操作返回 <code>transfers</code> 数组，每项对应一个任务。每台虚拟机一次只能运行一个复制任务。</li>
+<li>轮询 <code>file_transfer_status</code>，传入相同的 <code>vm_id</code> 及各自的 <code>transfer_id</code>。状态为 <code>queued</code>， <code>running</code> 和 <code>cancelling</code> 表示任务尚未结束。进度信息包括 <code>bytesTransferred</code>， <code>bytesTotal</code> （未知时为 null）、 <code>filesCompleted</code> 和 <code>bytesPerSecond</code>。</li>
+<li>只有 <code>completed</code> 表示复制成功。如果状态为 <code>failed</code> 或 <code>cancelled</code>，请检查任务的 <code>errorName</code>， <code>errorCode</code> 和 <code>error</code>，即使状态查询请求返回的是 HTTP <code>200</code>。</li>
+</ol>
+<p>已有目标文件永远不会被覆盖。如果遇到 <code>symbolic_links_present</code>，请询问用户是跳过链接还是取消。重试时可以传入 <code>skipSymbolicLinks: true</code>，但仅限用户明确选择跳过链接的情况。</p>
+<p>Python 方法同名，使用 <code>host_path</code>， <code>guest_path</code> 和 <code>skip_symbolic_links</code> 作为关键字参数。</p>
+<h2 id="viewers-and-screenshots">查看器和截图</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python 方法</th>
+<th>结果或作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>display_status(name)</code></td>
+<td>不打开查看器即可读取查看器和虚拟机显示设置</td>
+</tr>
+<tr class="even">
+<td><code>configure_display(name, fullscreen=..., hdr_enabled=..., automatically_disable_extra_displays=...)</code></td>
+<td>设置一项或多项受支持的选项</td>
+</tr>
+<tr class="odd">
+<td><code>send_sas(name)</code></td>
+<td>向支持的 Windows 虚拟机发送 Ctrl+Alt+Del</td>
+</tr>
+<tr class="even">
+<td><code>display_ready(name)</code></td>
+<td>显示是否已就绪并可打开</td>
+</tr>
+<tr class="odd">
+<td><code>open_display(name)</code></td>
+<td><code>(status, body)</code>，打开本地查看器或将焦点切换到该窗口</td>
+</tr>
+<tr class="even">
+<td><code>close_display(name)</code></td>
+<td><code>(status, body)</code>，关闭本地查看器</td>
+</tr>
+<tr class="odd">
+<td><code>screenshot(name, timeout_ms=5000)</code></td>
+<td><code>(status, body)</code>，按原始分辨率截取 PNG 图像</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有方法都接受 <code>vm_id=...</code>。查看器是主机上显示虚拟机图形桌面的窗口。关闭窗口后，虚拟机桌面仍会继续运行。打开窗口要求虚拟机显示就绪，且主机会话支持显示窗口。如果 AppSandbox 本身在非交互式会话中运行， <code>open_display</code> 返回 <code>409 no_display</code>。</p>
+<p>使用 <code>start(name, open_display=False)</code> （Python）或让 <code>openDisplay: false</code> 搭配 <code>vm_start</code> 配合使用，即可跳过独立查看器。关闭查看器后，虚拟机及输入任务继续运行。在 Swarm Manager 中， <code>display_open</code> 可显示该虚拟机， <code>display_close</code> 会保留打开的窗格。使用 <code>grid_close</code> 退出工作区。</p>
+<p>读取 <code>display_status</code>，然后再发送更改。发送后再次读取以确认。 <code>display_open</code> 可能会返回 <code>202</code> 搭配 <code>displayOpen: false</code>，此时窗格仍在打开。请检查 <code>display_status.open</code>，然后再设置全屏。</p>
+<ul>
+<li><code>open</code> 和 <code>ready</code> 分别表示查看器是否打开及显示是否就绪。要修改 <code>fullscreen</code> 设置，请对已打开的独立查看器调用 <code>display_configure</code>。使用 <code>grid_fullscreen</code> 控制 Swarm Manager 的全屏模式。</li>
+<li><code>hdrEnabled</code> 和 <code>automaticallyDisableExtraDisplays</code> 在虚拟机报告支持情况之前均为 null。请仅设置返回布尔值的选项。HDR 与已保存的额外显示器设置需分两次请求发送。支持该功能的 Windows 和 Ubuntu 虚拟机可控制 HDR。</li>
+<li>调用 <code>send_sas</code> 的前提是 <code>sasSupported</code> 为 true。请求被受理后，请通过截图确认 Windows 安全界面。</li>
+</ul>
+<p>无论查看器是否打开都可截屏，截屏不会占用桌面输入控制权。HTTP 和 MCP 接受 <code>timeoutMs</code>，取值范围为 1 至 10000，默认 5000。HTTP 响应为包含以下两个字段的 JSON 对象：</p>
+<div class="snippet"><div><span>text</span><button class="copy" type="button">复制</button></div><pre>metadata: vmId, vm, osType, osName, width, height, stride, frameSeq,
+          gpuSharingActive, elapsedMs
+image:    mimeType, data</pre></div>
+<p><code>image.mimeType</code> 为 <code>image/png</code> 和 <code>image.data</code> 是经过 base64 编码的 PNG 数据。MCP 将 PNG 作为图像内容返回，将元数据作为结构化内容返回。API 在内存中返回图像，客户端可以显式保存：</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>import base64
+from pathlib import Path
+
+code, capture = c.screenshot("dev")
+if code != 200:
+    raise RuntimeError(capture)
+Path("desktop.png").write_bytes(base64.b64decode(capture["image"]["data"]))</pre></div>
+<p><code>timeout_ms</code> 接受 <code>1</code> 至 <code>10000</code>。更改显示设置时可能暂时无法截屏，调用方可在截屏失败后重试。</p>
+<h2 id="desktop-input-and-user-control">桌面输入和用户控制</h2>
+<p>每台虚拟机都有独立的用户与智能体输入会话。请为每台虚拟机分配一个执行任务的智能体。同一时间只有一方能发送桌面输入。智能体需提供身份 <code>identity</code>、模型厂商 <code>vendor</code>， <code>model</code>和任务目的 <code>purpose</code> 才能请求控制权。使用 <code>unknown</code> 表示厂商或模型信息不可用。身份、厂商、模型各限 80 个字符，任务目的限 300 个字符。各项均不得为空。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python 方法</th>
+<th>结果或作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>input_status(name)</code></td>
+<td>当前控制权归属、任务状态、智能体详情、光标和查看器是否打开</td>
+</tr>
+<tr class="even">
+<td><code>input_request_control(name, identity=..., vendor=..., model=..., purpose=...)</code></td>
+<td><code>(status, body)</code>，开始操作桌面</td>
+</tr>
+<tr class="odd">
+<td><code>input_wait_for_control(name, timeout_ms=30000)</code></td>
+<td><code>(status, body)</code>，等待控制权或任务完成，不强制接管</td>
+</tr>
+<tr class="even">
+<td><code>input(name, actions=[...])</code></td>
+<td><code>(status, body)</code>，批量发送操作</td>
+</tr>
+<tr class="odd">
+<td><code>input_finish(name)</code></td>
+<td><code>(status, body)</code>，结束任务或确认取消，释放输入控制权并隐藏浮层</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有方法都接受 <code>vm_id=...</code>。请检查 <code>agent_has_control</code> 后再发送输入。智能体工作时，查看器会显示其身份、厂商、模型、任务目的和光标。用户可通过查看器的鼠标控制菜单执行以下操作：</p>
+<ul>
+<li><strong>接管控制权（Take control）</strong> 暂停智能体输入，直接操作虚拟机。</li>
+<li><strong>交还控制权（Return control）</strong> 恢复智能体未完成的任务。</li>
+<li><strong>停止智能体（Stop agent）</strong> 取消任务。</li>
+</ul>
+<p>收到 <code>409 user_has_control</code>时，停止发送输入，使用 <code>input_wait_for_control</code>等待，用户必须选择 Return control。HTTP 和 MCP 使用的字段为 <code>timeoutMs</code> （1–60000，默认 30000）。等待超时不代表已交还控制权，请检查状态标志。收到 <code>410 agent_cancelled</code>时，调用 <code>input_finish</code> 确认取消并结束任务。只有用户发出新指令后才能开始另一项任务。调用 <code>input_finish</code> 结束已完成或已放弃的工作。</p>
+<p>输入状态包含 <code>state</code> (<code>agent</code>， <code>user</code>，或 <code>available</code>), <code>vmId</code>， <code>vm</code>， <code>generation</code>， <code>work_id</code>， <code>agent_has_control</code>， <code>agent_waiting_for_control</code>， <code>user_has_control</code>， <code>agent_finished</code>， <code>agent_cancelled</code>， <code>revoked</code>， <code>viewer_open</code>和 <code>viewer_focused</code>。活动任务的详情包含 <code>identity</code>， <code>vendor</code>， <code>model</code>和 <code>purpose</code>。 <code>cursor</code> 在光标位置未知时为 null，否则包含 <code>xNormalized</code>， <code>yNormalized</code>和 <code>range: 65535</code>。</p>
+<h3 id="input-actions">输入操作</h3>
+<p>每个请求包含 <code>actions</code>，这是一个非空数组，最多包含 128 个操作。使用原始截图的像素坐标，每次移动或点击时都需提供截图的 <code>width</code> 和 <code>height</code>。鼠标按键编号为 <code>0</code> 左键、 <code>1</code> 右键和 <code>2</code> 中键。键盘使用 PC 第 1 套扫描码。 <code>down</code> 默认为 true， <code>extended</code> 默认为 false。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>操作</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>move</code></td>
+<td><code>x</code>， <code>y</code>， <code>width</code>， <code>height</code></td>
+</tr>
+<tr class="even">
+<td><code>click</code></td>
+<td><code>x</code>， <code>y</code>， <code>width</code>， <code>height</code>，可选字段 <code>button</code>，按下并松开按键</td>
+</tr>
+<tr class="odd">
+<td><code>button</code></td>
+<td><code>button</code>， <code>down</code>，在当前位置按下或松开鼠标按键</td>
+</tr>
+<tr class="even">
+<td><code>scroll</code></td>
+<td><code>delta</code>，范围为 <code>-12000</code> 至 <code>12000</code></td>
+</tr>
+<tr class="odd">
+<td><code>key</code></td>
+<td><code>scan</code>，取自 <code>1</code> 至 <code>255</code>， <code>down</code>， <code>extended</code></td>
+</tr>
+<tr class="even">
+<td><code>text</code></td>
+<td><code>text</code>，按主机键盘布局模拟物理按键输入</td>
+</tr>
+<tr class="odd">
+<td><code>unicode</code></td>
+<td><code>text</code>，包含要直接输入到 Windows 或 Ubuntu 的字符</td>
+</tr>
+<tr class="even">
+<td><code>gamepad</code></td>
+<td>Windows 或 Ubuntu 上某一手柄槽位的完整状态</td>
+</tr>
+</tbody>
+</table></div>
+<p>使用 <code>key</code> 发送快捷键，使用 <code>text</code> 按主机键盘布局输入。使用 <code>unicode</code> 可直接输入文字，例如 <code>東京 café</code>，不受键盘布局影响。先将焦点移至文本框。Ubuntu 需要登录兼容的 GNOME 会话。旧版 Windows 虚拟机组件即使接收输入成功，也可能忽略 Unicode 字符，请核对实际输入结果。原生 macOS 虚拟机仅接受映射的按键和键盘布局能输入的 <code>text</code>。</p>
+<p>例如，获得控制权并将焦点移到输入框后，将此操作传入 <code>input</code> 工具的 <code>actions</code> 数组。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">复制</button></div><pre>{"type":"unicode","text":"東京 café"}</pre></div>
+<p>坐标必须在提供的尺寸内。支持的宽度为 <code>2</code> 至 <code>7680</code>，高度为 <code>2</code> 至 <code>4320</code>。每批最多支持 4096 个文本字符，按所有 <code>text</code> 和 <code>unicode</code> 操作合计。</p>
+<p>例如，获得控制权后，以下一批操作会按下并松开回车键：</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>code, result = c.input("dev", actions=[
+    {"type": "key", "scan": 28, "down": True},
+    {"type": "key", "scan": 28, "down": False},
+])</pre></div>
+<p>输入成功时返回 <code>handledActions</code>， <code>acknowledgement</code>和 <code>control</code>。确认值为 <code>injector_processed</code> （虚拟机输入辅助程序）或 <code>virtual_device_dispatched</code> （原生 macOS）。确认值仅表示输入已发送。要判断虚拟机应用是否完成响应，请检查截图或虚拟机输出。</p>
+<h3 id="virtual-gamepads">虚拟手柄</h3>
+<p>在支持的 Windows 和 Ubuntu 虚拟机中，每个 <code>gamepad</code> 操作都会替换一个槽位的全部状态。省略的按键和摇杆轴恢复到中立状态。槽位默认值为 0，取值范围为 0–3。设置 <code>connected</code> 为 false 并确保没有活动输入，即可断开手柄。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>字段</th>
+<th>取值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>buttons</code></td>
+<td>选择以下不重复的按键： <code>a</code>， <code>b</code>， <code>x</code>， <code>y</code>， <code>up</code>， <code>down</code>， <code>left</code>， <code>right</code>， <code>lb</code>， <code>rb</code>， <code>ls</code>， <code>rs</code>， <code>menu</code>， <code>view</code>， <code>guide</code>， <code>share</code></td>
+</tr>
+<tr class="even">
+<td><code>lx</code>， <code>ly</code>， <code>rx</code>， <code>ry</code></td>
+<td>摇杆轴范围为 −32768 至 32767，Y 轴正方向朝上。</td>
+</tr>
+<tr class="odd">
+<td><code>lt</code>， <code>rt</code></td>
+<td>扳机键范围为 0 至 1023</td>
+</tr>
+</tbody>
+</table></div>
+<p>要测试手柄按键提示，请发送以下状态： <code>{"type":"gamepad","slot":0}</code>，请将其放在 <code>actions</code>数组中。输入确认可能早于设备启动。检查 <code>input_status</code>，查看 <code>gamepads[0].active</code> 和 <code>gamepadError</code>。手柄激活后，发送含 <code>"buttons":["a"]</code>的状态，然后发送中立状态以松开按键。使用 <code>motorSequence</code>， <code>low</code>， <code>high</code>， <code>leftTrigger</code>， <code>rightTrigger</code> 和 <code>durationMs</code> 等槽位字段检查震动反馈。</p>
+<h2 id="ssh-and-key-deployment">SSH 和密钥部署</h2>
+<p>创建虚拟机时设置 <code>sshEnabled=True</code> 和 <code>sshDeployKey=True</code>，以配置 SSH 并部署 AppSandbox 公钥。部署密钥前必须启用 SSH。密钥对保存在 <code>ssh/</code> 目录中，与服务发现文件位于同一级。 <code>asb.key_path()</code> 返回私钥路径。</p>
+<p><code>ssh_info(name)</code> 返回 <code>host</code>， <code>port</code>， <code>user</code>， <code>sshState</code>， <code>enabled</code>和 <code>keyDeployed</code>。SSH 状态值为 <code>0</code> 未启用、 <code>1</code> 正在安装、 <code>2</code> 就绪、 <code>3</code> 失败和 <code>4</code> 已就绪且已部署密钥。通过回环端口转发建立连接，无需为虚拟机启用网络。</p>
+<p>普通 SSH 客户端可以使用以下连接信息：</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>import subprocess
+
+info = c.ssh_info("dev")
+subprocess.run([
+    "ssh", "-i", asb.key_path(), "-p", str(info["port"]),
+    "%s@%s" % (info["user"], info["host"]), "hostname",
+], check=True)</pre></div>
+<h3 id="streaming-ssh-sessions">流式 SSH 会话</h3>
+<p>MCP、HTTP 和 Python 都能打开由主机管理的 SSH 会话，每个会话都有独立的 stdin、stdout 和 stderr。会话不会占用桌面输入控制权，也不会显示输入浮层。主机需要系统自带的 OpenSSH 客户端，虚拟机中需已部署 AppSandbox 密钥。用完请关闭每个会话。</p>
+<p>请传入 <code>sshSessionId</code>，取自 <code>ssh_open</code> 作为 <code>ssh_session_id</code>，后续调用时使用相同的 <code>vm_id</code>。对于 HTTP，请将两个 ID 都放在 URL 中。要设置读取超时，请向会话的 <code>/read</code> 路由发送 POST 请求，并指定 <code>timeoutMs</code> （默认 1000）。如果 <code>ssh_open</code> 返回 <code>ssh_session_limit_reached</code>，请先读完已结束会话的输出，或关闭闲置会话，再打开新会话。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python 方法</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ssh_open(name, command="", pty=False)</code></td>
+<td><code>(status, body)</code> 搭配 <code>vmId</code>， <code>sshSessionId</code>， <code>closed: false</code></td>
+</tr>
+<tr class="even">
+<td><code>ssh_read(name, ssh_session_id, timeout_ms=1000)</code></td>
+<td><code>(status, body)</code>，包含 ID 和 <code>running</code>， <code>exitCode</code>， <code>stdinError</code>， <code>stdoutBase64</code>， <code>stderrBase64</code></td>
+</tr>
+<tr class="odd">
+<td><code>ssh_write(name, ssh_session_id, data="", close_stdin=False)</code></td>
+<td><code>(status, body)</code>，包含 ID 和 <code>queuedBytes</code>和 <code>stdinClosing</code></td>
+</tr>
+<tr class="even">
+<td><code>ssh_close(name, ssh_session_id)</code></td>
+<td><code>(status, body)</code>，包含 ID 和 <code>closed: true</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>所有方法都接受 <code>vm_id=...</code>。 <code>ssh_read</code> 接受的等待时间为 <code>0</code> 至 <code>10000</code> 毫秒。如果输出为空且 <code>running: true</code>，说明命令仍在运行。持续读取，直到 <code>running</code> 为 false 且两个输出流均为空。主机会回收输出已读完的会话。使用 <code>ssh_close</code> 清理会话，即使提前退出也应执行清理。</p>
+<p>对于 PowerShell 等交互式程序，将参数 <code>pty: true</code> 传给 <code>ssh_open</code> (<code>pty=True</code>  是 Python 写法）。发送回车符（<code>\r</code>）模拟按下回车键。终端模式可能回显输入、包含转义序列，或将 stdout 和 stderr 合并。关闭会话前请先退出 shell。对于无需输入的命令，请保持 <code>pty</code> 关闭，并在会话打开后立即关闭 stdin。</p>
+<p><code>ssh_write</code> 接受 Python 的 <code>str</code> 作为 UTF-8 文本，或 <code>bytes</code> 作为二进制标准输入。HTTP 和 MCP 使用 <code>stdin</code> 或 <code>stdinBase64</code>，两者不可同时使用。 <code>closeStdin: true</code> 会在队列中的数据写入后关闭 stdin。单独写入空内容不会发送数据。使用 <code>close_stdin=True</code> 即可在没有额外输入的情况下发送 EOF 信号：</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>c.ssh_write("dev", ssh_session_id, data=b"", close_stdin=True)</pre></div>
+<p>写入异步排队。检查 <code>stdinError</code> 读取结果字段，了解 stdin 传送是否失败。请求不得超过 JSON 请求体大小限制，请将大段输入拆分成小块。主机最多支持 16 个 SSH 会话，输入队列容量有限，每次读取每个流最多返回 65,536 字节。</p>
+<p>以下示例执行 <code>hostname</code> 命令，目标是正在运行的虚拟机，随后读取命令输出：</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">复制</button></div><pre>import base64
+import sys
+
+code, opened = c.ssh_open("dev", command="hostname")
+if code != 200:
+    raise RuntimeError(opened)
+session_id = opened["sshSessionId"]
+try:
+    code, result = c.ssh_write("dev", session_id, close_stdin=True)
+    if code != 200:
+        raise RuntimeError(result)
+    while True:
+        code, output = c.ssh_read("dev", session_id)
+        if code != 200:
+            raise RuntimeError(output)
+        stdout = base64.b64decode(output["stdoutBase64"])
+        stderr = base64.b64decode(output["stderrBase64"])
+        sys.stdout.buffer.write(stdout)
+        sys.stderr.buffer.write(stderr)
+        if not output["running"] and not stdout and not stderr:
+            print("Exit code:", output["exitCode"])
+            break
+finally:
+    c.ssh_close("dev", session_id)</pre></div>
+<h2 id="status-events">状态事件</h2>
+<p>HTTP 的服务器发送事件（SSE）端点为 <code>/v1/events</code>。Python 的 <code>events()</code> 逐个返回解析后的字典，等待时会阻塞。如果客户端还需处理其他工作，请在后台线程中迭代。</p>
+<p>事件名称包括 <code>vmListChanged</code>， <code>vmStateChanged</code>， <code>vmProgress</code>， <code>templateStateChanged</code>， <code>templateProgress</code>和 <code>alert</code>。状态和进度事件会携带虚拟机或模板 ID。 <code>vmListChanged</code> 表示应刷新列表， <code>alert</code> 携带一条消息。例如：</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">复制</button></div><pre>{"event": "vmStateChanged", "id": "vm-0123456789abcdef", "name": "dev", "running": true}</pre></div>
+<p>对于 MCP，全程保持同一个会话：</p>
+<ol type="1">
+<li>调用 <code>events_subscribe</code> 后再开始工作。订阅从当前事件游标开始。请读取当前状态作为初始快照。</li>
+<li>调用 <code>events_read</code> 搭配 <code>timeoutMs</code> （0–30000，默认 1000）和 <code>maxEvents</code> （1–64，默认 64）。使用 <code>timeoutMs: 0</code> 可立即轮询，无需等待。每个会话一次只能有一个待读取请求。</li>
+<li>处理 <code>events</code> 并检查 <code>pendingEvents</code> 和 <code>droppedEvents</code>。响应中还包含 <code>subscribed</code>， <code>connected</code>， <code>streamEnded</code> 和 <code>streamError</code>。调用 <code>events_unsubscribe</code> 结束订阅。</li>
+</ol>
+<p>不保证事件可以重放。重连、事件丢失或数据流结束后，请刷新虚拟机或模板的当前状态。使用 <code>status()</code>/<code>wait()</code> 控制生命周期，使用 <code>input_status()</code> 查看桌面输入控制权归属。</p>
+<h2 id="http-routes">HTTP 路由</h2>
+<p>以下路径均相对于 <code>/v1</code>。虚拟机子路由还接受 <code>/vms/{name}</code> 代替 <code>/vm-ids/{vm_id}</code>。模板资源接受 <code>/templates/{name}</code> 代替 <code>/template-ids/{template_id}</code>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>方法</th>
+<th>路径</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GET</td>
+<td><code>/version</code>， <code>/host</code>， <code>/operations</code></td>
+<td>版本与功能、主机容量、操作目录</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td><code>/host/monitors</code></td>
+<td>列出主机显示器及全屏显示位置</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/host/grid/window</code></td>
+<td>以窗口模式打开 Swarm Manager</td>
+</tr>
+<tr class="even">
+<td>GET, POST, PUT, DELETE</td>
+<td><code>/host/grid</code></td>
+<td>读取 Swarm Manager 状态、全屏打开、配置或关闭</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td><code>/vms</code></td>
+<td>列出虚拟机</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vms</code></td>
+<td>创建虚拟机</td>
+</tr>
+<tr class="odd">
+<td>GET, PUT</td>
+<td><code>/vm-ids/{vm_id}</code></td>
+<td>查询虚拟机状态或编辑虚拟机</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/start</code></td>
+<td>启动，可指定快照或分支和 <code>openDisplay</code> 设置</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/shutdown</code></td>
+<td>正常关机</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/stop</code></td>
+<td>强制停止</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/delete</code></td>
+<td>删除虚拟机</td>
+</tr>
+<tr class="even">
+<td>GET, POST</td>
+<td><code>/templates</code></td>
+<td>列出已完成的模板或创建模板</td>
+</tr>
+<tr class="odd">
+<td>GET, DELETE</td>
+<td><code>/template-ids/{template_id}</code></td>
+<td>读取或删除模板，在支持的平台上取消构建</td>
+</tr>
+<tr class="even">
+<td>GET, POST, PUT, DELETE</td>
+<td><code>/vm-ids/{vm_id}/display</code></td>
+<td>查询查看器状态、打开、切换焦点、配置或关闭</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/sas</code></td>
+<td>向支持的 Windows 虚拟机发送 Ctrl+Alt+Del</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/files/list</code></td>
+<td>浏览主机或虚拟机</td>
+</tr>
+<tr class="odd">
+<td>GET, POST</td>
+<td><code>/vm-ids/{vm_id}/files/transfers</code></td>
+<td>列出传输任务，或将文件或目录复制任务加入队列</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/files/transfers/batch</code></td>
+<td>将多个文件和目录加入传输队列</td>
+</tr>
+<tr class="odd">
+<td>GET, DELETE</td>
+<td><code>/vm-ids/{vm_id}/files/transfers/{transfer_id}</code></td>
+<td>检查进度或请求取消</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/screenshot</code></td>
+<td>返回包含元数据和 base64 编码 PNG 的 JSON，可选参数为 <code>timeoutMs</code></td>
+</tr>
+<tr class="odd">
+<td>GET, POST</td>
+<td><code>/vm-ids/{vm_id}/input</code></td>
+<td>输入状态或一批 <code>actions</code> 操作</td>
+</tr>
+<tr class="even">
+<td>POST, DELETE</td>
+<td><code>/vm-ids/{vm_id}/input/control</code></td>
+<td>请求控制权或结束任务</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/input/wait</code></td>
+<td>等待控制权，可选参数为 <code>timeoutMs</code></td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td><code>/vm-ids/{vm_id}/sshInfo</code></td>
+<td>SSH 连接信息</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/ssh/sessions</code></td>
+<td>打开 SSH 会话，可选参数为 <code>command</code> 和 <code>pty</code></td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/ssh/sessions/{ssh_session_id}/read</code></td>
+<td>读取 stdout、stderr 和退出状态，可选参数为 <code>timeoutMs</code></td>
+</tr>
+<tr class="odd">
+<td>GET, POST, DELETE</td>
+<td><code>/vm-ids/{vm_id}/ssh/sessions/{ssh_session_id}</code></td>
+<td>读取输出、写入 stdin 或关闭会话</td>
+</tr>
+<tr class="even">
+<td>GET, POST</td>
+<td><code>/vm-ids/{vm_id}/snapshots</code></td>
+<td>列出或创建快照</td>
+</tr>
+<tr class="odd">
+<td>PUT, DELETE</td>
+<td><code>/vm-ids/{vm_id}/snapshots/{snapshot_index}</code></td>
+<td>重命名或删除快照</td>
+</tr>
+<tr class="even">
+<td>DELETE</td>
+<td><code>/vm-ids/{vm_id}/snapshots/{snapshot_index}/branches/{branch_index}</code></td>
+<td>删除分支</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td><code>/events</code></td>
+<td>SSE 事件流</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/shutdown</code></td>
+<td>停止 AppSandbox，可选参数为 <code>force</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="http-status-and-errors">HTTP 状态码和错误</h2>
+<p>HTTP <code>202</code> 表示主机已受理请求。依赖结果状态进行后续操作前，请先检查实际状态。MCP 将操作数据返回到 <code>result.structuredContent</code>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>已受理的操作</th>
+<th>响应</th>
+<th>确认方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>创建、启动、关机、停止或删除虚拟机</td>
+<td><code>ok</code>， <code>accepted</code>， <code>action</code>， <code>id</code>， <code>name</code></td>
+<td><code>vm_status</code> 或 <code>vm_list</code></td>
+</tr>
+<tr class="even">
+<td>创建或删除模板</td>
+<td>使用相同字段，ID 为模板 ID</td>
+<td><code>template_status</code> 或 <code>template_list</code></td>
+</tr>
+<tr class="odd">
+<td>在 Windows 上更改快照或分支</td>
+<td>使用相同字段，ID 为虚拟机 ID</td>
+<td><code>snapshot_list</code></td>
+</tr>
+<tr class="even">
+<td>更改 Swarm Manager 设置</td>
+<td><code>accepted: true</code></td>
+<td><code>grid_status</code> 和 <code>host_monitors</code></td>
+</tr>
+<tr class="odd">
+<td>开始文件传输或批量传输</td>
+<td>一个任务或一个 <code>transfers</code> 数组</td>
+<td><code>file_transfer_status</code> 用于检查每个任务</td>
+</tr>
+<tr class="even">
+<td>配置显示或等待查看器打开</td>
+<td><code>ok</code>， <code>accepted</code></td>
+<td><code>display_status</code></td>
+</tr>
+<tr class="odd">
+<td>Ctrl+Alt+Del</td>
+<td><code>ok</code>， <code>accepted</code></td>
+<td><code>screenshot</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>成功的状态查询、虚拟机编辑、截屏、输入和 SSH 调用使用 HTTP <code>200</code>。成功执行的 <code>host_shutdown</code> 返回 <code>200</code> 搭配 <code>stopping: true</code>。</p>
+<p>错误格式如下：</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">复制</button></div><pre>{"error": {"code": "invalid_arg", "message": "Invalid operation arguments or guest response."}}</pre></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>状态码</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>200</code></td>
+<td>查询或同步操作成功</td>
+</tr>
+<tr class="even">
+<td><code>202</code></td>
+<td>请求已受理，等待处理</td>
+</tr>
+<tr class="odd">
+<td><code>400</code></td>
+<td>参数、JSON、字段类型、索引或请求大小无效</td>
+</tr>
+<tr class="even">
+<td><code>401</code></td>
+<td>缺少持有者令牌或令牌无效</td>
+</tr>
+<tr class="odd">
+<td><code>403</code></td>
+<td>虚拟机拒绝权限 (<code>permission_denied</code>)、拒绝访问文件 (<code>file_transfer_failed</code>) 或 MCP 来源无效 (<code>invalid_origin</code>)</td>
+</tr>
+<tr class="even">
+<td><code>404</code></td>
+<td>找不到资源、路由或会话</td>
+</tr>
+<tr class="odd">
+<td><code>405</code></td>
+<td>路由不支持该 HTTP 方法</td>
+</tr>
+<tr class="even">
+<td><code>409</code></td>
+<td>操作冲突或不可用，例如 <code>vm_running</code>， <code>vm_starting</code>， <code>vm_building</code>， <code>vms_active</code>， <code>no_display</code>， <code>display_not_ready</code>， <code>not_ready</code>， <code>user_has_control</code> 和 <code>file_transfer_agent_unsupported</code>。不支持的显示设置和 Ctrl+Alt+Del 可能返回 <code>409 not_supported</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>410</code></td>
+<td>用户取消了智能体任务 (<code>agent_cancelled</code>)</td>
+</tr>
+<tr class="even">
+<td><code>500</code></td>
+<td>操作失败 (<code>operation_failed</code>， <code>automation_failed</code>，或特定操作的错误码)</td>
+</tr>
+<tr class="odd">
+<td><code>501</code></td>
+<td>主机或虚拟机功能、按键或键盘布局文本不受支持 (<code>not_supported</code>)</td>
+</tr>
+<tr class="even">
+<td><code>503</code></td>
+<td>服务繁忙或不可用</td>
+</tr>
+<tr class="odd">
+<td><code>504</code></td>
+<td>操作超时 (<code>timeout</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="related"><b>继续阅读</b><a href="/zh-cn/developers/">跨平台测试</a><a href="/zh-cn/connect/">连接 AI 智能体</a><a href="/zh-cn/computer-use/#swarm">Swarm Manager</a></div></article></div></div></main><footer><div class="wrap foot"><div><a class="word" href="/zh-cn/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><p>适用于 Windows 和 Mac 的免费开源虚拟机软件。</p></div><div><b>产品</b><a href="/zh-cn/download/">下载</a><a href="/zh-cn/platforms/">系统要求</a><a href="https://github.com/jamesstringer90/appsandbox/releases">GitHub 发行版</a></div><div><b>学习</b><a href="/zh-cn/get-started/">快速上手</a><a href="/zh-cn/guides/">所有指南</a><a href="/zh-cn/api/">API 和 MCP 参考</a></div><div><b>社区</b><a href="https://github.com/jamesstringer90/appsandbox/issues">GitHub 问题反馈</a><a href="https://discord.gg/gzKH2C3yzD">Discord</a><a href="https://github.com/jamesstringer90/appsandbox">GitHub</a></div></div><div class="wrap credit"><span>© 2026 <a aria-label="James Stringer 的 LinkedIn 主页" href="https://www.linkedin.com/in/jamesstringerphotography/" rel="me">James Stringer</a></span><a href="/zh-cn/license/">MIT 许可证</a><a href="/zh-cn/license/#third-party">第三方声明</a></div></footer>
+</body></html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html data-route="/get-started/" lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><script src="/language.js"></script><title>GPU 가속 가상 머신 만들기 | App Sandbox</title><meta content="Windows 11 Home, Pro 또는 Apple Silicon에서 GPU 가속 VM을 만드세요. DirectX 12, Vulkan, OpenGL, Metal 지원 범위를 비교하고 Windows VM에서 NVIDIA DLSS를 사용하세요." name="description"/><meta content="max-image-preview:large" name="robots"/><link href="https://appsandbox.io/ko/get-started/" rel="canonical"/><meta content="website" property="og:type"/><meta content="https://appsandbox.io/ko/get-started/" property="og:url"/><meta content="GPU 가속 가상 머신 만들기 | App Sandbox" property="og:title"/><meta content="Windows 11 Home, Pro 또는 Apple Silicon에서 GPU 가속 VM을 만드세요. DirectX 12, Vulkan, OpenGL, Metal 지원 범위를 비교하고 Windows VM에서 NVIDIA DLSS를 사용하세요." property="og:description"/><meta content="https://appsandbox.io/media/app-sandbox-list.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="/assets/1bd6d68bc7bcb9cb.svg" rel="icon"/><link as="font" crossorigin="" href="/media/700Bold.woff" rel="preload" type="font/woff"/><link href="/design.css?v=28" rel="stylesheet"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"GPU 가속 가상 머신 만들기","url":"https://appsandbox.io/ko/get-started/","description":"Windows 11 Home, Pro 또는 Apple Silicon에서 GPU 가속 VM을 만드세요. DirectX 12, Vulkan, OpenGL, Metal 지원 범위를 비교하고 Windows VM에서 NVIDIA DLSS를 사용하세요.","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"App Sandbox","url":"https://appsandbox.io/ko/"},"headline":"GPU 가속 가상 머신 만들기","author":{"@type":"Organization","name":"App Sandbox"},"image":"https://appsandbox.io/media/new-sandbox.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://appsandbox.io/ko/get-started/#webpage","url":"https://appsandbox.io/ko/get-started/","primaryImageOfPage":{"@type":"ImageObject","url":"https://appsandbox.io/media/new-sandbox.png","width":2112,"height":594}}}</script><script defer="" src="/ko/design.js"></script><link href="/motion/experience.css?v=28" rel="stylesheet"/><script defer="" src="/motion/app-documents.ko.js?v=14"></script><script defer="" src="/motion/play.ko.js"></script><style>
+.article .graphics-table th,.article .graphics-table td{min-width:0}
+.article .graphics-table thead th:first-child{width:21%}
+.article .graphics-table thead th+th{width:39.5%}
+@media(max-width:600px){
+.article .scroll.gpu-support{margin-right:0}
+.article .graphics-table th,.article .graphics-table td{padding:10px 5px;font-size:.94rem;line-height:1.45;letter-spacing:-.015em}
+.article .graphics-table thead th:first-child{width:25%}
+.article .graphics-table thead th+th{width:37.5%}
+}
+.ui-detail[data-surface="get-started"] .wintitle{justify-content:flex-start;padding:0 0 0 12px;font:400 clamp(12px,2.35cqw,14px) "Segoe UI",system-ui,sans-serif;background:#202124}
+.ui-detail[data-surface="get-started"] .asbmini{width:17px;height:17px}
+.ui-detail[data-surface="get-started"] .wintitle i{display:none}
+.ui-detail .window-actions{margin-left:auto;height:12px;width:clamp(106px,23cqw,138px);color:#f5f5f5}
+</style><link href="https://appsandbox.io/get-started/" hreflang="en" rel="alternate"/><link href="https://appsandbox.io/zh-cn/get-started/" hreflang="zh-CN" rel="alternate"/><link href="https://appsandbox.io/zh-tw/get-started/" hreflang="zh-TW" rel="alternate"/><link href="https://appsandbox.io/ja/get-started/" hreflang="ja" rel="alternate"/><link href="https://appsandbox.io/ko/get-started/" hreflang="ko" rel="alternate"/><link href="https://appsandbox.io/get-started/" hreflang="x-default" rel="alternate"/><meta content="en_US" property="og:locale:alternate"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="zh_TW" property="og:locale:alternate"/><meta content="ja_JP" property="og:locale:alternate"/><meta content="ko_KR" property="og:locale"/><link href="/language.css" rel="stylesheet"/></head><body class="guide"><a class="skip" href="#main">본문으로 건너뛰기</a><svg aria-hidden="true" class="assetdefs" height="0" style="position:absolute" width="0"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+  <defs>
+
+    <linearGradient id="woodTop" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"></stop>
+      <stop offset="100%" stop-color="#F59E0B"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontLeft" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"></stop>
+      <stop offset="100%" stop-color="#B45309"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontRight" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309"></stop>
+      <stop offset="100%" stop-color="#92400E"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodInside" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"></stop>
+      <stop offset="100%" stop-color="#451A03"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="sandGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"></stop>
+      <stop offset="100%" stop-color="#FACC15"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app1Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"></stop>
+      <stop offset="100%" stop-color="#60A5FA"></stop>
+    </linearGradient>
+    <linearGradient id="app1Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"></stop>
+      <stop offset="100%" stop-color="#2563EB"></stop>
+    </linearGradient>
+    <linearGradient id="app1Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"></stop>
+      <stop offset="100%" stop-color="#1D4ED8"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"></stop>
+      <stop offset="100%" stop-color="#34D399"></stop>
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"></stop>
+      <stop offset="100%" stop-color="#047857"></stop>
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"></stop>
+      <stop offset="100%" stop-color="#059669"></stop>
+    </linearGradient>
+  </defs>
+
+
+  <rect fill="transparent" height="512" width="512"></rect>
+
+
+  <g transform="translate(0, 30)">
+
+
+    <ellipse cx="256" cy="400" fill="rgba(0,0,0,0.15)" filter="blur(4px)" rx="220" ry="30"></ellipse>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="256,120 48,224 88,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="256,120 464,224 424,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodInside)" points="256,140 88,224 88,248 256,164" stroke="url(#woodInside)" stroke-width="8"></polygon>
+      <polygon fill="#692b0a" points="256,140 424,224 424,248 256,164" stroke="#692b0a" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#sandGrad)" points="256,164 424,248 256,332 88,248" stroke="url(#sandGrad)" stroke-width="8"></polygon>
+
+    </g>
+
+
+
+
+
+    <g fill="#A16207" opacity="0.5">
+      <circle cx="256" cy="200" r="3"></circle>
+      <circle cx="200" cy="230" r="2.5"></circle>
+      <circle cx="320" cy="220" r="2"></circle>
+      <circle cx="150" cy="235" r="2.5"></circle>
+      <circle cx="380" cy="235" r="2"></circle>
+      <circle cx="256" cy="280" r="3"></circle>
+      <circle cx="220" cy="270" r="2.5"></circle>
+      <circle cx="300" cy="270" r="2.5"></circle>
+      <circle cx="170" cy="250" r="2"></circle>
+      <circle cx="350" cy="250" r="2"></circle>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+
+
+
+      <g transform="translate(135, 135) scale(1.5)">
+        <g stroke="#1D4ED8">
+
+          <polygon fill="url(#app1Top)" points="0,0 48,24 64,16 16,-8"></polygon>
+
+          <polygon fill="url(#app1Right)" points="48,88 64,80 64,16 48,24"></polygon>
+
+          <polygon fill="url(#app1Left)" points="0,64 48,88 48,24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
+
+          <rect fill="#FFFFFF" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none"></path>
+
+          <circle cx="10" cy="10" fill="#EF4444" r="2.5" stroke="none"></circle>
+          <circle cx="17" cy="10" fill="#FACC15" r="2.5" stroke="none"></circle>
+          <circle cx="24" cy="10" fill="#22C55E" r="2.5" stroke="none"></circle>
+
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="24" x="10" y="24"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="14" x="10" y="34"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="20" x="10" y="44"></rect>
+        </g>
+      </g>
+
+
+
+
+      <g transform="translate(290, 170) scale(1.5)">
+        <g stroke="#047857">
+
+          <polygon fill="url(#app2Top)" points="-16,-8 0,0 48,-24 32,-32"></polygon>
+
+          <polygon fill="url(#app2Left)" points="-16,56 0,64 0,0 -16,-8"></polygon>
+
+          <polygon fill="url(#app2Right)" points="0,64 48,40 48,-24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
+
+          <rect fill="#064E3B" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none"></path>
+          <circle cx="38" cy="10" fill="#10B981" r="2.5" stroke="none"></circle>
+
+          <path d="M 10,24 L 14,28 L 10,32" fill="none" stroke="#34D399" stroke-width="2.5"></path>
+          <rect fill="#34D399" height="4" stroke="none" width="6" x="18" y="28"></rect>
+
+          <circle cx="14" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <circle cx="24" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <line stroke="#10B981" stroke-width="1.5" x1="17" x2="21" y1="46" y2="46"></line>
+        </g>
+      </g>
+
+    </g>
+
+
+
+
+
+
+    <g fill="#FDE047">
+      <ellipse cx="145" cy="238" rx="22" ry="11"></ellipse>
+      <ellipse cx="176" cy="254" rx="28" ry="14"></ellipse>
+      <ellipse cx="207" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="231" cy="257" rx="20" ry="10"></ellipse>
+    </g>
+
+
+    <g fill="#FDE047">
+      <ellipse cx="266" cy="256" rx="20" ry="10"></ellipse>
+      <ellipse cx="290" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="326" cy="250" rx="28" ry="14"></ellipse>
+      <ellipse cx="362" cy="232" rx="22" ry="11"></ellipse>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="48,224 256,328 256,308 88,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="464,224 256,328 256,308 424,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontLeft)" points="48,224 256,328 256,392 48,288" stroke="url(#woodFrontLeft)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontRight)" points="256,328 464,224 464,288 256,392" stroke="url(#woodFrontRight)" stroke-width="8"></polygon>
+
+    </g>
+
+  </g>
+</symbol><g id="i-agent" stroke-width="1.55">
+        <rect height="6.9" rx="2" width="9" x="1.5" y="3.8"></rect>
+        <path d="M6 1.4v2M4.35 7.1v.35M7.65 7.1v.35"></path>
+    </g><symbol id="i-log" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8m-8 4h8m-8 4h5"></path></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1" stroke-width="3.5"></path></symbol><symbol id="i-swarm" viewBox="0 0 24 24">
+        <use href="#i-agent"></use><use href="#i-agent" x="12"></use>
+        <use href="#i-agent" y="12"></use><use href="#i-agent" x="12" y="12"></use>
+    </symbol><symbol id="i-window-options" viewBox="0 0 24 24"><path d="M21 10v4l-2.4.5-1.2 2 .8 2.3-3.4 2-1.6-1.8h-2.4l-1.6 1.8-3.4-2 .8-2.3-1.2-2L3 14v-4l2.4-.5 1.2-2-.8-2.3 3.4-2L10.8 5h2.4l1.6-1.8 3.4 2-.8 2.3 1.2 2z"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"></path></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"></path></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4L20 11q1.5 1 0 2L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"></path></symbol><symbol id="i-connect-idd" viewBox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="4"></rect><path d="M12 17v3m-4 0h8"></path></symbol><symbol id="i-ssh" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"></path></symbol><symbol id="i-shutdown" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.25a8 8 0 1 0 10 0"></path></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 2L9 19l-6 2zM14 5l5 5"></path></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q0 2 2 2h7q2 0 2-2l1-13M10 10v7m4-7v7"></path></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect height="14" rx="2" width="14" x="5" y="5"></rect><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"></path></symbol><symbol id="i-memory" viewBox="0 0 24 24"><rect height="11" rx="1.5" width="20" x="2" y="6"></rect><path d="M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"></path></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="m2 14 3-9h14l3 9M6 16h.1m3.4 0h.1"></path><rect height="7" rx="2" width="20" x="2" y="13"></rect></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect height="12" rx="2" width="20" x="2" y="5"></rect><circle cx="9" cy="11" r="3"></circle><path d="M16 9h2m-2 4h2M6 17v3h9v-3"></path></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect height="5" rx="1" width="6" x="9" y="3"></rect><rect height="5" rx="1" width="6" x="2" y="16"></rect><rect height="5" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4M5 16v-4h14v4"></path></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"></circle><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M6 8v8m0-1q12 0 12-6"></path></symbol><symbol id="i-windows11" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"></path></symbol><symbol id="i-ubuntu2604lts" viewBox="0 0 32 32">
+        <g id="ubuntu-segment"><circle cx="3.6" cy="16" r="3.15"></circle><path d="M7.8 10.7A9.8 9.8 0 0 1 20 7.05" fill="none" stroke="currentColor" stroke-width="4.1"></path></g>
+        <use href="#ubuntu-segment" transform="rotate(120 16 16)"></use><use href="#ubuntu-segment" transform="rotate(240 16 16)"></use>
+    </symbol><symbol id="i-macos27" viewBox="0 0 32 32"><path d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z" fill-rule="evenodd"></path></symbol></defs></svg><header><div class="wrap bar"><a class="word" href="/ko/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><nav aria-label="기본 메뉴" id="nav"><a href="/ko/computer-use/">컴퓨터 사용</a><a href="/ko/gaming/">게임 개발</a><a href="/ko/guides/">가이드</a><a href="/ko/developers/">개발자</a><a class="mobilegit" href="https://github.com/jamesstringer90/appsandbox">GitHub</a></nav><div class="actions"><details class="locales"><summary aria-label="언어"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg><span>한국어</span></summary><div class="languages"><a href="/get-started/" hreflang="en" lang="en">English</a><a href="/zh-cn/get-started/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/zh-tw/get-started/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/get-started/" hreflang="ja" lang="ja">日本語</a><a aria-current="true" href="/ko/get-started/" hreflang="ko" lang="ko">한국어</a></div></details><a aria-label="GitHub 저장소" class="git" href="https://github.com/jamesstringer90/appsandbox"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.7.08-.7 1.13.09 1.73 1.17 1.73 1.17 1 1.73 2.65 1.22 3.3.94.09-.73.39-1.22.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.25 1.17-3.04-.12-.28-.5-1.43.1-2.99 0 0 .96-.3 3.12 1.17a10.8 10.8 0 0 1 5.68 0c2.16-1.47 3.11-1.17 3.11-1.17.61 1.56.23 2.71.12 2.99a4.36 4.36 0 0 1 1.15 3.04c0 4.35-2.64 5.3-5.16 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.53A11.3 11.3 0 0 0 12 .9Z"></path></svg><span>GitHub</span></a><a class="button small" href="/ko/download/">다운로드</a><button aria-controls="nav" aria-expanded="false" aria-label="탐색 메뉴" id="menu"><svg height="21" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="21"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button></div></div></header><main id="main"><div class="wrap shell"><div class="intro arthead"><div class="crumb"><a href="/ko/guides/">가이드</a>   / 설치</div><h1>GPU 가속 가상 머신 만들기</h1><div aria-label="Windows용 App Sandbox에서 New Sandbox를 열고 Graphics에서 NVIDIA GeForce RTX 5090을 선택하는 모습" class="workdesk ui-detail" data-art="get-started" data-gpu="NVIDIA GeForce RTX 5090" data-surface="get-started" data-system="pc" role="img"><div class="wintitle"><i></i><svg aria-hidden="true" class="asbmini" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox<svg aria-hidden="true" class="window-actions" fill="none" stroke="currentColor" viewBox="0 0 138 12"><path d="M18 6.5h10M64.5 1.5h9v9h-9zM110 1l10 10m0-10-10 10"></path></svg></div><div class="app-viewport"><iframe aria-hidden="true" class="app-ui" inert="" tabindex="-1" title="App Sandbox"></iframe></div></div><div class="description"><p>GPU를 선택하고 VM에서 지원하는 그래픽 API를 확인한 뒤 게임이나 3D 앱으로 가속 기능을 테스트하세요.</p></div></div><div class="columns"><div class="toc"><b>이 페이지의 내용</b><a href="#host">App Sandbox 설치</a><a href="#guest">게스트 선택</a><a href="#create">VM 사양 설정</a><a href="#graphics">GPU 선택</a><a href="#gpu-apis">플랫폼별 GPU 지원</a><a href="#access">SSH 키 설정</a><a href="#next">GPU 가속 확인</a><a href="#directx-dlss">DirectX 12와 DLSS</a><a class="button small blue" href="/ko/download/">App Sandbox 다운로드</a></div><article class="article"><h2 id="host">App Sandbox 설치</h2><p>여기서 <strong>호스트</strong>는 실제 PC나 Mac을 가리킵니다. VM에 설치하는 운영 체제는 <strong>게스트</strong>라고 합니다. 호스트에 맞는 <a href="/ko/download/">App Sandbox 패키지</a>를 다운로드하세요.</p>
+<h3>Windows 11 Home 또는 Pro</h3><p>ZIP 파일의 압축을 풉니다. <b>AppSandbox.exe</b>를 마우스 오른쪽 버튼으로 클릭한 뒤 <b>관리자 권한으로 실행</b>을 선택합니다. 안내가 표시되면 가상 머신 플랫폼을 켜고 필요에 따라 Windows를 다시 시작한 뒤 App Sandbox를 다시 엽니다. Windows 11 Home에서도 Pro로 업그레이드할 필요가 없습니다.</p>
+<h3>Apple Silicon Mac</h3><p>macOS 27 이상을 사용하세요. ZIP 파일의 압축을 풀고 <b>AppSandbox</b>를 엽니다. Windows 또는 Ubuntu 설치 미디어는 Arm64를 선택합니다.</p><h2 id="guest">게스트 선택</h2><p>이제 <b>New Sandbox</b>를 클릭합니다. 운영 체제를 선택하고 알아보기 쉬운 이름을 입력한 뒤 설치 파일을 선택합니다.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">게스트</th><th scope="col">Intel 또는 AMD</th><th scope="col">Apple Silicon 또는 Windows on Arm</th></tr></thead><tbody><tr><th scope="row">Windows 11</th><td><a href="https://www.microsoft.com/software-download/windows11">Microsoft x64 ISO</a></td><td><a href="https://www.microsoft.com/software-download/windows11arm64">Microsoft Arm64 ISO</a></td></tr><tr><th scope="row">Ubuntu 26.04 LTS</th><td><a href="https://ubuntu.com/download/desktop">데스크톱 AMD64</a></td><td><a href="https://ubuntu.com/download/desktop">데스크톱 Arm64</a></td></tr><tr><th scope="row">macOS 27</th><td>Mac 필요</td><td>Mac에서는 App Sandbox가 Apple에서 설치 파일을 다운로드합니다.</td></tr></tbody></table></div>
+<h2 id="create">CPU, 메모리, 디스크 용량 선택</h2>
+<p>설정 화면의 <b>Hardware</b>에서 실행할 앱이나 게임 중 가장 높은 사양을 요구하는 항목을 기준으로 설정하세요. 운영 체제와 동시에 실행할 다른 VM에 필요한 자원도 고려하세요.</p>
+<ul>
+<li><b>CPU 코어</b> 코드 컴파일용 VM에는 설치 프로그램 확인용 VM보다 코어를 더 많이 할당하세요. 호스트에서 직접 작업할 여유도 남겨 두세요.</li>
+<li><b>메모리(MB)</b> 예를 들어 VM 세 대에 각각 8192MB를 할당하면 총 24GB의 RAM이 필요합니다. 호스트 OS, 앱, 그래픽 작업에 사용할 메모리도 남겨 두세요.</li>
+<li><b>디스크(GB)</b> OS, 업데이트, 앱, 프로젝트 파일이 차지할 공간을 고려하세요. 게임과 빌드 폴더는 설치 파일보다 훨씬 클 수 있습니다. <b>Location…</b>을 선택해 드라이브를 지정하고 여유 공간을 확인합니다.</li>
+</ul>
+<h3>750GB 가상 디스크가 처음부터 750GB를 차지하나요?</h3>
+<p>아니요. Windows의 동적 VHDX나 Mac의 APFS 희소 디스크에서 750GB는 VM에 보이는 용량입니다. VM이 데이터를 기록할 때마다 실제 디스크 파일이 커집니다. 이를 감안해 드라이브에 여유 공간을 남겨 두세요.</p>
+<h2 id="graphics">VM에 사용할 GPU 선택</h2>
+<p>먼저 <b>Graphics</b> 설정은 <b>Hardware</b>에 있습니다. VM을 만들기 전에 호스트와 게스트에 맞는 어댑터를 선택하세요.</p>
+<ul>
+<li><b>Windows PC</b> 공유할 NVIDIA, AMD 또는 Intel GPU를 선택합니다. GPU가 두 개인 노트북에서는 게임이나 3D 앱에 사용하는 GPU를 선택하세요.</li>
+<li><b>Apple Silicon에서 실행하는 Windows 또는 Ubuntu</b> 먼저 <b>App Sandbox Metal GPU</b>를 사용할 수 있으면 선택하세요. GPU 메모리를 설정할 때 macOS와 다른 앱을 위한 메모리도 충분히 남겨 두세요.</li>
+<li><b>Apple Silicon에서 실행하는 macOS</b> 여기서 <b>Default GPU</b>를 선택하면 Metal 가속이 적용됩니다.</li>
+</ul>
+<h2 id="gpu-apis">플랫폼별 GPU 지원</h2>
+<p>왼쪽에서 설치할 운영 체제를 찾고 App Sandbox를 실행할 컴퓨터에 해당하는 열을 확인하세요.</p>
+<div class="scroll gpu-support"><table aria-labelledby="gpu-apis" class="graphics-table">
+<thead><tr><th scope="col">게스트 OS</th><th scope="col">Windows 11 Home 또는 Pro</th><th scope="col">Apple silicon Mac</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows 11</th><td>DirectX 9, 10, 11, 12, OpenGL 및 Vulkan</td><td>DirectX 11과 12, OpenGL 및 Vulkan</td></tr>
+<tr><th scope="row">Ubuntu 26.04 LTS</th><td>OpenGL 및 Vulkan</td><td>OpenGL 및 Vulkan</td></tr>
+<tr><th scope="row">macOS 27</th><td>Mac 필요</td><td>Metal</td></tr>
+</tbody></table></div>
+<p><b>Windows 11 Home 또는 Pro에서는</b> GPU 반가상화(GPU-PV)를 통해 데스크톱과 VM이 호환되는 NVIDIA, AMD 또는 Intel GPU 한 개를 공유합니다. VM에서 게임이 실행되는 동안에도 PC를 계속 사용할 수 있습니다.</p>
+<p><b>Apple Silicon에서는</b> Windows 11 Arm과 Ubuntu Arm이 App Sandbox Metal GPU를 사용합니다. Windows 게임은 Direct3D 11(D3D11) 또는 Direct3D 12(D3D12)를 사용하고 Mac은 Metal로 렌더링합니다. macOS VM은 Apple의 가상 GPU를 사용합니다.</p>
+<h3>디스플레이, 연산 및 동영상</h3>
+<ul>
+<li><b>디스플레이</b> Windows와 Ubuntu 게스트는 호환 디스플레이에서 HDR을 지원합니다. 뷰어는 Windows PC에서 최대 240Hz, Mac에서 최대 120Hz를 지원합니다. 게임 프레임 속도는 GPU와 작업 부하에 따라 달라집니다.</li>
+<li><b>연산</b> x64 Windows PC의 Windows VM에서는 OpenCL을 사용할 수 있습니다. 호환되는 NVIDIA GPU가 있으면 CUDA도 사용할 수 있습니다.</li>
+<li><b>동영상</b> PC와 Mac 모두 하드웨어 동영상 인코딩과 디코딩을 지원합니다. 사용 가능한 코덱은 GPU, 게스트 드라이버 및 앱에 따라 달라집니다.</li>
+</ul>
+<h2 id="access">게스트 접근 권한 및 SSH 키 설정</h2>
+<p>설정 화면의 <b>Guest access</b>에서 사용자 이름과 비밀번호를 직접 설정합니다. <b>SSH server</b>를 켠 뒤 <b>Deploy SSH key</b>를 선택하는 것이 좋습니다. App Sandbox가 VM에 공개 키를 설치하므로 내 컴퓨터에서 명령을 실행할 때마다 게스트 비밀번호를 입력하지 않아도 됩니다.</p>
+<h2 id="next">VM 시작 및 GPU 가속 확인</h2>
+<ol><li>여기서 <b>Create Sandbox</b>를 클릭하고 설치가 끝날 때까지 기다립니다.</li><li>VM 목록의 <b>GPU</b> 열에서 어댑터를 확인합니다. <b>Open</b>을 선택하고 로그인합니다.</li><li>VM에서 게임이나 3D 앱을 실행합니다. 그래픽 설정 또는 진단 화면에서 하드웨어 렌더러를 사용하는지 확인합니다. 장면을 열고 카메라를 움직여 동작을 확인합니다.</li></ol>
+<h2 id="directx-dlss">Windows VM에서 DirectX 12 게임 실행</h2>
+<p>Windows 11 VM에 게임을 설치합니다. 렌더러를 선택할 수 있는 게임이라면 그래픽 설정에서 <b>DirectX 12</b> (DX12 또는 D3D12)를 선택합니다. 안내가 표시되면 게임을 다시 시작합니다. 게임 설정이나 진단 화면에서 활성 렌더러를 확인합니다.</p>
+<h3 id="dlss">Windows VM에서 NVIDIA DLSS를 사용할 수 있나요?</h3>
+<p>네. <b>NVIDIA RTX GPU</b>를 Windows VM에 할당하면 지원되는 게임에서 DLSS를 사용할 수 있습니다. VM을 추가로 설정할 필요는 없습니다.</p>
+<p>업스케일링 기술로는 <b>AMD FSR</b> 및 <b>Intel XeSS</b> 도 지원 게임에서 사용할 수 있습니다.</p>
+<p><a href="/ko/gaming/#install">새 Windows VM에서 게임 테스트하기</a> · <a href="/ko/viewer/#files">프로젝트를 VM에 복사하기</a></p>
+<div class="related"><b>관련 가이드</b><a href="/ko/windows-11-home/">Windows 설정</a><a href="/ko/mac/">Mac 설정</a><a href="/ko/ubuntu/">Ubuntu 설정</a></div></article></div></div></main><footer><div class="wrap foot"><div><a class="word" href="/ko/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><p>Windows와 Mac을 위한 무료 오픈 소스 가상 머신.</p></div><div><b>제품</b><a href="/ko/download/">다운로드</a><a href="/ko/platforms/">시스템 요구 사항</a><a href="https://github.com/jamesstringer90/appsandbox/releases">GitHub 릴리스</a></div><div><b>학습 자료</b><a href="/ko/get-started/">시작하기</a><a href="/ko/guides/">전체 가이드</a><a href="/ko/api/">API 및 MCP 참조 문서</a></div><div><b>커뮤니티</b><a href="https://github.com/jamesstringer90/appsandbox/issues">GitHub 이슈</a><a href="https://discord.gg/gzKH2C3yzD">Discord</a><a href="https://github.com/jamesstringer90/appsandbox">GitHub</a></div></div><div class="wrap credit"><span>© 2026 <a aria-label="James Stringer의 LinkedIn 프로필" href="https://www.linkedin.com/in/jamesstringerphotography/" rel="me">James Stringer</a></span><a href="/ko/license/">MIT 라이선스</a><a href="/ko/license/#third-party">타사 고지 사항</a></div></footer>
+</body></html>

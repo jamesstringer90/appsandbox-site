@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html data-route="/" lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><script src="/language.js"></script><title>App Sandbox | 让 AI 智能体拥有自己的电脑</title><meta content="在你的 PC 或 Mac 上为 AI 智能体分配专属 GPU 加速虚拟机。智能体在后台操作电脑，你可以继续工作。" name="description"/><meta content="max-image-preview:large" name="robots"/><link href="https://appsandbox.io/zh-cn/" rel="canonical"/><meta content="website" property="og:type"/><meta content="https://appsandbox.io/zh-cn/" property="og:url"/><meta content="App Sandbox | 让 AI 智能体拥有自己的电脑" property="og:title"/><meta content="在你的 PC 或 Mac 上为 AI 智能体分配专属 GPU 加速虚拟机。智能体在后台操作电脑，你可以继续工作。" property="og:description"/><meta content="https://appsandbox.io/zh-cn/media/app-sandbox-computer-use.jpg" property="og:image"/><meta content="image/jpeg" property="og:image:type"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="给 AI 智能体一个专属桌面，自己的桌面仍由你掌控。一台 MacBook 正在运行 Codex，旁边的三个虚拟桌面正协作设计耳机。" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="https://appsandbox.io/zh-cn/media/app-sandbox-computer-use.jpg" name="twitter:image"/><meta content="给 AI 智能体一个专属桌面，自己的桌面仍由你掌控。一台 MacBook 正在运行 Codex，旁边的三个虚拟桌面正协作设计耳机。" name="twitter:image:alt"/><link href="/assets/1bd6d68bc7bcb9cb.svg" rel="icon"/><link as="font" crossorigin="" href="/media/700Bold.woff" rel="preload" type="font/woff"/><link href="/design.css?v=28" rel="stylesheet"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"App Sandbox","url":"https://appsandbox.io/zh-cn/","description":"在你的 PC 或 Mac 上为 AI 智能体分配专属 GPU 加速虚拟机。智能体在后台操作电脑，你可以继续工作。","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"App Sandbox","url":"https://appsandbox.io/zh-cn/"},"applicationCategory":"DeveloperApplication","operatingSystem":["Windows 11 Home","Windows 11 Pro","macOS 27 or newer on Apple silicon"],"softwareVersion":"0.1.19","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://appsandbox.io/zh-cn/license/","downloadUrl":"https://appsandbox.io/zh-cn/download/","author":{"@type":"Person","name":"James Stringer"},"screenshot":"https://appsandbox.io/media/app-sandbox-list.png","image":"https://appsandbox.io/motion/pulse/desk.webp","mainEntityOfPage":{"@type":"WebPage","@id":"https://appsandbox.io/zh-cn/#webpage","url":"https://appsandbox.io/zh-cn/","primaryImageOfPage":{"@type":"ImageObject","url":"https://appsandbox.io/motion/pulse/desk.webp","width":1920,"height":1080}}}</script><script defer="" src="/zh-cn/design.js"></script><link href="/motion/experience.css?v=28" rel="stylesheet"/><script defer="" src="/motion/desktop-art.js?v=14"></script><script defer="" src="/motion/desktops.zh-cn.js?v=14"></script><script defer="" src="/motion/design-build.zh-cn.js?v=20"></script><script defer="" src="/motion/app-documents.zh-cn.js?v=14"></script><script defer="" src="/motion/play.zh-cn.js"></script><link href="https://appsandbox.io/" hreflang="en" rel="alternate"/><link href="https://appsandbox.io/zh-cn/" hreflang="zh-CN" rel="alternate"/><link href="https://appsandbox.io/zh-tw/" hreflang="zh-TW" rel="alternate"/><link href="https://appsandbox.io/ja/" hreflang="ja" rel="alternate"/><link href="https://appsandbox.io/ko/" hreflang="ko" rel="alternate"/><link href="https://appsandbox.io/" hreflang="x-default" rel="alternate"/><meta content="en_US" property="og:locale:alternate"/><meta content="zh_CN" property="og:locale"/><meta content="zh_TW" property="og:locale:alternate"/><meta content="ja_JP" property="og:locale:alternate"/><meta content="ko_KR" property="og:locale:alternate"/><link href="/language.css" rel="stylesheet"/></head><body class="home"><a class="skip" href="#main">跳到正文</a><svg aria-hidden="true" class="assetdefs" height="0" style="position:absolute" width="0"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+  <defs>
+
+    <linearGradient id="woodTop" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"></stop>
+      <stop offset="100%" stop-color="#F59E0B"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontLeft" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"></stop>
+      <stop offset="100%" stop-color="#B45309"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontRight" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309"></stop>
+      <stop offset="100%" stop-color="#92400E"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodInside" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"></stop>
+      <stop offset="100%" stop-color="#451A03"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="sandGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"></stop>
+      <stop offset="100%" stop-color="#FACC15"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app1Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"></stop>
+      <stop offset="100%" stop-color="#60A5FA"></stop>
+    </linearGradient>
+    <linearGradient id="app1Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"></stop>
+      <stop offset="100%" stop-color="#2563EB"></stop>
+    </linearGradient>
+    <linearGradient id="app1Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"></stop>
+      <stop offset="100%" stop-color="#1D4ED8"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"></stop>
+      <stop offset="100%" stop-color="#34D399"></stop>
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"></stop>
+      <stop offset="100%" stop-color="#047857"></stop>
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"></stop>
+      <stop offset="100%" stop-color="#059669"></stop>
+    </linearGradient>
+  </defs>
+
+
+  <rect fill="transparent" height="512" width="512"></rect>
+
+
+  <g transform="translate(0, 30)">
+
+
+    <ellipse cx="256" cy="400" fill="rgba(0,0,0,0.15)" filter="blur(4px)" rx="220" ry="30"></ellipse>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="256,120 48,224 88,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="256,120 464,224 424,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodInside)" points="256,140 88,224 88,248 256,164" stroke="url(#woodInside)" stroke-width="8"></polygon>
+      <polygon fill="#692b0a" points="256,140 424,224 424,248 256,164" stroke="#692b0a" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#sandGrad)" points="256,164 424,248 256,332 88,248" stroke="url(#sandGrad)" stroke-width="8"></polygon>
+
+    </g>
+
+
+
+
+
+    <g fill="#A16207" opacity="0.5">
+      <circle cx="256" cy="200" r="3"></circle>
+      <circle cx="200" cy="230" r="2.5"></circle>
+      <circle cx="320" cy="220" r="2"></circle>
+      <circle cx="150" cy="235" r="2.5"></circle>
+      <circle cx="380" cy="235" r="2"></circle>
+      <circle cx="256" cy="280" r="3"></circle>
+      <circle cx="220" cy="270" r="2.5"></circle>
+      <circle cx="300" cy="270" r="2.5"></circle>
+      <circle cx="170" cy="250" r="2"></circle>
+      <circle cx="350" cy="250" r="2"></circle>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+
+
+
+      <g transform="translate(135, 135) scale(1.5)">
+        <g stroke="#1D4ED8">
+
+          <polygon fill="url(#app1Top)" points="0,0 48,24 64,16 16,-8"></polygon>
+
+          <polygon fill="url(#app1Right)" points="48,88 64,80 64,16 48,24"></polygon>
+
+          <polygon fill="url(#app1Left)" points="0,64 48,88 48,24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
+
+          <rect fill="#FFFFFF" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none"></path>
+
+          <circle cx="10" cy="10" fill="#EF4444" r="2.5" stroke="none"></circle>
+          <circle cx="17" cy="10" fill="#FACC15" r="2.5" stroke="none"></circle>
+          <circle cx="24" cy="10" fill="#22C55E" r="2.5" stroke="none"></circle>
+
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="24" x="10" y="24"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="14" x="10" y="34"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="20" x="10" y="44"></rect>
+        </g>
+      </g>
+
+
+
+
+      <g transform="translate(290, 170) scale(1.5)">
+        <g stroke="#047857">
+
+          <polygon fill="url(#app2Top)" points="-16,-8 0,0 48,-24 32,-32"></polygon>
+
+          <polygon fill="url(#app2Left)" points="-16,56 0,64 0,0 -16,-8"></polygon>
+
+          <polygon fill="url(#app2Right)" points="0,64 48,40 48,-24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
+
+          <rect fill="#064E3B" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none"></path>
+          <circle cx="38" cy="10" fill="#10B981" r="2.5" stroke="none"></circle>
+
+          <path d="M 10,24 L 14,28 L 10,32" fill="none" stroke="#34D399" stroke-width="2.5"></path>
+          <rect fill="#34D399" height="4" stroke="none" width="6" x="18" y="28"></rect>
+
+          <circle cx="14" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <circle cx="24" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <line stroke="#10B981" stroke-width="1.5" x1="17" x2="21" y1="46" y2="46"></line>
+        </g>
+      </g>
+
+    </g>
+
+
+
+
+
+
+    <g fill="#FDE047">
+      <ellipse cx="145" cy="238" rx="22" ry="11"></ellipse>
+      <ellipse cx="176" cy="254" rx="28" ry="14"></ellipse>
+      <ellipse cx="207" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="231" cy="257" rx="20" ry="10"></ellipse>
+    </g>
+
+
+    <g fill="#FDE047">
+      <ellipse cx="266" cy="256" rx="20" ry="10"></ellipse>
+      <ellipse cx="290" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="326" cy="250" rx="28" ry="14"></ellipse>
+      <ellipse cx="362" cy="232" rx="22" ry="11"></ellipse>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="48,224 256,328 256,308 88,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="464,224 256,328 256,308 424,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontLeft)" points="48,224 256,328 256,392 48,288" stroke="url(#woodFrontLeft)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontRight)" points="256,328 464,224 464,288 256,392" stroke="url(#woodFrontRight)" stroke-width="8"></polygon>
+
+    </g>
+
+  </g>
+</symbol><g id="i-agent" stroke-width="1.55">
+        <rect height="6.9" rx="2" width="9" x="1.5" y="3.8"></rect>
+        <path d="M6 1.4v2M4.35 7.1v.35M7.65 7.1v.35"></path>
+    </g><symbol id="i-log" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8m-8 4h8m-8 4h5"></path></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1" stroke-width="3.5"></path></symbol><symbol id="i-swarm" viewBox="0 0 24 24">
+        <use href="#i-agent"></use><use href="#i-agent" x="12"></use>
+        <use href="#i-agent" y="12"></use><use href="#i-agent" x="12" y="12"></use>
+    </symbol><symbol id="i-window-options" viewBox="0 0 24 24"><path d="M21 10v4l-2.4.5-1.2 2 .8 2.3-3.4 2-1.6-1.8h-2.4l-1.6 1.8-3.4-2 .8-2.3-1.2-2L3 14v-4l2.4-.5 1.2-2-.8-2.3 3.4-2L10.8 5h2.4l1.6-1.8 3.4 2-.8 2.3 1.2 2z"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"></path></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"></path></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4L20 11q1.5 1 0 2L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"></path></symbol><symbol id="i-connect-idd" viewBox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="4"></rect><path d="M12 17v3m-4 0h8"></path></symbol><symbol id="i-ssh" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"></path></symbol><symbol id="i-shutdown" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.25a8 8 0 1 0 10 0"></path></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 2L9 19l-6 2zM14 5l5 5"></path></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q0 2 2 2h7q2 0 2-2l1-13M10 10v7m4-7v7"></path></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect height="14" rx="2" width="14" x="5" y="5"></rect><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"></path></symbol><symbol id="i-memory" viewBox="0 0 24 24"><rect height="11" rx="1.5" width="20" x="2" y="6"></rect><path d="M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"></path></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="m2 14 3-9h14l3 9M6 16h.1m3.4 0h.1"></path><rect height="7" rx="2" width="20" x="2" y="13"></rect></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect height="12" rx="2" width="20" x="2" y="5"></rect><circle cx="9" cy="11" r="3"></circle><path d="M16 9h2m-2 4h2M6 17v3h9v-3"></path></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect height="5" rx="1" width="6" x="9" y="3"></rect><rect height="5" rx="1" width="6" x="2" y="16"></rect><rect height="5" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4M5 16v-4h14v4"></path></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"></circle><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M6 8v8m0-1q12 0 12-6"></path></symbol><symbol id="i-windows11" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"></path></symbol><symbol id="i-ubuntu2604lts" viewBox="0 0 32 32">
+        <g id="ubuntu-segment"><circle cx="3.6" cy="16" r="3.15"></circle><path d="M7.8 10.7A9.8 9.8 0 0 1 20 7.05" fill="none" stroke="currentColor" stroke-width="4.1"></path></g>
+        <use href="#ubuntu-segment" transform="rotate(120 16 16)"></use><use href="#ubuntu-segment" transform="rotate(240 16 16)"></use>
+    </symbol><symbol id="i-macos27" viewBox="0 0 32 32"><path d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z" fill-rule="evenodd"></path></symbol></defs></svg>
+<header><div class="wrap bar"><a class="word" href="/zh-cn/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><nav aria-label="主菜单" id="nav"><a href="/zh-cn/computer-use/">电脑操作</a><a href="/zh-cn/gaming/">游戏开发</a><a href="/zh-cn/guides/">指南</a><a href="/zh-cn/developers/">开发者</a><a class="mobilegit" href="https://github.com/jamesstringer90/appsandbox">GitHub</a></nav><div class="actions"><details class="locales"><summary aria-label="语言"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg><span>简中</span></summary><div class="languages"><a href="/" hreflang="en" lang="en">English</a><a aria-current="true" href="/zh-cn/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></div></details><a aria-label="GitHub 仓库" class="git" href="https://github.com/jamesstringer90/appsandbox"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.7.08-.7 1.13.09 1.73 1.17 1.73 1.17 1 1.73 2.65 1.22 3.3.94.09-.73.39-1.22.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.25 1.17-3.04-.12-.28-.5-1.43.1-2.99 0 0 .96-.3 3.12 1.17a10.8 10.8 0 0 1 5.68 0c2.16-1.47 3.11-1.17 3.11-1.17.61 1.56.23 2.71.12 2.99a4.36 4.36 0 0 1 1.15 3.04c0 4.35-2.64 5.3-5.16 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.53A11.3 11.3 0 0 0 12 .9Z"></path></svg><span>GitHub</span></a><a class="button small" href="/zh-cn/download/">下载</a><button aria-controls="nav" aria-expanded="false" aria-label="导航" id="menu"><svg height="21" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="21"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button></div></div></header><main id="main"><section class="showcase"><div class="orbit-scene"><div class="opening"><div><h1>给你的 AI 智能体 <span>一个专属桌面</span></h1><p>让 Skydive 等 AI 智能体在支持 GPU 加速的本地虚拟机里工作，你可以照常使用鼠标和键盘。</p></div><div class="buttons"><a class="button blue" href="/zh-cn/download/"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></svg>免费下载</a><a class="button white" href="#setup">快速上手</a></div></div><iframe class="orbit-desktop" src="/desktop/zh-cn.html" title="App Sandbox · 使用 Codex 构建和测试 Rust 桌面应用 Orbit Studio"></iframe></div>
+<div class="availability">免费开源 · Windows 11 家庭版及专业版 · 搭载 Apple 芯片的 Mac（macOS 27 及以上）   <a href="#setup">配置智能体 →</a></div></section>
+<section aria-label="App Sandbox 能做什么" class="wrap usecases"><a href="/zh-cn/developers/"><b>跨平台测试</b>同时在 Windows 和 Ubuntu 上测试应用。使用搭载 Apple 芯片的 Mac，还能一起测试 macOS 版。</a><a href="/zh-cn/computer-use/"><b>让 AI 在后台操作电脑</b>AI 智能体在自己的虚拟机里点击、输入，不占用你的鼠标和键盘。</a><a href="/zh-cn/gaming/"><b>游戏开发</b>让智能体在虚拟机里试玩 Windows 版游戏，你可以继续在编辑器里开发。</a></section><section aria-labelledby="set-title" class="wrap onboard" id="setup">
+<h2 id="set-title">设置 App Sandbox，让智能体访问虚拟机</h2>
+<details class="pick" open=""><summary><span id="selection"></span><b>更改</b></summary>
+<div class="settings">
+<label>我的电脑<select id="my-host"><option value="win">Windows 11</option><option value="mac">Mac（Apple 芯片）</option></select></label>
+<label>虚拟机操作系统<select id="my-guest"><option value="windows">Windows 11</option><option value="ubuntu">Ubuntu</option><option value="macos">macOS（需要 Mac）</option></select></label>
+<label>AI 助手<select id="my-agent"><option value="codex">Codex CLI</option><option value="claude">Claude Code</option><option value="chat">ChatGPT 桌面版</option></select></label>
+<button id="apply-choices" type="button">完成</button>
+</div></details>
+<div class="guide-body">
+<div aria-label="设置步骤" class="guide-nav" role="group">
+<button aria-controls="install-step" aria-current="step" type="button"><b>1</b> 安装<span> App Sandbox</span></button>
+<button aria-controls="vm-step" type="button"><b>2</b> 创建<span> 虚拟机</span></button>
+<button aria-controls="connect-step" type="button"><b>3</b> 连接<span> 智能体</span></button>
+<button aria-controls="test-step" type="button"><b>4</b> 测试<span> 电脑操作</span></button>
+</div>
+<div class="guide-content">
+<div id="instructions">
+<section id="install-step"><h3>安装 App Sandbox</h3>
+<p id="packageinfo">Intel 或 AMD 处理器请选择 x64，Windows on Arm 请选择 Arm64。下载后解压 ZIP 文件。</p>
+<a class="get-app" href="/zh-cn/download/#win-x64" id="getzip">下载 Windows 版 App Sandbox</a>
+<p id="hostinfo">右键点击 <b>AppSandbox.exe</b> 并选择 <b>以管理员身份运行</b>。如有提示，请启用“虚拟机平台”。如果需要重启，请重启电脑后重新打开 App Sandbox。</p>
+</section>
+<section id="vm-step"><h3 id="create-vm">创建 Windows 11 虚拟机</h3>
+<div data-guest="windows"><p>下载 Windows 11 ISO 镜像 <span data-host-only="win">，请选择 <a href="https://www.microsoft.com/software-download/windows11">Intel 或 AMD（x64）</a> 或 <a href="https://www.microsoft.com/software-download/windows11arm64">Windows on Arm（Arm64）</a></span><span data-host-only="mac" hidden="">，请选择 <a href="https://www.microsoft.com/software-download/windows11arm64">Arm64</a></span>。</p><p>在 <b>New Sandbox</b>中选择 <b>Windows 11</b>，为虚拟机命名并选择 ISO 镜像。</p></div>
+<div data-guest="ubuntu" hidden=""><p>下载 <a href="https://ubuntu.com/download/desktop">Ubuntu 26.04 LTS 桌面版 ISO 镜像</a>。 <span data-host-only="win">Intel 或 AMD 处理器请选择 AMD64，Windows on Arm 请选择 Arm64。</span><span data-host-only="mac" hidden="">Apple 芯片请选择 Arm64。</span></p><p>在 <b>New Sandbox</b>中选择 <b>Ubuntu 26.04 LTS</b>，为虚拟机命名并选择 ISO 镜像。</p></div>
+<div data-guest="macos" hidden=""><p>在 <b>New Sandbox</b>中选择 <b>macOS 27</b> 并为虚拟机命名。App Sandbox 会从 Apple 下载安装程序，通过 Apple 的虚拟 GPU 提供 Metal 图形加速。</p></div>
+<p>设置 CPU、内存和磁盘空间。 <span id="guest-gpu">选择要共享的 GPU。 </span>在 <b>Guest access</b>中设置登录信息。如需执行命令，请启用 <b>SSH server</b> 和 <b>Deploy SSH key</b>。</p>
+<p>点击 <b>Create Sandbox</b>。安装完成后，点击 <b>Open</b>，登录并保持虚拟机运行。</p>
+<a href="/zh-cn/get-started/#guest">比较各系统的安装镜像</a>
+</section>
+<section id="connect-step"><h3 id="connectheading">连接 Codex CLI</h3>
+<p>安装 <b id="agentname">Codex CLI</b> 并在本机登录。在 App Sandbox 中点击 <b>MCP online</b>，选择你的助手。</p><p id="clientdetails">按照模型上下文协议（MCP）面板中的说明，注册服务并启动助手。</p>
+<div class="guide-links"><a href="/zh-cn/connect/#codex-cli" id="fullguide">连接指南</a></div></section>
+<section id="test-step"><h3>试试让 AI 操作电脑</h3>
+<p>在虚拟机里打开一个空白的 <b id="guest-editor">记事本</b> 文档，并将光标留在文档中。把下面的提示词发给智能体，然后在你自己的桌面上打字。</p>
+<div class="snippet"><div><span>第一个任务</span><button class="copy" type="button">复制提示词</button></div><pre>请通过 App Sandbox MCP 运行 vm_list。如果有多台虚拟机在运行，先问我用哪一台。请确认虚拟机正在运行，且当前焦点位于空白的 <span id="prompt-editor">记事本</span> 文档中，满足条件后再继续。请求输入控制权，输入“Hello from my VM”，截屏，然后交还控制权。</pre></div>
+<p>你输入的文字会留在自己的桌面上，智能体输入的文字则出现在虚拟机里。</p></section>
+</div>
+<div class="guide-footer" hidden=""><button id="step-back" type="button">← 上一步</button><button id="step-next" type="button"></button><a href="/zh-cn/computer-use/#swarm" id="more-vms">查看多个智能体 →</a></div>
+</div></div></section><div class="shade"><section class="wrap block gpu" id="gpu-sharing"><div><div class="eyebrow">在 PC 和 Mac 上共享 GPU</div><h2>在现有电脑上，轻松添加一台 GPU 加速虚拟机</h2><p>App Sandbox 免费运行在你现有的 PC 或 Mac 上，无需第二块显卡。使用 Windows 11 家庭版也不用升级到专业版、单独安装 Hyper-V 或改用 Linux。</p><p>虚拟机共享你的 GPU，各自在独立的桌面上运行软件。你可以在虚拟机里试用第三方软件，保持主系统整洁，也可以让智能体测试应用，自己照常使用鼠标和键盘。</p><p>并排对比同一个 3D 项目在 Windows 和 Ubuntu 上的渲染效果。搭载 Apple 芯片的 Mac 还能同时测试 macOS 版。</p><div class="rowlinks"><a href="/zh-cn/platforms/">查看你的 PC 或 Mac 支持哪些系统</a></div></div><div aria-label="用户在 Swarm Manager 中启动 Windows 11 和 Ubuntu 虚拟机，在两个桌面上分别打开 Orbit Studio，共享同一块 GPU 旋转两个 3D 模型。" class="workdesk ui-detail" data-art="gpu" data-surface="gpu" data-system="pc" role="img"><div class="wintitle"><i></i><svg aria-hidden="true" class="asbmini" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</div><div class="app-viewport"><iframe aria-hidden="true" class="app-ui" inert="" tabindex="-1" title="App Sandbox"></iframe></div></div></section></div>
+<section aria-labelledby="goal-title" class="wrap block goals" id="goals"><h2 id="goal-title">你想做什么？</h2><div class="links">
+<a href="/zh-cn/mac/"><h3>在 Mac 上运行 Windows 应用</h3><span>在搭载 Apple 芯片的 Mac 上打开 Windows 11 桌面，同时使用 Mac 应用。</span></a>
+<a href="/zh-cn/ubuntu/"><h3>保留 Windows，体验 Linux</h3><span>在窗口里运行 Ubuntu，下次打开时文件和设置都还在。</span></a>
+<a href="/zh-cn/windows-11-home/"><h3>试用新应用，让主桌面保持整洁</h3><span>把应用安装在共享 GPU 的独立虚拟机中，Windows 11 家庭版也能用。</span></a>
+<a href="/zh-cn/developers/#verify"><h3>验证问题是否已修复</h3><span>在旧版本中复现问题，再在新版本中重复相同步骤。</span></a>
+<a href="/zh-cn/computer-use/"><h3>让 AI 智能体工作，不占用我的鼠标</h3><span>为智能体分配独立桌面，让点击和键盘输入都留在虚拟机里。</span></a>
+<a href="/zh-cn/computer-use/#open"><h3>给每个 AI 智能体一台专属电脑</h3><span>每个智能体都在独立的虚拟机中工作，拥有自己的桌面、应用和文件。</span></a>
+<a href="/zh-cn/gaming/"><h3>在发布前测试游戏</h3><span>让智能体自动试玩，找出纹理缺失、关卡异常等问题，你可以继续开发。</span></a>
+<a href="/zh-cn/developers/"><h3>在三个操作系统上测试应用</h3><span>在一台 Mac 上，让 AI 智能体并行测试 Windows、Ubuntu 和 macOS 版本。</span></a>
+</div><a class="textlink" href="/zh-cn/guides/">浏览所有指南</a></section><section class="wrap block questions"><div><div class="eyebrow">入门</div><h2>常见问题</h2></div><div><details><summary>不用 AI 智能体也能使用 App Sandbox 吗？</summary><p>当然可以。像打开普通应用一样启动虚拟机，试用新软件，或为项目保留一个独立桌面。下次启动时，应用和文件仍保存在虚拟机的磁盘上。</p></details><details><summary>支持运行哪些系统？</summary><p>Windows 11 家庭版或专业版电脑可以创建 Windows 11 和 Ubuntu 桌面。搭载 Apple 芯片的 Mac 还可以创建 macOS 桌面。 <a href="/zh-cn/platforms/">对比主机与虚拟机系统支持情况</a>。</p></details><details><summary>如何创建第一台虚拟机？</summary><p><a href="/zh-cn/download/">下载 App Sandbox</a> 并解压 ZIP 文件。在 Windows 上，以管理员身份运行 AppSandbox.exe，如有提示，请启用“虚拟机平台”。在 Mac 上，打开 <strong>AppSandbox</strong>。点击 <strong>New Sandbox</strong>，选取 Windows 11 或 Ubuntu 安装镜像，然后点击 <strong>Create Sandbox</strong>。如果在 Mac 上创建 macOS 虚拟机，App Sandbox 会从 Apple 下载安装程序。</p></details><details><summary>App Sandbox 免费吗？</summary><p>是的。App Sandbox 免费开源，采用 MIT 许可证。操作系统和需要使用的应用由你自行提供。</p></details><details><summary>智能体工作时可以关闭查看器吗？</summary><p>可以。只要虚拟机保持运行，即使查看器已关闭，Codex CLI 和 Claude Code 也能通过 App Sandbox MCP 发送输入和截屏。 <a href="/zh-cn/computer-use/#test">检查配置</a>。</p></details><details><summary>谁开发了 App Sandbox？</summary><p>开发者是 Easy-GPU-PV 的作者 James Stringer。App Sandbox LLC 使用 EV 证书为 Windows 程序签名，Mac 应用已签名并通过 Apple 公证。查看 <a href="https://github.com/jamesstringer90/appsandbox">源代码</a> 和 <a href="https://github.com/jamesstringer90/appsandbox/releases">已签名的发行版本</a>。</p></details></div></section></main><footer><div class="wrap foot"><div><a class="word" href="/zh-cn/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><p>适用于 Windows 和 Mac 的免费开源虚拟机软件。</p></div><div><b>产品</b><a href="/zh-cn/download/">下载</a><a href="/zh-cn/platforms/">系统要求</a><a href="https://github.com/jamesstringer90/appsandbox/releases">GitHub 发行版</a></div><div><b>学习</b><a href="/zh-cn/get-started/">快速上手</a><a href="/zh-cn/guides/">所有指南</a><a href="/zh-cn/api/">API 和 MCP 参考</a></div><div><b>社区</b><a href="https://github.com/jamesstringer90/appsandbox/issues">GitHub 问题反馈</a><a href="https://discord.gg/gzKH2C3yzD">Discord</a><a href="https://github.com/jamesstringer90/appsandbox">GitHub</a></div></div><div class="wrap credit"><span>© 2026 <a aria-label="James Stringer 的 LinkedIn 主页" href="https://www.linkedin.com/in/jamesstringerphotography/" rel="me">James Stringer</a></span><a href="/zh-cn/license/">MIT 许可证</a><a href="/zh-cn/license/#third-party">第三方声明</a></div></footer>
+</body></html>

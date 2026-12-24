@@ -1,0 +1,20 @@
+# App Sandbox · 简体中文
+
+> 在你的 PC 或 Mac 上为 AI 智能体分配专属 GPU 加速虚拟机。智能体在后台操作电脑，你可以继续工作。
+
+- [App Sandbox](https://appsandbox.io/zh-cn/) — 在你的 PC 或 Mac 上为 AI 智能体分配专属 GPU 加速虚拟机。智能体在后台操作电脑，你可以继续工作。
+- [在 Windows 11 家庭版上运行 GPU 加速虚拟机](https://appsandbox.io/zh-cn/windows-11-home/) — 在 Windows 11 家庭版上通过虚拟机运行 Windows 或 Ubuntu。在独立桌面安装应用，共享 GPU，无需升级到专业版。
+- [在同一台 Mac 上运行 Windows、Ubuntu 和 macOS](https://appsandbox.io/zh-cn/mac/) — 在搭载 Apple 芯片的 Mac 上为 Codex 或 Claude Code 分配独立桌面。你工作时，本地虚拟机可同时运行 Windows、Ubuntu 或 macOS。
+- [在 Windows 或 Mac 的虚拟机里运行 Ubuntu](https://appsandbox.io/zh-cn/ubuntu/) — 在 Windows 11 电脑或搭载 Apple 芯片的 Mac 上，通过 Ubuntu 26.04 LTS 桌面虚拟机测试 Linux 应用，同时保持原有桌面和应用运行。
+- [在虚拟机中运行 Skydive 等电脑操作智能体](https://appsandbox.io/zh-cn/computer-use/) — 在虚拟机里运行 ChatGPT Skydive，不占用自己的鼠标和键盘。使用 App Sandbox 为每个智能体分配独立桌面，并排查看它们的工作进展。
+- [创建 GPU 加速虚拟机](https://appsandbox.io/zh-cn/get-started/) — 在 Windows 11 家庭版、专业版或搭载 Apple 芯片的 Mac 上创建 GPU 加速虚拟机。对比 DirectX 12、Vulkan、OpenGL 和 Metal 支持，并在 Windows 虚拟机中使用 NVIDIA DLSS。
+- [支持的主机和虚拟机操作系统](https://appsandbox.io/zh-cn/platforms/) — 查看 Windows 11 电脑或搭载 Apple 芯片的 Mac 可运行哪些 Windows、Ubuntu 和 macOS 虚拟机，以及每种虚拟机支持的 GPU 功能。
+- [游戏开发与 AI 试玩测试](https://appsandbox.io/zh-cn/gaming/) — 通过 App Sandbox MCP 在 GPU 加速的 Windows 虚拟机里试玩游戏。智能体操作游戏，你可以继续使用电脑。
+- [通过查看器控制虚拟机](https://appsandbox.io/zh-cn/viewer/) — 切换窗口和全屏模式，向虚拟机发送快捷键，在桌面之间传输文件。
+- [下载 Windows 和 Mac 版 App Sandbox](https://appsandbox.io/zh-cn/download/) — 免费下载 Windows 11 x64、Windows on Arm 或 Apple 芯片版，创建第一台虚拟机。
+- [更新 App Sandbox 和虚拟机](https://appsandbox.io/zh-cn/upgrade/) — 桌面应用运行在你的电脑上，虚拟机组件运行在每台虚拟机中。可根据需要分别更新，保留虚拟机中的文件。
+- [虚拟机 API、MCP 工具和 Python SDK](https://appsandbox.io/zh-cn/api/) — 通过 App Sandbox MCP、Python 或 HTTP 控制本地虚拟机。发送鼠标和键盘输入，传输文件并截屏。
+- [自动化跨平台应用测试](https://appsandbox.io/zh-cn/developers/) — 在一台 Mac 上使用 Windows、Ubuntu 和 macOS 虚拟机测试应用，或在一台 PC 上测试 Windows 和 Ubuntu 版本。通过 MCP、Python 或 HTTP API 自动运行测试。
+- [App Sandbox 许可证](https://appsandbox.io/zh-cn/license/) — App Sandbox 免费开源。项目自身的源代码采用 MIT 许可证。随附组件保留各自原有的许可证。
+- [App Sandbox 指南](https://appsandbox.io/zh-cn/guides/) — 查找在 Windows 和 Mac 上设置虚拟机、运行 3D 应用、测试游戏和连接 AI 智能体的指南。
+- [将 AI 客户端连接到 App Sandbox](https://appsandbox.io/zh-cn/connect/) — 在 Windows 或 macOS 上，通过 MCP 将 Codex CLI、Claude Code、ChatGPT 桌面版或 GitHub Copilot 连接到 App Sandbox。发送只读请求列出虚拟机，验证连接。
