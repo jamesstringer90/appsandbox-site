@@ -7,6 +7,7 @@ Each VM keeps its installed apps and files between sessions. You choose the AI c
 ## Get started
 
 - [App Sandbox overview](https://appsandbox.io/) — See how separate desktops work for everyday use, development and testing.
+- [Free virtual machine software for Windows and Mac](https://appsandbox.io/virtual-machines/) — Run Linux alongside Windows or use Windows apps on Mac. Compare GPU support for creative apps and games, automatic setup, resizing, clipboard sharing and two-way file transfer.
 - [Download App Sandbox](https://appsandbox.io/download/) — Choose Windows x64, Windows Arm64 or Apple silicon.
 - [Create a GPU-accelerated virtual machine](https://appsandbox.io/get-started/) — Choose a guest OS, assign a GPU and check graphics acceleration.
 - [Host and guest compatibility](https://appsandbox.io/platforms/) — Check which operating systems and graphics APIs work together.
