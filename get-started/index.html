@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create a GPU-accelerated virtual machine | App Sandbox</title><meta name="description" content="Create a GPU-accelerated VM on Windows 11 Home, Pro or Apple silicon. Compare DirectX 12, Vulkan, OpenGL and Metal support and use NVIDIA DLSS in a Windows VM."><meta name="robots" content="max-image-preview:large"><link rel="canonical" href="https://appsandbox.io/get-started/"><meta property="og:type" content="website"><meta property="og:url" content="https://appsandbox.io/get-started/"><meta property="og:title" content="Create a GPU-accelerated virtual machine | App Sandbox"><meta property="og:description" content="Create a GPU-accelerated VM on Windows 11 Home, Pro or Apple silicon. Compare DirectX 12, Vulkan, OpenGL and Metal support and use NVIDIA DLSS in a Windows VM."><meta property="og:image" content="https://appsandbox.io/media/app-sandbox-list.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/1bd6d68bc7bcb9cb.svg"><link rel="preload" href="/media/700Bold.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/design.css?v=28"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "name": "Create a GPU-accelerated virtual machine", "url": "https://appsandbox.io/get-started/", "description": "Create a GPU-accelerated VM on Windows 11 Home, Pro or Apple silicon. Compare DirectX 12, Vulkan, OpenGL and Metal support and use NVIDIA DLSS in a Windows VM.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "App Sandbox", "url": "https://appsandbox.io/"}, "headline": "Create a GPU-accelerated virtual machine", "author": {"@type": "Organization", "name": "App Sandbox"}, "image": "https://appsandbox.io/media/new-sandbox.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://appsandbox.io/get-started/#webpage", "url": "https://appsandbox.io/get-started/", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://appsandbox.io/media/new-sandbox.png", "width": 2112, "height": 594}}}</script><script defer src="/design.js?v=28"></script><link rel="stylesheet" href="/motion/experience.css?v=28"><script defer src="/motion/app-documents.js?v=14"></script><script defer src="/motion/play.js?v=29"></script><style>
+<!DOCTYPE html>
+<html data-route="/get-started/" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><script src="/language.js"></script><title>Create a GPU-accelerated virtual machine | App Sandbox</title><meta content="Create a GPU-accelerated VM on Windows 11 Home, Pro or Apple silicon. Compare DirectX 12, Vulkan, OpenGL and Metal support and use NVIDIA DLSS in a Windows VM." name="description"/><meta content="max-image-preview:large" name="robots"/><link href="https://appsandbox.io/get-started/" rel="canonical"/><meta content="website" property="og:type"/><meta content="https://appsandbox.io/get-started/" property="og:url"/><meta content="Create a GPU-accelerated virtual machine | App Sandbox" property="og:title"/><meta content="Create a GPU-accelerated VM on Windows 11 Home, Pro or Apple silicon. Compare DirectX 12, Vulkan, OpenGL and Metal support and use NVIDIA DLSS in a Windows VM." property="og:description"/><meta content="https://appsandbox.io/media/app-sandbox-list.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="/assets/1bd6d68bc7bcb9cb.svg" rel="icon"/><link as="font" crossorigin="" href="/media/700Bold.woff" rel="preload" type="font/woff"/><link href="/design.css?v=28" rel="stylesheet"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"Create a GPU-accelerated virtual machine","url":"https://appsandbox.io/get-started/","description":"Create a GPU-accelerated VM on Windows 11 Home, Pro or Apple silicon. Compare DirectX 12, Vulkan, OpenGL and Metal support and use NVIDIA DLSS in a Windows VM.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"App Sandbox","url":"https://appsandbox.io/"},"headline":"Create a GPU-accelerated virtual machine","author":{"@type":"Organization","name":"App Sandbox"},"image":"https://appsandbox.io/media/new-sandbox.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://appsandbox.io/get-started/#webpage","url":"https://appsandbox.io/get-started/","primaryImageOfPage":{"@type":"ImageObject","url":"https://appsandbox.io/media/new-sandbox.png","width":2112,"height":594}}}</script><script defer="" src="/design.js?v=28"></script><link href="/motion/experience.css?v=28" rel="stylesheet"/><script defer="" src="/motion/app-documents.js?v=14"></script><script defer="" src="/motion/play.js?v=29"></script><style>
 .article .graphics-table th,.article .graphics-table td{min-width:0}
 .article .graphics-table thead th:first-child{width:21%}
 .article .graphics-table thead th+th{width:39.5%}
@@ -12,89 +13,89 @@
 .ui-detail[data-surface="get-started"] .asbmini{width:17px;height:17px}
 .ui-detail[data-surface="get-started"] .wintitle i{display:none}
 .ui-detail .window-actions{margin-left:auto;height:12px;width:clamp(106px,23cqw,138px);color:#f5f5f5}
-</style></head><body class="guide"><a class="skip" href="#main">Skip to content</a><svg class="assetdefs" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+</style><link href="https://appsandbox.io/get-started/" hreflang="en" rel="alternate"/><link href="https://appsandbox.io/zh-cn/get-started/" hreflang="zh-CN" rel="alternate"/><link href="https://appsandbox.io/zh-tw/get-started/" hreflang="zh-TW" rel="alternate"/><link href="https://appsandbox.io/ja/get-started/" hreflang="ja" rel="alternate"/><link href="https://appsandbox.io/ko/get-started/" hreflang="ko" rel="alternate"/><link href="https://appsandbox.io/get-started/" hreflang="x-default" rel="alternate"/><meta content="en_US" property="og:locale"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="zh_TW" property="og:locale:alternate"/><meta content="ja_JP" property="og:locale:alternate"/><meta content="ko_KR" property="og:locale:alternate"/><link href="/language.css" rel="stylesheet"/></head><body class="guide"><a class="skip" href="#main">Skip to content</a><svg aria-hidden="true" class="assetdefs" height="0" style="position:absolute" width="0"><defs><symbol id="asbmark" viewBox="0 0 512 512">
   <defs>
 
-    <linearGradient id="woodTop" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FCD34D" />
-      <stop offset="100%" stop-color="#F59E0B" />
+    <linearGradient id="woodTop" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"></stop>
+      <stop offset="100%" stop-color="#F59E0B"></stop>
     </linearGradient>
 
-    <linearGradient id="woodFrontLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D97706" />
-      <stop offset="100%" stop-color="#B45309" />
+    <linearGradient id="woodFrontLeft" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"></stop>
+      <stop offset="100%" stop-color="#B45309"></stop>
     </linearGradient>
 
-    <linearGradient id="woodFrontRight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#B45309" />
-      <stop offset="100%" stop-color="#92400E" />
+    <linearGradient id="woodFrontRight" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309"></stop>
+      <stop offset="100%" stop-color="#92400E"></stop>
     </linearGradient>
 
-    <linearGradient id="woodInside" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#78350F" />
-      <stop offset="100%" stop-color="#451A03" />
-    </linearGradient>
-
-
-    <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FDE047" />
-      <stop offset="100%" stop-color="#FACC15" />
+    <linearGradient id="woodInside" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"></stop>
+      <stop offset="100%" stop-color="#451A03"></stop>
     </linearGradient>
 
 
-    <linearGradient id="app1Top" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#93C5FD" />
-      <stop offset="100%" stop-color="#60A5FA" />
-    </linearGradient>
-    <linearGradient id="app1Left" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#3B82F6" />
-      <stop offset="100%" stop-color="#2563EB" />
-    </linearGradient>
-    <linearGradient id="app1Right" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#1D4ED8" />
+    <linearGradient id="sandGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"></stop>
+      <stop offset="100%" stop-color="#FACC15"></stop>
     </linearGradient>
 
 
-    <linearGradient id="app2Top" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6EE7B7" />
-      <stop offset="100%" stop-color="#34D399" />
+    <linearGradient id="app1Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"></stop>
+      <stop offset="100%" stop-color="#60A5FA"></stop>
     </linearGradient>
-    <linearGradient id="app2Left" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#059669" />
-      <stop offset="100%" stop-color="#047857" />
+    <linearGradient id="app1Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"></stop>
+      <stop offset="100%" stop-color="#2563EB"></stop>
     </linearGradient>
-    <linearGradient id="app2Right" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#059669" />
+    <linearGradient id="app1Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"></stop>
+      <stop offset="100%" stop-color="#1D4ED8"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"></stop>
+      <stop offset="100%" stop-color="#34D399"></stop>
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"></stop>
+      <stop offset="100%" stop-color="#047857"></stop>
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"></stop>
+      <stop offset="100%" stop-color="#059669"></stop>
     </linearGradient>
   </defs>
 
 
-  <rect width="512" height="512" fill="transparent" />
+  <rect fill="transparent" height="512" width="512"></rect>
 
 
   <g transform="translate(0, 30)">
 
 
-    <ellipse cx="256" cy="400" rx="220" ry="30" fill="rgba(0,0,0,0.15)" filter="blur(4px)" />
+    <ellipse cx="256" cy="400" fill="rgba(0,0,0,0.15)" filter="blur(4px)" rx="220" ry="30"></ellipse>
 
 
 
 
 
-    <g stroke-linejoin="round" stroke-linecap="round">
+    <g stroke-linecap="round" stroke-linejoin="round">
 
 
-      <polygon points="256,120 48,224 88,224 256,140" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
-      <polygon points="256,120 464,224 424,224 256,140" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+      <polygon fill="url(#woodTop)" points="256,120 48,224 88,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="256,120 464,224 424,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
 
 
-      <polygon points="256,140 88,224 88,248 256,164" fill="url(#woodInside)" stroke="url(#woodInside)" stroke-width="8" />
-      <polygon points="256,140 424,224 424,248 256,164" fill="#692b0a" stroke="#692b0a" stroke-width="8" />
+      <polygon fill="url(#woodInside)" points="256,140 88,224 88,248 256,164" stroke="url(#woodInside)" stroke-width="8"></polygon>
+      <polygon fill="#692b0a" points="256,140 424,224 424,248 256,164" stroke="#692b0a" stroke-width="8"></polygon>
 
 
-      <polygon points="256,164 424,248 256,332 88,248" fill="url(#sandGrad)" stroke="url(#sandGrad)" stroke-width="8" />
+      <polygon fill="url(#sandGrad)" points="256,164 424,248 256,332 88,248" stroke="url(#sandGrad)" stroke-width="8"></polygon>
 
     </g>
 
@@ -103,50 +104,50 @@
 
 
     <g fill="#A16207" opacity="0.5">
-      <circle cx="256" cy="200" r="3" />
-      <circle cx="200" cy="230" r="2.5" />
-      <circle cx="320" cy="220" r="2" />
-      <circle cx="150" cy="235" r="2.5" />
-      <circle cx="380" cy="235" r="2" />
-      <circle cx="256" cy="280" r="3" />
-      <circle cx="220" cy="270" r="2.5" />
-      <circle cx="300" cy="270" r="2.5" />
-      <circle cx="170" cy="250" r="2" />
-      <circle cx="350" cy="250" r="2" />
+      <circle cx="256" cy="200" r="3"></circle>
+      <circle cx="200" cy="230" r="2.5"></circle>
+      <circle cx="320" cy="220" r="2"></circle>
+      <circle cx="150" cy="235" r="2.5"></circle>
+      <circle cx="380" cy="235" r="2"></circle>
+      <circle cx="256" cy="280" r="3"></circle>
+      <circle cx="220" cy="270" r="2.5"></circle>
+      <circle cx="300" cy="270" r="2.5"></circle>
+      <circle cx="170" cy="250" r="2"></circle>
+      <circle cx="350" cy="250" r="2"></circle>
     </g>
 
 
 
 
 
-    <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
 
 
 
       <g transform="translate(135, 135) scale(1.5)">
         <g stroke="#1D4ED8">
 
-          <polygon points="0,0 48,24 64,16 16,-8" fill="url(#app1Top)" />
+          <polygon fill="url(#app1Top)" points="0,0 48,24 64,16 16,-8"></polygon>
 
-          <polygon points="48,88 64,80 64,16 48,24" fill="url(#app1Right)" />
+          <polygon fill="url(#app1Right)" points="48,88 64,80 64,16 48,24"></polygon>
 
-          <polygon points="0,64 48,88 48,24 0,0" fill="url(#app1Left)" />
+          <polygon fill="url(#app1Left)" points="0,64 48,88 48,24 0,0"></polygon>
         </g>
 
 
         <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
 
-          <rect x="4" y="4" width="40" height="56" rx="4" fill="#FFFFFF" stroke="none" />
+          <rect fill="#FFFFFF" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
 
-          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none" />
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none"></path>
 
-          <circle cx="10" cy="10" r="2.5" fill="#EF4444" stroke="none" />
-          <circle cx="17" cy="10" r="2.5" fill="#FACC15" stroke="none" />
-          <circle cx="24" cy="10" r="2.5" fill="#22C55E" stroke="none" />
+          <circle cx="10" cy="10" fill="#EF4444" r="2.5" stroke="none"></circle>
+          <circle cx="17" cy="10" fill="#FACC15" r="2.5" stroke="none"></circle>
+          <circle cx="24" cy="10" fill="#22C55E" r="2.5" stroke="none"></circle>
 
-          <rect x="10" y="24" width="24" height="6" rx="3" fill="#E2E8F0" stroke="none" />
-          <rect x="10" y="34" width="14" height="6" rx="3" fill="#E2E8F0" stroke="none" />
-          <rect x="10" y="44" width="20" height="6" rx="3" fill="#E2E8F0" stroke="none" />
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="24" x="10" y="24"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="14" x="10" y="34"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="20" x="10" y="44"></rect>
         </g>
       </g>
 
@@ -156,27 +157,27 @@
       <g transform="translate(290, 170) scale(1.5)">
         <g stroke="#047857">
 
-          <polygon points="-16,-8 0,0 48,-24 32,-32" fill="url(#app2Top)" />
+          <polygon fill="url(#app2Top)" points="-16,-8 0,0 48,-24 32,-32"></polygon>
 
-          <polygon points="-16,56 0,64 0,0 -16,-8" fill="url(#app2Left)" />
+          <polygon fill="url(#app2Left)" points="-16,56 0,64 0,0 -16,-8"></polygon>
 
-          <polygon points="0,64 48,40 48,-24 0,0" fill="url(#app2Right)" />
+          <polygon fill="url(#app2Right)" points="0,64 48,40 48,-24 0,0"></polygon>
         </g>
 
 
         <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
 
-          <rect x="4" y="4" width="40" height="56" rx="4" fill="#064E3B" stroke="none" />
+          <rect fill="#064E3B" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
 
-          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none" />
-          <circle cx="38" cy="10" r="2.5" fill="#10B981" stroke="none" />
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none"></path>
+          <circle cx="38" cy="10" fill="#10B981" r="2.5" stroke="none"></circle>
 
-          <path d="M 10,24 L 14,28 L 10,32" stroke="#34D399" stroke-width="2.5" fill="none" />
-          <rect x="18" y="28" width="6" height="4" fill="#34D399" stroke="none" />
+          <path d="M 10,24 L 14,28 L 10,32" fill="none" stroke="#34D399" stroke-width="2.5"></path>
+          <rect fill="#34D399" height="4" stroke="none" width="6" x="18" y="28"></rect>
 
-          <circle cx="14" cy="46" r="3" fill="#10B981" stroke="none" />
-          <circle cx="24" cy="46" r="3" fill="#10B981" stroke="none" />
-          <line x1="17" y1="46" x2="21" y2="46" stroke="#10B981" stroke-width="1.5" />
+          <circle cx="14" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <circle cx="24" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <line stroke="#10B981" stroke-width="1.5" x1="17" x2="21" y1="46" y2="46"></line>
         </g>
       </g>
 
@@ -188,49 +189,49 @@
 
 
     <g fill="#FDE047">
-      <ellipse cx="145" cy="238" rx="22" ry="11" />
-      <ellipse cx="176" cy="254" rx="28" ry="14" />
-      <ellipse cx="207" cy="268" rx="30" ry="15" />
-      <ellipse cx="231" cy="257" rx="20" ry="10" />
+      <ellipse cx="145" cy="238" rx="22" ry="11"></ellipse>
+      <ellipse cx="176" cy="254" rx="28" ry="14"></ellipse>
+      <ellipse cx="207" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="231" cy="257" rx="20" ry="10"></ellipse>
     </g>
 
 
     <g fill="#FDE047">
-      <ellipse cx="266" cy="256" rx="20" ry="10" />
-      <ellipse cx="290" cy="268" rx="30" ry="15" />
-      <ellipse cx="326" cy="250" rx="28" ry="14" />
-      <ellipse cx="362" cy="232" rx="22" ry="11" />
+      <ellipse cx="266" cy="256" rx="20" ry="10"></ellipse>
+      <ellipse cx="290" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="326" cy="250" rx="28" ry="14"></ellipse>
+      <ellipse cx="362" cy="232" rx="22" ry="11"></ellipse>
     </g>
 
 
 
 
 
-    <g stroke-linejoin="round" stroke-linecap="round">
+    <g stroke-linecap="round" stroke-linejoin="round">
 
 
-      <polygon points="48,224 256,328 256,308 88,224" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
-      <polygon points="464,224 256,328 256,308 424,224" fill="url(#woodTop)" stroke="url(#woodTop)" stroke-width="8" />
+      <polygon fill="url(#woodTop)" points="48,224 256,328 256,308 88,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="464,224 256,328 256,308 424,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
 
 
-      <polygon points="48,224 256,328 256,392 48,288" fill="url(#woodFrontLeft)" stroke="url(#woodFrontLeft)" stroke-width="8" />
+      <polygon fill="url(#woodFrontLeft)" points="48,224 256,328 256,392 48,288" stroke="url(#woodFrontLeft)" stroke-width="8"></polygon>
 
 
-      <polygon points="256,328 464,224 464,288 256,392" fill="url(#woodFrontRight)" stroke="url(#woodFrontRight)" stroke-width="8" />
+      <polygon fill="url(#woodFrontRight)" points="256,328 464,224 464,288 256,392" stroke="url(#woodFrontRight)" stroke-width="8"></polygon>
 
     </g>
 
   </g>
 </symbol><g id="i-agent" stroke-width="1.55">
-        <rect x="1.5" y="3.8" width="9" height="6.9" rx="2"/>
-        <path d="M6 1.4v2M4.35 7.1v.35M7.65 7.1v.35"/>
-    </g><symbol id="i-log" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1"/></symbol><symbol id="i-swarm" viewBox="0 0 24 24">
-        <use href="#i-agent"/><use href="#i-agent" x="12"/>
-        <use href="#i-agent" y="12"/><use href="#i-agent" x="12" y="12"/>
-    </symbol><symbol id="i-window-options" viewBox="0 0 24 24"><path d="M21 10v4l-2.4.5-1.2 2 .8 2.3-3.4 2-1.6-1.8h-2.4l-1.6 1.8-3.4-2 .8-2.3-1.2-2L3 14v-4l2.4-.5 1.2-2-.8-2.3 3.4-2L10.8 5h2.4l1.6-1.8 3.4 2-.8 2.3 1.2 2z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4L20 11q1.5 1 0 2L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-connect-idd" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></symbol><symbol id="i-ssh" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"/></symbol><symbol id="i-shutdown" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.25a8 8 0 1 0 10 0"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 2L9 19l-6 2zM14 5l5 5"/></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q0 2 2 2h7q2 0 2-2l1-13M10 10v7m4-7v7"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></symbol><symbol id="i-memory" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="1.5"/><path d="M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"/></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="m2 14 3-9h14l3 9M6 16h.1m3.4 0h.1"/><rect x="2" y="13" width="20" height="7" rx="2"/></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="12" rx="2"/><circle cx="9" cy="11" r="3"/><path d="M16 9h2m-2 4h2M6 17v3h9v-3"/></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m0-1q12 0 12-6"/></symbol><symbol id="i-windows11" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"/></symbol><symbol id="i-ubuntu2604lts" viewBox="0 0 32 32">
-        <g id="ubuntu-segment"><circle cx="3.6" cy="16" r="3.15"/><path fill="none" stroke="currentColor" stroke-width="4.1" d="M7.8 10.7A9.8 9.8 0 0 1 20 7.05"/></g>
-        <use href="#ubuntu-segment" transform="rotate(120 16 16)"/><use href="#ubuntu-segment" transform="rotate(240 16 16)"/>
-    </symbol><symbol id="i-macos27" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z"/></symbol></defs></svg><header><div class="wrap bar"><a class="word" href="/"><svg class="glyph" aria-hidden="true" viewBox="0 0 512 512"><use href="#asbmark"/></svg>App Sandbox</a><nav aria-label="Main" id="nav"><a href="/computer-use/">Computer use</a><a href="/gaming/">Game development</a><a href="/guides/">Guides</a><a href="/developers/">Developers</a><a class="mobilegit" href="https://github.com/jamesstringer90/appsandbox">GitHub</a></nav><div class="actions"><a aria-label="GitHub repository" href="https://github.com/jamesstringer90/appsandbox" class="git"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.7.08-.7 1.13.09 1.73 1.17 1.73 1.17 1 1.73 2.65 1.22 3.3.94.09-.73.39-1.22.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.25 1.17-3.04-.12-.28-.5-1.43.1-2.99 0 0 .96-.3 3.12 1.17a10.8 10.8 0 0 1 5.68 0c2.16-1.47 3.11-1.17 3.11-1.17.61 1.56.23 2.71.12 2.99a4.36 4.36 0 0 1 1.15 3.04c0 4.35-2.64 5.3-5.16 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.53A11.3 11.3 0 0 0 12 .9Z"/></svg><span>GitHub</span></a><a class="button small" href="/download/">Download</a><button id="menu" aria-label="Navigation" aria-controls="nav" aria-expanded="false"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></div></header><main id="main"><div class="wrap shell"><div class="intro arthead"><div class="crumb"><a href="/guides/">Guides</a> &nbsp; / &nbsp; Installation</div><h1>Create a GPU-accelerated virtual machine</h1><div class="workdesk ui-detail" data-art="get-started" data-system="pc" data-surface="get-started" data-gpu="NVIDIA GeForce RTX 5090" role="img" aria-label="App Sandbox on Windows. In New Sandbox, select NVIDIA GeForce RTX 5090 under Graphics."><div class="wintitle"><i></i><svg class="asbmini" viewBox="0 0 512 512" aria-hidden="true"><use href="#asbmark"/></svg>App Sandbox<svg class="window-actions" viewBox="0 0 138 12" aria-hidden="true" fill="none" stroke="currentColor"><path d="M18 6.5h10M64.5 1.5h9v9h-9zM110 1l10 10m0-10-10 10"/></svg></div><div class="app-viewport"><iframe class="app-ui" title="App Sandbox" inert tabindex="-1" aria-hidden="true"></iframe></div></div><div class="description"><p>Choose a GPU, check which graphics APIs your VM can use and test acceleration in a game or 3D app.</p></div></div><div class="columns"><div class="toc"><b>On this page</b><a href="#host">Install App Sandbox</a><a href="#guest">Choose a guest</a><a href="#create">Size the VM</a><a href="#graphics">Select a GPU</a><a href="#gpu-apis">GPU support by platform</a><a href="#access">Set up SSH keys</a><a href="#next">Check GPU acceleration</a><a href="#directx-dlss">DirectX 12 and DLSS</a><a class="button small blue" href="/download/">Download App Sandbox</a></div><article class="article"><h2 id="host">Install App Sandbox</h2><p>Your <strong>host</strong> is the physical PC or Mac. The operating system you install in a VM is the <strong>guest</strong>. Pick the <a href="/download/">App Sandbox download</a> for your host.</p>
+        <rect height="6.9" rx="2" width="9" x="1.5" y="3.8"></rect>
+        <path d="M6 1.4v2M4.35 7.1v.35M7.65 7.1v.35"></path>
+    </g><symbol id="i-log" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8m-8 4h8m-8 4h5"></path></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1" stroke-width="3.5"></path></symbol><symbol id="i-swarm" viewBox="0 0 24 24">
+        <use href="#i-agent"></use><use href="#i-agent" x="12"></use>
+        <use href="#i-agent" y="12"></use><use href="#i-agent" x="12" y="12"></use>
+    </symbol><symbol id="i-window-options" viewBox="0 0 24 24"><path d="M21 10v4l-2.4.5-1.2 2 .8 2.3-3.4 2-1.6-1.8h-2.4l-1.6 1.8-3.4-2 .8-2.3-1.2-2L3 14v-4l2.4-.5 1.2-2-.8-2.3 3.4-2L10.8 5h2.4l1.6-1.8 3.4 2-.8 2.3 1.2 2z"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"></path></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"></path></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4L20 11q1.5 1 0 2L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"></path></symbol><symbol id="i-connect-idd" viewBox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="4"></rect><path d="M12 17v3m-4 0h8"></path></symbol><symbol id="i-ssh" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"></path></symbol><symbol id="i-shutdown" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.25a8 8 0 1 0 10 0"></path></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 2L9 19l-6 2zM14 5l5 5"></path></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q0 2 2 2h7q2 0 2-2l1-13M10 10v7m4-7v7"></path></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect height="14" rx="2" width="14" x="5" y="5"></rect><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"></path></symbol><symbol id="i-memory" viewBox="0 0 24 24"><rect height="11" rx="1.5" width="20" x="2" y="6"></rect><path d="M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"></path></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="m2 14 3-9h14l3 9M6 16h.1m3.4 0h.1"></path><rect height="7" rx="2" width="20" x="2" y="13"></rect></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect height="12" rx="2" width="20" x="2" y="5"></rect><circle cx="9" cy="11" r="3"></circle><path d="M16 9h2m-2 4h2M6 17v3h9v-3"></path></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect height="5" rx="1" width="6" x="9" y="3"></rect><rect height="5" rx="1" width="6" x="2" y="16"></rect><rect height="5" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4M5 16v-4h14v4"></path></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"></circle><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M6 8v8m0-1q12 0 12-6"></path></symbol><symbol id="i-windows11" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"></path></symbol><symbol id="i-ubuntu2604lts" viewBox="0 0 32 32">
+        <g id="ubuntu-segment"><circle cx="3.6" cy="16" r="3.15"></circle><path d="M7.8 10.7A9.8 9.8 0 0 1 20 7.05" fill="none" stroke="currentColor" stroke-width="4.1"></path></g>
+        <use href="#ubuntu-segment" transform="rotate(120 16 16)"></use><use href="#ubuntu-segment" transform="rotate(240 16 16)"></use>
+    </symbol><symbol id="i-macos27" viewBox="0 0 32 32"><path d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z" fill-rule="evenodd"></path></symbol></defs></svg><header><div class="wrap bar"><a class="word" href="/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><nav aria-label="Main" id="nav"><a href="/computer-use/">Computer use</a><a href="/gaming/">Game development</a><a href="/guides/">Guides</a><a href="/developers/">Developers</a><a class="mobilegit" href="https://github.com/jamesstringer90/appsandbox">GitHub</a></nav><div class="actions"><details class="locales"><summary aria-label="Language"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg><span>EN</span></summary><div class="languages"><a aria-current="true" href="/get-started/" hreflang="en" lang="en">English</a><a href="/zh-cn/get-started/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/zh-tw/get-started/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a href="/ja/get-started/" hreflang="ja" lang="ja">日本語</a><a href="/ko/get-started/" hreflang="ko" lang="ko">한국어</a></div></details><a aria-label="GitHub repository" class="git" href="https://github.com/jamesstringer90/appsandbox"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.7.08-.7 1.13.09 1.73 1.17 1.73 1.17 1 1.73 2.65 1.22 3.3.94.09-.73.39-1.22.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.25 1.17-3.04-.12-.28-.5-1.43.1-2.99 0 0 .96-.3 3.12 1.17a10.8 10.8 0 0 1 5.68 0c2.16-1.47 3.11-1.17 3.11-1.17.61 1.56.23 2.71.12 2.99a4.36 4.36 0 0 1 1.15 3.04c0 4.35-2.64 5.3-5.16 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.53A11.3 11.3 0 0 0 12 .9Z"></path></svg><span>GitHub</span></a><a class="button small" href="/download/">Download</a><button aria-controls="nav" aria-expanded="false" aria-label="Navigation" id="menu"><svg height="21" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="21"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button></div></div></header><main id="main"><div class="wrap shell"><div class="intro arthead"><div class="crumb"><a href="/guides/">Guides</a>   /   Installation</div><h1>Create a GPU-accelerated virtual machine</h1><div aria-label="App Sandbox on Windows. In New Sandbox, select NVIDIA GeForce RTX 5090 under Graphics." class="workdesk ui-detail" data-art="get-started" data-gpu="NVIDIA GeForce RTX 5090" data-surface="get-started" data-system="pc" role="img"><div class="wintitle"><i></i><svg aria-hidden="true" class="asbmini" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox<svg aria-hidden="true" class="window-actions" fill="none" stroke="currentColor" viewBox="0 0 138 12"><path d="M18 6.5h10M64.5 1.5h9v9h-9zM110 1l10 10m0-10-10 10"></path></svg></div><div class="app-viewport"><iframe aria-hidden="true" class="app-ui" inert="" tabindex="-1" title="App Sandbox"></iframe></div></div><div class="description"><p>Choose a GPU, check which graphics APIs your VM can use and test acceleration in a game or 3D app.</p></div></div><div class="columns"><div class="toc"><b>On this page</b><a href="#host">Install App Sandbox</a><a href="#guest">Choose a guest</a><a href="#create">Size the VM</a><a href="#graphics">Select a GPU</a><a href="#gpu-apis">GPU support by platform</a><a href="#access">Set up SSH keys</a><a href="#next">Check GPU acceleration</a><a href="#directx-dlss">DirectX 12 and DLSS</a><a class="button small blue" href="/download/">Download App Sandbox</a></div><article class="article"><h2 id="host">Install App Sandbox</h2><p>Your <strong>host</strong> is the physical PC or Mac. The operating system you install in a VM is the <strong>guest</strong>. Pick the <a href="/download/">App Sandbox download</a> for your host.</p>
 <h3>On Windows 11 Home or Pro</h3><p>Extract the ZIP. Right-click <b>AppSandbox.exe</b> and select <b>Run as administrator</b>. Enable Virtual Machine Platform if prompted, restart Windows when requested and open App Sandbox again. Windows 11 Home works without a Pro upgrade.</p>
 <h3>On an Apple silicon Mac</h3><p>Use macOS 27 or later. Extract the ZIP and open <b>AppSandbox</b>. Choose Arm64 installation media for Windows or Ubuntu.</p><h2 id="guest">Choose a guest</h2><p>Click <b>New Sandbox</b>. Pick the operating system, give it a recognizable name and choose an installer.</p><div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Guest</th><th scope="col">On Intel or AMD</th><th scope="col">On Apple silicon or Windows on Arm</th></tr></thead><tbody><tr><th scope="row">Windows 11</th><td><a href="https://www.microsoft.com/software-download/windows11">Microsoft x64 ISO</a></td><td><a href="https://www.microsoft.com/software-download/windows11arm64">Microsoft Arm64 ISO</a></td></tr><tr><th scope="row">Ubuntu 26.04 LTS</th><td><a href="https://ubuntu.com/download/desktop">Desktop AMD64</a></td><td><a href="https://ubuntu.com/download/desktop">Desktop Arm64</a></td></tr><tr><th scope="row">macOS 27</th><td>Requires a Mac</td><td>On Mac, App Sandbox downloads the installer from Apple.</td></tr></tbody></table></div>
 <h2 id="create">Choose CPU, memory and disk space</h2>
@@ -251,7 +252,7 @@
 </ul>
 <h2 id="gpu-apis">GPU support by platform</h2>
 <p>Find the operating system you’re installing on the left. Then check the column for the computer running App Sandbox.</p>
-<div class="scroll gpu-support"><table class="graphics-table" aria-labelledby="gpu-apis">
+<div class="scroll gpu-support"><table aria-labelledby="gpu-apis" class="graphics-table">
 <thead><tr><th scope="col">Guest OS</th><th scope="col">Windows 11 Home or Pro</th><th scope="col">Apple silicon Mac</th></tr></thead>
 <tbody>
 <tr><th scope="row">Windows 11</th><td>DirectX 9, 10, 11 and 12, OpenGL and Vulkan</td><td>DirectX 11 and 12, OpenGL and Vulkan</td></tr>
@@ -276,4 +277,5 @@
 <p>Yes. Assign your <b>NVIDIA RTX GPU</b> to the Windows VM and DLSS is available in supported games. No extra VM setup is needed.</p>
 <p>Other upscaling options include <b>AMD FSR</b> and <b>Intel XeSS</b> in compatible games.</p>
 <p><a href="/gaming/#install">Test your game on a fresh Windows VM</a> · <a href="/viewer/#files">Copy your project into the VM</a></p>
-<div class="related"><b>Keep reading</b><a href="/windows-11-home/">Windows setup</a><a href="/mac/">Mac setup</a><a href="/ubuntu/">Ubuntu setup</a></div></article></div></div></main><footer><div class="wrap foot"><div><a class="word" href="/"><svg class="glyph" aria-hidden="true" viewBox="0 0 512 512"><use href="#asbmark"/></svg>App Sandbox</a><p>Free, open-source virtual machines for Windows and Mac.</p></div><div><b>Product</b><a href="/download/">Download</a><a href="/platforms/">System requirements</a><a href="https://github.com/jamesstringer90/appsandbox/releases">GitHub Releases</a></div><div><b>Learn</b><a href="/get-started/">Get started</a><a href="/guides/">All guides</a><a href="/api/">API and MCP reference</a></div><div><b>Community</b><a href="https://github.com/jamesstringer90/appsandbox/issues">GitHub Issues</a><a href="https://discord.gg/gzKH2C3yzD">Discord</a><a href="https://github.com/jamesstringer90/appsandbox">GitHub</a></div></div><div class="wrap credit"><span>© 2026 <a href="https://www.linkedin.com/in/jamesstringerphotography/" rel="me" aria-label="James Stringer on LinkedIn">James Stringer</a></span><a href="/license/">MIT license</a><a href="/license/#third-party">Third-party notices</a></div></footer></body></html>
+<div class="related"><b>Keep reading</b><a href="/windows-11-home/">Windows setup</a><a href="/mac/">Mac setup</a><a href="/ubuntu/">Ubuntu setup</a></div></article></div></div></main><footer><div class="wrap foot"><div><a class="word" href="/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><p>Free, open-source virtual machines for Windows and Mac.</p></div><div><b>Product</b><a href="/download/">Download</a><a href="/platforms/">System requirements</a><a href="https://github.com/jamesstringer90/appsandbox/releases">GitHub Releases</a></div><div><b>Learn</b><a href="/get-started/">Get started</a><a href="/guides/">All guides</a><a href="/api/">API and MCP reference</a></div><div><b>Community</b><a href="https://github.com/jamesstringer90/appsandbox/issues">GitHub Issues</a><a href="https://discord.gg/gzKH2C3yzD">Discord</a><a href="https://github.com/jamesstringer90/appsandbox">GitHub</a></div></div><div class="wrap credit"><span>© 2026 <a aria-label="James Stringer on LinkedIn" href="https://www.linkedin.com/in/jamesstringerphotography/" rel="me">James Stringer</a></span><a href="/license/">MIT license</a><a href="/license/#third-party">Third-party notices</a></div></footer>
+</body></html>

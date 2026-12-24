@@ -1,0 +1,32 @@
+.bar .actions{gap:clamp(10px,1.5vw,20px)}
+.bar .locales{position:relative;flex-shrink:0;margin:0;padding:0;border:0;z-index:80}
+.bar .locales summary{display:flex;gap:5px;padding:6px 2px;align-items:center;list-style:none;cursor:pointer;color:var(--ink);font:600 .88rem/1.35 Inter,system-ui,sans-serif}
+.bar .locales summary::after,.bar .locales summary::before,.bar .locales summary::-webkit-details-marker{display:none;content:none}
+.bar .locales summary:hover,.bar .locales[open] summary{color:var(--blue)}
+.locales .languages{position:absolute;top:calc(100% + 8px);right:-10px;display:grid;min-width:160px;background:white;box-shadow:0 8px 32px #16254220;border:1px solid var(--line);border-radius:14px;padding:6px}
+.locales .languages a{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;font:500 .96rem/1.4 system-ui,sans-serif;text-decoration:none;border-radius:9px}
+.locales .languages a:hover,.locales .languages a[aria-current]{color:var(--blue);background:#eff5ff}
+.locales a[aria-current]::after{content:"✓"}
+.bar .actions .locales summary:focus-visible{outline:3px solid #c94f09}
+html:not([lang=en]) :is(h1,h2,h3,.intro h1,.opening h1,.button,.intro p,.hero p,summary,.guide-nav button,.article p,.article li){letter-spacing:normal;line-height:1.55}
+html:not([lang=en]) :is(.hero h1,.opening h1,h1,h2,h3){line-height:1.23;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+html:not([lang=en]) .hero h1 span{display:block}
+html:not([lang=en]) .hero h1{font-size:clamp(2.65rem,4.6vw,4.7rem)}
+html:not([lang=en]) :is(.button,.get-app,.guide-footer button){height:auto;white-space:normal;text-align:center;max-width:100%}
+html:not([lang=en]) :is(.article p,.article li,.column,.intro p,.availability){overflow-wrap:anywhere;line-height:1.75}
+html:not([lang=en]) .article :is(td,th){line-height:1.6}
+html:not([lang=en]) .toc{max-height:calc(100svh - 50px);overflow-y:auto}
+html[lang=ko] :is(main,footer){word-break:keep-all;overflow-wrap:anywhere}
+html:not([lang=en]) .guide-nav button{font-size:1rem}
+html:not([lang=en]) .guide-footer{flex-wrap:wrap;gap:12px}
+html:not([lang=en]) .opening h1{max-width:23em}
+html:not([lang=en]) .opening p{line-height:1.6}
+html:not([lang=en]) .snippet pre{line-height:1.6}
+@media(max-width:1190px){.bar .git span{display:none}.bar nav{gap:14px}.bar .actions{gap:12px}.bar nav a{font-size:.91rem}.bar{gap:10px}}
+@media(max-width:1030px){.bar .git{display:none}}
+@media(min-width:851px) and (max-width:970px){.bar .locales summary span{display:none}.bar .button.small{padding:0 10px;font-size:.85rem}.bar nav a{font-size:.82rem}.bar nav{gap:11px}.bar .word{font-size:1.03rem}.bar{width:96%}}
+@media(max-width:850px){html:not([lang=en]) .toc{max-height:none;overflow:visible}.bar nav a{font-size:1rem}.bar .actions{gap:12px}}
+@media(max-width:630px){.bar .locales summary span{display:none}.bar .locales summary{padding:9px 1px}.bar .actions{gap:10px}.bar .word{font-size:1.02rem;gap:4px}.bar{width:94%}.bar .small{padding:0 9px;font-size:.82rem}html:not([lang=en]) .hero h1{font-size:clamp(1.72rem,7.6vw,2.6rem)}html:not([lang=en]) .opening h1{font-size:clamp(1.75rem,7.5vw,2.8rem)}html:not([lang=en]) .buttons{flex-wrap:wrap}.bar .locales .languages{right:-30px}}
+@media(max-width:390px){.bar .actions{gap:6px}.bar .word svg{width:29px}.bar .word{font-size:.97rem}.bar .small{font-size:.8rem;padding:0 7px}}
+@media(max-width:350px){.bar .word{font-size:.89rem}.bar .word svg{width:25px}.bar .small{font-size:.73rem;padding:0 5px}.bar #menu{padding-left:0}}
+@media(max-width:500px){html:not([lang=en]) #find{font-size:1rem}html:not([lang=en]) .game-close h2{word-break:normal;overflow-wrap:anywhere}}

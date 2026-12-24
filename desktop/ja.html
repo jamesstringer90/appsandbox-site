@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex" name="robots"/>
+<title>App Sandbox · 対話型デスクトップ</title>
+<meta content="Swarm Manager で AI エージェントが Windows、Ubuntu、macOS 上で Rust アプリをビルドしてテストする様子をご覧ください。Mac 版と Windows 版をご用意しています。" name="description"/>
+<link href="/assets/1bd6d68bc7bcb9cb.svg" rel="icon"/>
+<link href="/styles/site.css" rel="stylesheet"/>
+<link href="/styles/mac-desktop.css" rel="stylesheet"/>
+<link href="/styles/xterm.css" rel="stylesheet"/>
+<link href="/styles/orbit.css" rel="stylesheet"/>
+<link href="/styles/swarm.css?v=19" rel="stylesheet"/>
+<style>.prompt span:empty:before{content:"Codex に依頼する"!important}.prompt span{overflow-wrap:anywhere;font-family:Consolas,monospace;line-height:1.35}</style></head>
+<body>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+  <defs>
+
+    <linearGradient id="woodTop" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"></stop>
+      <stop offset="100%" stop-color="#F59E0B"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontLeft" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"></stop>
+      <stop offset="100%" stop-color="#B45309"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontRight" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309"></stop>
+      <stop offset="100%" stop-color="#92400E"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodInside" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"></stop>
+      <stop offset="100%" stop-color="#451A03"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="sandGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"></stop>
+      <stop offset="100%" stop-color="#FACC15"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app1Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"></stop>
+      <stop offset="100%" stop-color="#60A5FA"></stop>
+    </linearGradient>
+    <linearGradient id="app1Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"></stop>
+      <stop offset="100%" stop-color="#2563EB"></stop>
+    </linearGradient>
+    <linearGradient id="app1Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"></stop>
+      <stop offset="100%" stop-color="#1D4ED8"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"></stop>
+      <stop offset="100%" stop-color="#34D399"></stop>
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"></stop>
+      <stop offset="100%" stop-color="#047857"></stop>
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"></stop>
+      <stop offset="100%" stop-color="#059669"></stop>
+    </linearGradient>
+  </defs>
+
+
+  <rect fill="transparent" height="512" width="512"></rect>
+
+
+  <g transform="translate(0, 30)">
+
+
+    <ellipse cx="256" cy="400" fill="rgba(0,0,0,0.15)" filter="blur(4px)" rx="220" ry="30"></ellipse>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="256,120 48,224 88,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="256,120 464,224 424,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodInside)" points="256,140 88,224 88,248 256,164" stroke="url(#woodInside)" stroke-width="8"></polygon>
+      <polygon fill="#692b0a" points="256,140 424,224 424,248 256,164" stroke="#692b0a" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#sandGrad)" points="256,164 424,248 256,332 88,248" stroke="url(#sandGrad)" stroke-width="8"></polygon>
+
+    </g>
+
+
+
+
+
+    <g fill="#A16207" opacity="0.5">
+      <circle cx="256" cy="200" r="3"></circle>
+      <circle cx="200" cy="230" r="2.5"></circle>
+      <circle cx="320" cy="220" r="2"></circle>
+      <circle cx="150" cy="235" r="2.5"></circle>
+      <circle cx="380" cy="235" r="2"></circle>
+      <circle cx="256" cy="280" r="3"></circle>
+      <circle cx="220" cy="270" r="2.5"></circle>
+      <circle cx="300" cy="270" r="2.5"></circle>
+      <circle cx="170" cy="250" r="2"></circle>
+      <circle cx="350" cy="250" r="2"></circle>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+
+
+
+      <g transform="translate(135, 135) scale(1.5)">
+        <g stroke="#1D4ED8">
+
+          <polygon fill="url(#app1Top)" points="0,0 48,24 64,16 16,-8"></polygon>
+
+          <polygon fill="url(#app1Right)" points="48,88 64,80 64,16 48,24"></polygon>
+
+          <polygon fill="url(#app1Left)" points="0,64 48,88 48,24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
+
+          <rect fill="#FFFFFF" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none"></path>
+
+          <circle cx="10" cy="10" fill="#EF4444" r="2.5" stroke="none"></circle>
+          <circle cx="17" cy="10" fill="#FACC15" r="2.5" stroke="none"></circle>
+          <circle cx="24" cy="10" fill="#22C55E" r="2.5" stroke="none"></circle>
+
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="24" x="10" y="24"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="14" x="10" y="34"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="20" x="10" y="44"></rect>
+        </g>
+      </g>
+
+
+
+
+      <g transform="translate(290, 170) scale(1.5)">
+        <g stroke="#047857">
+
+          <polygon fill="url(#app2Top)" points="-16,-8 0,0 48,-24 32,-32"></polygon>
+
+          <polygon fill="url(#app2Left)" points="-16,56 0,64 0,0 -16,-8"></polygon>
+
+          <polygon fill="url(#app2Right)" points="0,64 48,40 48,-24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
+
+          <rect fill="#064E3B" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none"></path>
+          <circle cx="38" cy="10" fill="#10B981" r="2.5" stroke="none"></circle>
+
+          <path d="M 10,24 L 14,28 L 10,32" fill="none" stroke="#34D399" stroke-width="2.5"></path>
+          <rect fill="#34D399" height="4" stroke="none" width="6" x="18" y="28"></rect>
+
+          <circle cx="14" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <circle cx="24" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <line stroke="#10B981" stroke-width="1.5" x1="17" x2="21" y1="46" y2="46"></line>
+        </g>
+      </g>
+
+    </g>
+
+
+
+
+
+
+    <g fill="#FDE047">
+      <ellipse cx="145" cy="238" rx="22" ry="11"></ellipse>
+      <ellipse cx="176" cy="254" rx="28" ry="14"></ellipse>
+      <ellipse cx="207" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="231" cy="257" rx="20" ry="10"></ellipse>
+    </g>
+
+
+    <g fill="#FDE047">
+      <ellipse cx="266" cy="256" rx="20" ry="10"></ellipse>
+      <ellipse cx="290" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="326" cy="250" rx="28" ry="14"></ellipse>
+      <ellipse cx="362" cy="232" rx="22" ry="11"></ellipse>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="48,224 256,328 256,308 88,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="464,224 256,328 256,308 424,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontLeft)" points="48,224 256,328 256,392 48,288" stroke="url(#woodFrontLeft)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontRight)" points="256,328 464,224 464,288 256,392" stroke="url(#woodFrontRight)" stroke-width="8"></polygon>
+
+    </g>
+
+  </g>
+</symbol></defs></svg>
+<main aria-label="App Sandbox の対話型デスクトップ" class="host-desktop">
+  <div class="host-wallpaper"></div>
+  <nav aria-label="デスクトップ" class="shortcuts">
+    <a aria-haspopup="dialog" aria-label="App Sandbox をダウンロード" href="#download"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>ダウンロード<br/>App Sandbox</a>
+    <a aria-label="GitHub で App Sandbox を見る" href="https://github.com/jamesstringer90/appsandbox" rel="noopener" target="_blank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.466-1.334-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.49 11.49 0 0 1 6 0c2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="currentColor"></path></svg>App Sandbox<br/>GitHub で見る</a>
+  </nav>
+  <section class="workarea">
+    <section class="library-window shell">
+      <div class="caption"><i></i><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</div>
+      <iframe id="app" title="App Sandbox の VM 一覧と Swarm Manager"></iframe>
+    </section>
+    <section aria-label="Codex ターミナル" class="console-window shell">
+      <div class="caption"><i></i><span>Orbit Studio のビルドとテスト</span></div>
+      <div class="transcript"></div>
+      <div class="codex-working" role="status"></div>
+      <div class="prompt"><b>›</b><span></span></div>
+    </section>
+  </section>
+  <div class="host-taskbar"></div>
+  <div aria-label="ホスト" class="host-choice" role="group">
+    <button data-host-choice="windows">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"></path></svg>
+      PC
+    </button>
+    <button data-host-choice="mac">
+      <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z" fill-rule="evenodd"></path></svg>
+      Mac
+    </button>
+  </div>
+</main>
+<dialog aria-describedby="download-description" aria-labelledby="download-title" id="download">
+  <form method="dialog">
+    <h1 id="download-title">App Sandbox をダウンロード</h1>
+    <p id="download-description">ホストに合ったパッケージを選択してください。</p>
+    <table class="download-table"><thead><tr><th>OS</th><th>アーキテクチャ</th><th aria-label="パッケージ"></th></tr></thead>
+      <tbody>
+        <tr><td>Windows</td><td>Intel / AMD · x64</td><td><a aria-label="Windows x64 版をダウンロード" data-download="win-x64" href="https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-win-x64.zip">ダウンロード</a></td></tr>
+        <tr><td>Windows</td><td>ARM64</td><td><a aria-label="Windows ARM64 版をダウンロード" data-download="win-arm64" href="https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-win-arm64.zip">ダウンロード</a></td></tr>
+        <tr><td>macOS</td><td>Apple silicon · ARM64</td><td><a aria-label="Apple シリコン版をダウンロード" data-download="mac-arm64" href="https://github.com/jamesstringer90/appsandbox/releases/download/v0.1.19/AppSandbox-0.1.19-mac-arm64.zip">ダウンロード</a></td></tr>
+      </tbody>
+    </table>
+    <div class="download-actions">
+      <a data-release-label="" href="https://github.com/jamesstringer90/appsandbox/releases" target="_top">最新リリース</a>
+      <button autofocus="">閉じる</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/motion/host-detection.js?v=16"></script>
+<script src="/motion/desktop-art.js?v=16"></script>
+<script src="/motion/mac-desktop.ja.js?v=16"></script>
+<script src="/motion/desktops.ja.js?v=16"></script>
+<script src="/motion/xterm.js?v=16"></script>
+<script src="/motion/design-build.ja.js?v=20"></script>
+<script src="/motion/app-documents.ja.js?v=16"></script>
+<script src="/motion/swarm.ja.js"></script>
+<script src="/motion/local-clocks.ja.js?v=16"></script>
+
+
+</body></html>

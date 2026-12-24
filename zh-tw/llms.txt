@@ -1,0 +1,20 @@
+# App Sandbox · 繁體中文
+
+> 在你的 PC 或 Mac 上為 AI 代理程式分配專屬 GPU 加速虛擬機器。代理程式在背景操作電腦，你可以繼續工作。
+
+- [App Sandbox](https://appsandbox.io/zh-tw/) — 在你的 PC 或 Mac 上為 AI 代理程式分配專屬 GPU 加速虛擬機器。代理程式在背景操作電腦，你可以繼續工作。
+- [在 Windows 11 家用版上執行 GPU 加速虛擬機器](https://appsandbox.io/zh-tw/windows-11-home/) — 在 Windows 11 家用版上透過虛擬機器執行 Windows 或 Ubuntu。在獨立桌面安裝應用，共享 GPU，無需升級到專業版。
+- [在同一臺 Mac 上執行 Windows、Ubuntu 和 macOS](https://appsandbox.io/zh-tw/mac/) — 在搭載 Apple 晶片的 Mac 上為 Codex 或 Claude Code 分配獨立桌面。你工作時，本機虛擬機器可同時執行 Windows、Ubuntu 或 macOS。
+- [在 Windows 或 Mac 的虛擬機器裡執行 Ubuntu](https://appsandbox.io/zh-tw/ubuntu/) — 在 Windows 11 電腦或搭載 Apple 晶片的 Mac 上，透過 Ubuntu 26.04 LTS 桌面虛擬機器測試 Linux 應用，同時保持原有桌面和應用執行。
+- [在虛擬機器中執行 Skydive 等電腦操作代理程式](https://appsandbox.io/zh-tw/computer-use/) — 在虛擬機器裡執行 ChatGPT Skydive，不佔用自己的滑鼠和鍵盤。使用 App Sandbox 為每個代理程式分配獨立桌面，並排檢視它們的工作進展。
+- [建立 GPU 加速虛擬機器](https://appsandbox.io/zh-tw/get-started/) — 在 Windows 11 家用版、專業版或搭載 Apple 晶片的 Mac 上建立 GPU 加速虛擬機器。對比 DirectX 12、Vulkan、OpenGL 和 Metal 支援，並在 Windows 虛擬機器中使用 NVIDIA DLSS。
+- [支援的主機和虛擬機器作業系統](https://appsandbox.io/zh-tw/platforms/) — 檢視 Windows 11 電腦或搭載 Apple 晶片的 Mac 可執行哪些 Windows、Ubuntu 和 macOS 虛擬機器，以及每種虛擬機器支援的 GPU 功能。
+- [遊戲開發與 AI 試玩測試](https://appsandbox.io/zh-tw/gaming/) — 透過 App Sandbox MCP 在 GPU 加速的 Windows 虛擬機器裡試玩遊戲。代理程式操作遊戲，你可以繼續使用電腦。
+- [透過檢視器控制虛擬機器](https://appsandbox.io/zh-tw/viewer/) — 切換視窗和全螢幕模式，向虛擬機器傳送快速鍵，在桌面之間傳輸檔案。
+- [下載 Windows 和 Mac 版 App Sandbox](https://appsandbox.io/zh-tw/download/) — 免費下載 Windows 11 x64、Windows on Arm 或 Apple 晶片版，建立第一臺虛擬機器。
+- [更新 App Sandbox 和虛擬機器](https://appsandbox.io/zh-tw/upgrade/) — 桌面應用執行在你的電腦上，虛擬機器元件執行在每臺虛擬機器中。可根據需要分別更新，保留虛擬機器中的檔案。
+- [虛擬機器 API、MCP 工具和 Python SDK](https://appsandbox.io/zh-tw/api/) — 透過 App Sandbox MCP、Python 或 HTTP 控制本機虛擬機器。傳送滑鼠和鍵盤輸入，傳輸檔案並截圖。
+- [自動化跨平台應用測試](https://appsandbox.io/zh-tw/developers/) — 在一臺 Mac 上使用 Windows、Ubuntu 和 macOS 虛擬機器測試應用，或在一臺 PC 上測試 Windows 和 Ubuntu 版本。透過 MCP、Python 或 HTTP API 自動執行測試。
+- [App Sandbox 授權條款](https://appsandbox.io/zh-tw/license/) — App Sandbox 免費且開放原始碼。專案自身的原始碼採用 MIT 授權條款。隨附元件保留各自原有的授權條款。
+- [App Sandbox 指南](https://appsandbox.io/zh-tw/guides/) — 查詢在 Windows 和 Mac 上設定虛擬機器、執行 3D 應用、測試遊戲和連線 AI 代理程式的指南。
+- [將 AI 用戶端連線到 App Sandbox](https://appsandbox.io/zh-tw/connect/) — 在 Windows 或 macOS 上，透過 MCP 將 Codex CLI、Claude Code、ChatGPT 桌面版或 GitHub Copilot 連線到 App Sandbox。傳送只讀請求列出虛擬機器，驗證連線。

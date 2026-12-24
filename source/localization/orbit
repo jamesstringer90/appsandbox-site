@@ -1,0 +1,66 @@
+Product exploration / Scene 01|产品设计 / 场景 01|製品デザイン / シーン 01|제품 디자인 / 장면 01
+Export|导出|書き出し|내보내기
+Objects|对象|オブジェクト|오브젝트
+Assets|资源|素材|에셋
+SCENE COLLECTION|场景集合|シーンコレクション|장면 컬렉션
+Scene|场景|シーン|장면
+Key light|主光源|キーライト|주 조명
+Ground|地面|地面|바닥
+GEOMETRY|几何体|ジオメトリ|지오메트리
+Subdivide Suzanne|细分 Suzanne|Suzanne を細分化|Suzanne 세분화
+Subdivide|细分|細分化|세분화
+3D design viewport|3D 设计视口|3D ビューポート|3D 디자인 뷰포트
+Perspective|透视|透視投影|원근 보기
+Move|移动|移動|이동
+Orbit|环绕|回転|회전
+Scale|缩放|拡大縮小|크기
+TRANSFORM|变换|変形|변환
+Position|位置|位置|위치
+Object scale|对象缩放|オブジェクトの倍率|오브젝트 배율
+MATERIAL|材质|マテリアル|재질
+Blue material|蓝色材质|ブルーの素材|파란색 재질
+Coral material|珊瑚色材质|コーラルの素材|코럴색 재질
+Mint material|薄荷色材质|ミントの素材|민트색 재질
+Blue|蓝色|ブルー|파란색
+Coral|珊瑚色|コーラル|코럴색
+Mint|薄荷色|ミント|민트색
+Roughness|粗糙度|粗さ|거칠기
+SHADING|着色|シェーディング|셰이딩
+Studio · soft light|摄影棚 · 柔光|スタジオ · 柔らかい光|스튜디오 · 부드러운 조명
+faces|个面|面|개 면
+Subdivision|细分|細分化|세분화
+Search|搜索|検索|검색
+Task View|任务视图|タスク ビュー|작업 보기
+Recycle Bin|回收站|ごみ箱|휴지통
+File|文件|ファイル|파일
+Edit|编辑|編集|편집
+View|显示|表示|보기
+Go|前往|移動|이동
+Window|窗口|ウインドウ|윈도우
+Help|帮助|ヘルプ|도움말
+What the agent is doing:|智能体当前任务|エージェントの作業|에이전트 작업
+Take control|接管控制|操作を引き継ぐ|직접 제어
+Stop agent|停止智能体|停止する|에이전트 중지
+Return control|交还控制权|操作を返す|제어권 반환
+ has control of the mouse and keyboard.| 正在使用鼠标和键盘。| がマウスとキーボードを操作中です。|에서 마우스와 키보드를 제어 중입니다.
+ wants to continue.| 请求继续。| が再開を希望しています。|에서 작업 재개를 요청했습니다.
+Material, mesh and camera verified.|材质、网格和相机均已验证。|マテリアル、メッシュ、カメラの検証が完了しました。|재질, 메시, 카메라 검증 완료.
+Inspect the results in each VM.|请查看每台虚拟机的结果。|各 VM の結果を確認してください。|각 VM의 결과를 확인하세요.
+Testing Orbit Studio on|正在测试 Orbit Studio ·|Orbit Studio をテスト中 ·|Orbit Studio 테스트 중 ·
+CHECK NEEDED|需要复核|要確認|확인 필요
+PASS|通过|合格|통과
+Launching|正在启动|起動中|실행 중
+Game testing with App Sandbox|用 App Sandbox 测试游戏|App Sandbox でゲームをテスト|App Sandbox 게임 테스트
+A first-person run through a fortress. Two sentries guard the key to the gate.|第一人称穿越城堡。两名守卫把守着大门钥匙。|一人称視点で砦を進みます。門の鍵を 2 人の衛兵が守っています。|1인칭 시점으로 요새를 통과합니다. 경비병 두 명이 문 열쇠를 지킵니다.
+Input method|输入方式|入力方法|입력 방식
+Browser frame intervals over this run|本次运行的浏览器帧间隔|プレイ中のブラウザのフレーム間隔|플레이 중 브라우저 프레임 간격
+Loading the keep…|正在加载城堡…|砦を読み込み中…|요새 불러오는 중…
+Gamepad|游戏手柄|ゲームパッド|게임패드
+Keyboard + mouse|键盘和鼠标|キーボードとマウス|키보드 및 마우스
+Enter the courtyard|进入庭院|中庭に入る|안뜰 진입
+Browser frame time|浏览器帧时间|フレーム時間|프레임 시간
+Courtyard|庭院|中庭|안뜰
+Lava bridge|熔岩桥|溶岩の橋|용암 다리
+Gatehouse|门楼|門楼|성문
+Left click|左键点击|左クリック|왼쪽 클릭
+W + Mouse|W + 鼠标|W + マウス|W + 마우스

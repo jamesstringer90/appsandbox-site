@@ -1,0 +1,1535 @@
+1 App Sandbox | Give AI agents their own computer
+2 Skip to content
+3 App Sandbox
+4 Computer use
+5 Game development
+6 Guides
+7 Developers
+8 GitHub
+9 Download
+10 Give your AI agent
+11 its own desktop.
+12 Run computer use agents like Skydive in local GPU-accelerated VMs while you keep using your mouse and keyboard.
+13 Download free
+14 Get started
+15 Free and open source · Windows 11 Home & Pro · Apple silicon with macOS 27+
+16 Set up your agent →
+17 Cross-platform testing
+18 Test your app in Windows and Ubuntu side by side, or add macOS on an Apple silicon Mac.
+19 Computer use in the background
+20 AI agents click and type in their own VMs, leaving your mouse and keyboard free.
+21 Let an agent playtest your Windows build in a VM while you keep working in your editor.
+22 Set up App Sandbox and give your agent access
+23 Change
+24 My computer
+25 Windows 11
+26 Mac (Apple silicon)
+27 VM operating system
+28 Ubuntu
+29 macOS (Mac required)
+30 AI assistant
+31 Codex CLI
+32 Claude Code
+33 ChatGPT desktop
+34 Done
+35 Install
+36 Create
+37 a VM
+38 Connect
+39 your agent
+40 Test
+41 computer use
+42 Install App Sandbox
+43 Choose x64 for Intel or AMD, or Arm64 for Windows on Arm. Extract the ZIP.
+44 Download App Sandbox for Windows
+45 Right-click
+46 AppSandbox.exe
+47 and choose
+48 Run as administrator
+49 . Enable Virtual Machine Platform if prompted. Restart if requested, then reopen App Sandbox.
+50 Create a Windows 11 VM
+51 Download the Windows 11 ISO
+52 for
+53 Intel or AMD (x64)
+54 or
+55 Windows on Arm (Arm64)
+56 Arm64
+57 In
+58 New Sandbox
+59 , choose
+60 , name the VM and select the ISO.
+61 Download the
+62 Ubuntu 26.04 LTS Desktop ISO
+63 Choose AMD64 for Intel or AMD, or Arm64 for Windows on Arm.
+64 Choose Arm64 for Apple silicon.
+65 Ubuntu 26.04 LTS
+66 macOS 27
+67 and name the VM. App Sandbox downloads the installer from Apple and uses Apple’s virtual GPU for Metal graphics.
+68 Set CPU, memory and disk space.
+69 Choose the GPU you want to share.
+70 Under
+71 Guest access
+72 , set your credentials. For command access, enable
+73 SSH server
+74 and
+75 Deploy SSH key
+76 Click
+77 Create Sandbox
+78 . After installation, click
+79 Open
+80 , sign in and leave the VM running.
+81 Compare VM installers
+82 Connect Codex CLI
+83 on your computer and sign in. In App Sandbox, click
+84 MCP online
+85 and choose your assistant.
+86 Follow the registration and launch instructions for your assistant in the Model Context Protocol (MCP) panel.
+87 Connection guide
+88 Try computer use
+89 In the VM, leave a blank
+90 Notepad
+91 document open and focused. Send this prompt to your agent, then type on your own desktop.
+92 First task
+93 Copy prompt
+94 Use App Sandbox MCP. Run vm_list. If several VMs are running, ask me which to use. Only proceed in a running VM with a blank
+95 document focused. Request input control, type “Hello from my VM”, capture the screen and release control.
+96 Your typing stays on your desktop. The agent’s message appears in the VM.
+97 ← Back
+98 Monitor multiple agents →
+99 GPU sharing on PC and Mac
+100 Keep your setup. Add a GPU-accelerated VM.
+101 App Sandbox is free and runs on the PC or Mac you already have. No second GPU required. Windows 11 Home works without a Pro upgrade, a separate Hyper-V install or a switch to Linux.
+102 Your VMs share your GPU. Each runs software on its own isolated desktop. Try third-party software without installing it on your main system, or let an agent test an app while you keep using your mouse and keyboard.
+103 Check how a 3D project renders in Windows and Ubuntu side by side. On an Apple silicon Mac, you can test the macOS version too.
+104 See what runs on your PC or Mac
+105 What do you want to do?
+106 Run Windows apps on my Mac
+107 Open a Windows 11 desktop alongside your Mac apps on Apple silicon.
+108 Try Linux without replacing Windows
+109 Run Ubuntu in a window and keep your files and settings for next time.
+110 Try new apps without cluttering my desktop
+111 Install them in a separate VM that shares your GPU, even on Windows 11 Home.
+112 Check that my fix works
+113 Reproduce a bug in the old build, then repeat the same steps in the new one.
+114 Let my AI agent work without taking over my mouse
+115 Give your agent a separate desktop so its clicks and typing stay inside the VM.
+116 Give each AI agent its own computer
+117 Each agent works in a separate virtual machine with its own desktop, apps and files.
+118 Test my game before I ship it
+119 Use automated playtesting to catch missing textures or a broken level while you keep building.
+120 Test my app on three operating systems
+121 Have AI agents check Windows, Ubuntu and macOS builds in parallel on one Mac.
+122 Browse all guides
+123 Getting started
+124 Common questions
+125 Can I use App Sandbox without an AI agent?
+126 Yes. Open a VM like any other app. Try new software or keep a separate desktop for a project. Your apps and files stay on the VM’s disk between sessions.
+127 What can I run?
+128 On a Windows 11 Home or Pro PC, create Windows 11 and Ubuntu desktops. On an Apple silicon Mac, you can also create macOS desktops.
+129 Compare host and guest support
+130 How do I create my first VM?
+131 Download App Sandbox
+132 and extract the ZIP. On Windows, run AppSandbox.exe as administrator and enable Virtual Machine Platform if prompted. On Mac, open
+133 AppSandbox
+134 . Choose
+135 , select your Windows 11 or Ubuntu installer and click
+136 . For a macOS VM on Mac, App Sandbox downloads the installer from Apple.
+137 Is App Sandbox free?
+138 Yes. App Sandbox is free and open source under the MIT license. You bring your operating system and the apps you want to use.
+139 Can I close the viewer while an agent works?
+140 Yes. Leave the VM running. Codex CLI and Claude Code can send input and take screenshots through App Sandbox MCP with the viewer closed.
+141 Check your setup
+142 Who makes App Sandbox?
+143 James Stringer, creator of Easy-GPU-PV. App Sandbox LLC signs the Windows binaries with an EV certificate. Apple notarizes the signed Mac app. See the
+144 source code
+145 signed releases
+146 Free, open-source virtual machines for Windows and Mac.
+147 Product
+148 System requirements
+149 GitHub Releases
+150 Learn
+151 All guides
+152 API and MCP reference
+153 Community
+154 GitHub Issues
+155 Discord
+156 James Stringer
+157 MIT license
+158 Third-party notices
+159 Give AI agents their own GPU-accelerated virtual machines on your PC or Mac. Run computer use tasks in the background while you keep working.
+160 Give your AI agent its own desktop. Keep control of yours. A MacBook runs Codex beside three virtual desktops working on a headphone design.
+161 Main
+162 GitHub repository
+163 Navigation
+164 App Sandbox · Build and test Orbit Studio, a Rust desktop app, with Codex
+165 What you can do with App Sandbox
+166 Setup steps
+167 A user starts Windows 11 and Ubuntu VMs in Swarm Manager, opens Orbit Studio on both desktops and rotates two 3D models using the same GPU.
+168 James Stringer on LinkedIn
+169 GPU-accelerated VMs on Windows 11 Home | App Sandbox
+170 / Windows 11 Home
+171 Get a second desktop on Windows 11 Home
+172 Run Windows or Ubuntu in a virtual machine on the PC you already have. Try new apps without installing them on your everyday desktop.
+173 On this page
+174 Keep your current setup
+175 Install apps like you normally do
+176 Share one GPU across desktops
+177 Keep working while your agent tests
+178 App Sandbox is free and works on Windows 11 Home. You don’t need to upgrade to Pro, install Hyper-V, switch to Linux or buy a second graphics card.
+179 Open App Sandbox, choose Windows 11 and create your virtual machine. When the Windows desktop appears, open the browser, download an app and run the installer. The next time you open the VM, your apps and files are still there.
+180 Edit a 3D model on your main desktop and preview it in another app inside the VM. GPU sharing lets both apps use your PC’s graphics card.
+181 Give
+182 Codex or Claude Code
+183 the other desktop. Your agent can open the app, click through a new feature and report what happened while you keep using your mouse and keyboard.
+184 Installation guide
+185 Run Windows or Ubuntu in a virtual machine on Windows 11 Home. Install apps on a separate desktop and share your GPU without upgrading to Pro.
+186 GPU-accelerated VMs on Windows 11 Home
+187 Run Windows, Ubuntu and macOS on one Mac | App Sandbox
+188 / Apple silicon
+189 Run Windows, Ubuntu and macOS on one Mac
+190 Run Windows, Ubuntu or macOS in a local virtual machine on your Apple silicon Mac with macOS 27 or later. Give Codex or Claude Code a separate desktop while you keep working in your own apps.
+191 Choose a guest
+192 Create your VM
+193 Plan repeatable QA
+194 Guest OS
+195 Installer
+196 Graphics path
+197 Windows 11 Arm
+198 Microsoft Arm64 ISO
+199 App Sandbox Metal GPU for Direct3D 11 and 12, OpenGL and Vulkan.
+200 Desktop Arm64 ISO
+201 App Sandbox Metal GPU for OpenGL and Vulkan.
+202 Downloaded by App Sandbox
+203 Apple’s virtual GPU with Metal. See the macOS license for VM limits.
+204 Windows on Arm has different application and driver compatibility from an x64 PC. Validate architecture-specific dependencies in the environment you intend to ship.
+205 Extract the
+206 Apple silicon build
+207 and open
+208 Select
+209 , choose the guest OS and provide the installer when asked. For Windows and Ubuntu, select App Sandbox Metal GPU when available.
+210 Set guest credentials and click
+211 . Launch an app and verify its renderer before handing it to an agent.
+212 Use separate guests for
+213 parallel tests
+214 . On your Mac, create templates for Windows and macOS to start each test with the same apps installed. For native macOS guests, use mapped keys and text available on the host keyboard layout.
+215 Keep reading
+216 Ubuntu setup
+217 Cross-platform QA
+218 Connect an AI agent
+219 Give Codex or Claude Code a separate desktop on your Apple silicon Mac. Run Windows, Ubuntu or macOS in local virtual machines while you work.
+220 Run Ubuntu in a VM on Windows or Mac | App Sandbox
+221 / Ubuntu
+222 Run Ubuntu in a VM on Windows or Mac
+223 Run Ubuntu 26.04 LTS in a virtual machine on Windows 11 or an Apple silicon Mac. Test a Linux build without leaving your desktop.
+224 Pick the correct installer
+225 Create and connect
+226 Verify your workload
+227 Choose the
+228 that matches your processor. An Intel or AMD x64 PC uses amd64. Use arm64 on Apple silicon. Use Ubuntu for Linux development, OpenGL or Vulkan testing and automated desktop QA.
+229 Open App Sandbox, select
+230 and choose Ubuntu. Select the ISO.
+231 Choose GPU acceleration if supported and change the guest credentials. Enable SSH and key deployment only if you need command execution.
+232 Choose
+233 . After login, verify the Ubuntu session and launch your test app. Capture a screenshot before sending input.
+234 Confirm the application selects the expected OpenGL or Vulkan renderer. An active desktop alone cannot verify graphics acceleration. Test a known action and compare the screenshot with the expected output. Literal Unicode input requires a compatible GNOME session after login.
+235 For an existing Ubuntu VM, the 0.1.19 notes recommend creating a new VM for smaller display sizes and Unicode input. Preserve your files before changing environments.
+236 Viewer controls
+237 Test Linux apps in an Ubuntu 26.04 LTS desktop VM on Windows 11 or an Apple silicon Mac. Keep your usual desktop and apps open.
+238 Run Skydive and other computer use agents in a VM | App Sandbox
+239 Run AI agents without giving up
+240 your desktop.
+241 Let Skydive or another computer use agent work in a VM while you use your PC or Mac.
+242 Watch agents work in
+243 Windows
+244 , and
+245 macOS
+246 virtual machines.
+247 Work alongside Skydive and other computer use agents.
+248 Keep using your computer while your agent clicks, types and switches apps in its own virtual machine.
+249 Run
+250 ChatGPT Skydive
+251 an open-source agent
+252 inside the VM, or
+253 connect Codex or Claude Code
+254 from your own desktop.
+255 Watch multiple AI agents in Swarm Manager
+256 Give each agent its own VM and watch them work side by side in one window or on a second monitor. Take control of one desktop while the other agents keep working.
+257 Windowed
+258 Full screen on a second monitor
+259 Need the screen back? Minimize Swarm Manager. Your agents keep working in the background.
+260 Background computer use
+261 Swarm Manager
+262 Arrange your desktops
+263 Take control of a VM
+264 Skydive in a VM
+265 Open-source agents
+266 Connect an MCP client
+267 Follow one task without losing sight of the others
+268 Grid
+269 for an overview, or
+270 Columns
+271 to watch two tests side by side. If one agent needs more attention, choose
+272 Main left
+273 and move the
+274 slider to give it more room. Swap any two desktops by dragging one title onto the other or clicking both titles in turn.
+275 You can also ask your agent to arrange the dashboard through MCP.
+276 Set up a second monitor
+277 Use App Sandbox MCP to open Swarm Manager on my second monitor. Put Windows on the left at 60% width and stack Ubuntu and macOS on the right.
+278 Step into one VM while the others keep working
+279 Enlarge viewer
+280 on the desktop that needs you. Choose
+281 Take control
+282 to pause the MCP agent’s mouse and keyboard input. Fix a setting or try the app yourself, then select
+283 Return control
+284 . The other agents keep working on their own desktops.
+285 Show all viewers
+286 brings back your layout. To end the current input task, select
+287 Stop agent
+288 Exit Swarm Manager
+289 returns to the VM list and leaves your desktops running.
+290 Try the Swarm Manager controls
+291 How to run ChatGPT Skydive in a VM
+292 When you
+293 create a VM in App Sandbox
+294 on an Apple silicon Mac, choose
+295 . On a Windows PC, choose
+296 Install the ChatGPT desktop app inside the VM, sign in and select
+297 Skydive
+298 in the sidebar. Follow the setup prompts, then give it a task. Its clicks and typing stay inside the VM. No MCP setup is needed.
+299 Run an open-source computer use agent
+300 Trying an open-source alternative to Skydive? Install it inside the VM alongside the apps you want it to use. For example, start a browser in the VM and ask the agent to test a form while you keep browsing on your own desktop.
+301 Building your own agent? Use the
+302 App Sandbox Python SDK
+303 to capture screenshots, move the mouse and type inside the VM. If your agent supports MCP,
+304 connect it from your PC or Mac
+305 Connect Codex, Claude Code or another MCP client
+306 Keep
+307 another MCP client
+308 on your computer. Through App Sandbox MCP, your agent can send files, run commands over SSH, take screenshots and use the VM’s mouse and keyboard, even with the viewer closed.
+309 Starting from scratch?
+310 Install App Sandbox and create your first VM
+311 . If you already have a VM, open
+312 in App Sandbox and choose your client.
+313 Connect your AI client to App Sandbox
+314 Test computer use
+315 Swarm Manager tools
+316 Run ChatGPT Skydive in a VM without giving up your mouse or keyboard. Use App Sandbox to give each agent its own desktop and watch them work side by side.
+317 Three agents work on the same headphones in Swarm Manager on an external monitor beside a MacBook.
+318 Codex starts three virtual machines in App Sandbox, opens Swarm Manager on a second display and creates a headphone design, a 3D model and a launch film.
+319 Swarm Manager preview
+320 Arrange Windows, Ubuntu and macOS desktops in Swarm Manager
+321 App Sandbox VM library and Swarm Manager
+322 The laptop stays available for work while Swarm Manager fills the external monitor with Windows, Ubuntu and macOS desktops.
+323 Choosing Fullscreen and Studio Display in Swarm Manager, then watching three agents work on the external monitor
+324 Run Skydive and other computer use agents in a VM
+325 Create a GPU-accelerated virtual machine | App Sandbox
+326 / Installation
+327 Create a GPU-accelerated virtual machine
+328 Choose a GPU, check which graphics APIs your VM can use and test acceleration in a game or 3D app.
+329 Size the VM
+330 Select a GPU
+331 GPU support by platform
+332 Set up SSH keys
+333 Check GPU acceleration
+334 DirectX 12 and DLSS
+335 Your
+336 host
+337 is the physical PC or Mac. The operating system you install in a VM is the
+338 guest
+339 . Pick the
+340 App Sandbox download
+341 for your host.
+342 On Windows 11 Home or Pro
+343 Extract the ZIP. Right-click
+344 and select
+345 . Enable Virtual Machine Platform if prompted, restart Windows when requested and open App Sandbox again. Windows 11 Home works without a Pro upgrade.
+346 On an Apple silicon Mac
+347 Use macOS 27 or later. Extract the ZIP and open
+348 . Choose Arm64 installation media for Windows or Ubuntu.
+349 . Pick the operating system, give it a recognizable name and choose an installer.
+350 Guest
+351 On Intel or AMD
+352 On Apple silicon or Windows on Arm
+353 Microsoft x64 ISO
+354 Desktop AMD64
+355 Desktop Arm64
+356 Requires a Mac
+357 On Mac, App Sandbox downloads the installer from Apple.
+358 Choose CPU, memory and disk space
+359 Hardware
+360 , start with the requirements for the most demanding app or game you plan to run. Budget for the operating system and any VMs you’ll use at the same time.
+361 CPU cores.
+362 Give a VM that compiles code more cores than one you use to check an installer. Leave enough for your own work on the host.
+363 Memory (MB).
+364 For example, three VMs set to 8192 MB each need 24 GB of RAM between them. Your computer also needs memory for the host OS, your apps and graphics.
+365 Disk (GB).
+366 Allow for the OS, updates, apps and project files. Games and build folders can be much larger than their installers. Select
+367 Location…
+368 to choose a drive and check how much space is free.
+369 Does a 750 GB virtual disk take up 750 GB right away?
+370 No. On Windows with a dynamic VHDX or a Mac with a sparse disk on APFS, 750 GB is the capacity the VM sees. The file on your computer grows as the VM writes data. Leave enough free space on the drive for that growth.
+371 Select a GPU for the VM
+372 Graphics
+373 under
+374 . Choose the adapter for your host and guest before you create the VM.
+375 Windows PC.
+376 Select the NVIDIA, AMD or Intel GPU you want to share. If your laptop has two GPUs, choose the one you use for the game or 3D app.
+377 Windows or Ubuntu on Apple silicon.
+378 App Sandbox Metal GPU
+379 when available. Leave enough memory for macOS and your other apps when setting GPU memory.
+380 macOS on Apple silicon.
+381 Default GPU
+382 for Metal acceleration.
+383 Find the operating system you’re installing on the left. Then check the column for the computer running App Sandbox.
+384 Windows 11 Home or Pro
+385 Apple silicon Mac
+386 DirectX 9, 10, 11 and 12, OpenGL and Vulkan
+387 DirectX 11 and 12, OpenGL and Vulkan
+388 OpenGL and Vulkan
+389 Metal
+390 On Windows 11 Home or Pro,
+391 GPU paravirtualization (GPU-PV) lets your desktop and VMs share one compatible NVIDIA, AMD or Intel GPU. You can keep using your PC while a game runs in the VM.
+392 On Apple silicon,
+393 Windows 11 Arm and Ubuntu Arm use the App Sandbox Metal GPU. A Windows game can use Direct3D 11 (D3D11) or Direct3D 12 (D3D12) while your Mac renders it with Metal. A macOS VM uses Apple’s own virtual GPU.
+394 Display, compute and video
+395 Display.
+396 Windows and Ubuntu guests support HDR on compatible displays. The viewer supports up to 240 Hz on Windows PCs and 120 Hz on Macs. A game’s frame rate depends on the GPU and workload.
+397 Compute.
+398 Windows VMs on x64 Windows PCs can use OpenCL and, with a compatible NVIDIA GPU, CUDA.
+399 Video.
+400 Both PCs and Macs support hardware video encoding and decoding. Available codecs depend on your GPU, guest driver and app.
+401 Set up guest access and SSH keys
+402 , set your own username and password. We recommend turning on
+403 , then selecting
+404 so you can run commands from your computer without entering the guest password each time. App Sandbox installs its public key in the VM.
+405 Start the VM and check GPU acceleration
+406 and wait for installation to finish.
+407 In the VM list, check the
+408 GPU
+409 column for your adapter. Select
+410 and sign in.
+411 Launch your game or 3D app inside the VM. In its graphics settings or diagnostics, check that it uses the hardware renderer. Open a scene and move the camera to check how it runs.
+412 Run DirectX 12 games in a Windows VM
+413 Install the game in your Windows 11 VM. If the game offers a choice of renderer, select
+414 DirectX 12
+415 (DX12 or D3D12) in its graphics settings. Restart the game if prompted. Check the active renderer in the game’s settings or diagnostics.
+416 Does NVIDIA DLSS work in a Windows VM?
+417 Yes. Assign your
+418 NVIDIA RTX GPU
+419 to the Windows VM and DLSS is available in supported games. No extra VM setup is needed.
+420 Other upscaling options include
+421 AMD FSR
+422 Intel XeSS
+423 in compatible games.
+424 Test your game on a fresh Windows VM
+425 Copy your project into the VM
+426 Windows setup
+427 Mac setup
+428 Create a GPU-accelerated VM on Windows 11 Home, Pro or Apple silicon. Compare DirectX 12, Vulkan, OpenGL and Metal support and use NVIDIA DLSS in a Windows VM.
+429 App Sandbox on Windows. In New Sandbox, select NVIDIA GeForce RTX 5090 under Graphics.
+430 Supported hosts and guest operating systems | App Sandbox
+431 / Compatibility
+432 Which VMs can I run on my PC or Mac?
+433 Choose your computer
+434 Apple silicon
+435 Available guest desktops
+436 Choose your Windows PC or Apple silicon Mac to see which virtual machines you can run and how each one uses your GPU.
+437 Host requirements
+438 Operating systems and graphics
+439 Planning multiple VMs
+440 Your computer
+441 App Sandbox package
+442 Requirements
+443 Windows 11 x64
+444 Windows x64
+445 Intel or AMD with virtualization, administrator privileges and Virtual Machine Platform.
+446 Windows 11 on Arm
+447 Windows Arm64
+448 Arm64 processor, administrator privileges and Virtual Machine Platform.
+449 Mac
+450 macOS Arm64
+451 Apple silicon and macOS 27 or later.
+452 Windows 11 Home and Pro are supported. Use a current graphics driver. Your VMs share physical resources, so allow enough memory and disk space for the guest OS, your apps and your main desktop.
+453 Host
+454 DirectX 9 through 12, OpenGL and Vulkan via GPU-PV.
+455 OpenGL and Vulkan.
+456 Direct3D 11 and 12, OpenGL and Vulkan via App Sandbox Metal GPU.
+457 Ubuntu 26.04 Arm
+458 OpenGL and Vulkan via App Sandbox Metal GPU.
+459 Metal using Apple’s virtual GPU. See the
+460 macOS license
+461 On a Windows host, use snapshots and branches to repeat a test from the same disk state. Templates are available for Windows guests on either host and for macOS guests on a Mac.
+462 Both hosts support screenshots, VM-directed input, SSH and file transfer. For exact capabilities on your machine, query
+463 the local API
+464 See which Windows, Ubuntu and macOS virtual machines you can run on your Windows 11 PC or Apple silicon Mac. Check GPU support for each guest.
+465 Supported hosts and guest operating systems
+466 Game development and AI playtesting | App Sandbox
+467 Playtest with computer use.
+468 Keep control of your PC.
+469 Your agent plays in a Windows VM with a virtual Xbox controller. Keep working in your editor or take over anytime.
+470 Give your agent its own space
+471 Your agent plays the latest build in a Windows virtual machine with its own desktop and controls. While it tries to reproduce a bug, you can keep editing your level, switch apps or reply to players on Discord.
+472 With App Sandbox MCP, Codex can transfer a build, launch it over SSH and play with a virtual Xbox controller, mouse or keyboard. Your own controls stay free.
+473 Codex prompt
+474 Use App Sandbox MCP to playtest my latest build in a Windows VM while I keep working. Use the virtual Xbox controller to play through the first level. Look for missing textures, broken triggers and places where the player can fall through the floor. If you find a bug, try it again and tell me exactly how to reproduce it.
+475 Playtest on the PC you already own
+476 App Sandbox runs on
+477 Windows 11 Home
+478 . Your editor and your VMs share the same GPU, so you can skip buying a second PC or graphics card. You don’t need to upgrade to Windows 11 Pro, install Hyper-V or switch to Linux.
+479 Test your build on a fresh PC
+480 A fresh Windows VM lets you try the same installer your players download. You can catch a missing runtime or a file left out of the build before anyone gets stuck on the first launch.
+481 Catch glitches on different routes
+482 The gate opens when you walk straight toward it. What if you hug the left wall or jump in from the right? Your agent can try each approach from the same save and check that the gate opens exactly once.
+483 After a fix, it can
+484 repeat the same inputs
+485 on the next build to check that every route still works.
+486 Take over anytime
+487 Watch several playtests side by side in
+488 or minimize the dashboard and let them run in the background. If a jump looks off, you can
+489 take control
+490 at that exact spot, try it yourself and hand the game back to your agent.
+491 If Skydive is available in ChatGPT inside your Windows VM, it can work on that desktop while you use yours.
+492 Test online multiplayer on one PC
+493 Two VMs can each run a copy of your game in the same online match. When one player opens the gate, can the other walk through it? You can see both screens at once, even as one player leaves and rejoins.
+494 Test local multiplayer with friends
+495 For local multiplayer, up to four controllers can share one VM. You can test whether a friend can join mid-game, reconnect a controller and pick up the same character.
+496 Ready for your first playtest?
+497 Set up App Sandbox
+498 Connect your AI agent
+499 Automate a playtest
+500 Playtest a game in a GPU-accelerated Windows VM with App Sandbox MCP. Your agent controls the game while you keep using your PC.
+501 App Sandbox virtual machines and their graphics adapters
+502 Codex uses App Sandbox MCP to test a level with a virtual Xbox controller, fix missing textures and a fall through the floor, and verify the new build while the developer works in Godot.
+503 Game development and AI playtesting
+504 Control your VM from the viewer | App Sandbox
+505 / Everyday use
+506 Control your VM from the viewer
+507 Codex
+508 — Orbit Studio
+509 OpenAI Codex
+510 ~/projects/orbit-studio
+511 Build and test my Rust desktop app on
+512 Windows, Ubuntu and macOS
+513 . One VM per OS.
+514 App Sandbox MCP
+515 Launching Orbit Studio
+516 win-qa
+517 ubuntu-qa
+518 mac-qa
+519 Switch between a window and fullscreen, send keyboard shortcuts to the guest and move files between desktops.
+520 Fit the desktop to your screen
+521 Choose where shortcuts go
+522 Move files without networking
+523 Take over from an agent
+524 Open the VM from List. Right-click the viewer’s title bar to open the menu. In Windows and Ubuntu guests, turn on
+525 Match window size
+526 to change resolution as you resize the viewer.
+527 On a Windows host, choose
+528 Borderless fullscreen
+529 . To leave it, move your pointer to the top center and click
+530 Exit fullscreen
+531 Use
+532 Transmit Keyboard Hotkeys
+533 to send shortcuts to the guest. The same menu controls audio and clipboard sharing in Windows and Ubuntu. If you want to use a controller, focus the viewer and press a face button.
+534 File transfer
+535 in the viewer menu. To send a file, select it on your computer and choose a destination folder in the VM. To bring a file back, start in the VM and select a folder on your computer. You can copy entire folders, even with networking and clipboard sharing turned off.
+536 For an automated build pipeline,
+537 start a transfer and check its final status
+538 before launching the build.
+539 to pause agent input. Choose
+540 to resume or
+541 to cancel its input task. To watch more than one guest, open Swarm Manager.
+542 App Sandbox desktop animation
+543 Download App Sandbox for Windows and Mac
+544 App Sandbox v0.1.19 · December 20, 2026
+545 Free and open source. Choose the computer that will run App Sandbox. You’ll choose an operating system for your VM after installation.
+546 Intel or AMD · x64
+547 AppSandbox-0.1.19-win-x64.zip
+548 ZIP · 9.5 MB
+549 Download ZIP
+550 Windows on Arm · Arm64
+551 AppSandbox-0.1.19-win-arm64.zip
+552 ZIP · 40.5 MB
+553 macOS 27+
+554 Apple silicon · Arm64
+555 AppSandbox-0.1.19-mac-arm64.zip
+556 ZIP · 43.8 MB
+557 Release notes on GitHub
+558 Update existing VMs
+559 Which download do I need?
+560 On Windows, open
+561 Settings
+562 , then
+563 System
+564 About
+565 . Under
+566 System type
+567 , look for x64 or ARM. On a Mac, choose
+568 About This Mac
+569 and check for an Apple M-series chip and macOS 27 or later.
+570 Open App Sandbox
+571 Extract the ZIP. On Windows, run
+572 as administrator. On Mac, open
+573 . Select
+574 to start.
+575 Create your first VM
+576 Download the free Windows 11 x64, Windows on Arm or Apple silicon build. Set up your first virtual machine.
+577 Download App Sandbox for Windows 11 on Intel or AMD · x64
+578 Download App Sandbox for Windows 11 on Windows on Arm · Arm64
+579 Download App Sandbox for macOS 27+ on Apple silicon · Arm64
+580 Update App Sandbox and your VMs
+581 / Maintenance
+582 The desktop app runs on your computer. The guest components run inside each virtual machine. Update the parts you need without replacing the guest’s files.
+583 Update the host app
+584 Windows and macOS guests
+585 Ubuntu guests
+586 Save your work and shut down your VMs. Close the old app,
+587 download the new version
+588 for your computer and extract the ZIP. Open the new app. Start the VM you want to update and check its version in List.
+589 Save work in the guest first. The upgrade restarts that VM automatically.
+590 Copy the entire release ZIP for the guest into the VM using
+591 . For Windows running on a Mac, use the
+592 Windows Arm64 ZIP
+593 from the same release.
+594 Extract the ZIP inside the guest. Open
+595 and extract the ZIP inside that folder.
+596 On Windows, run
+597 , approve the prompt and press
+598 Y
+599 . On macOS, open
+600 AppSandbox VM Upgrade
+601 Install and restart
+602 After the restart, check the guest version in List and try the feature you updated.
+603 For the latest display and Unicode input components, create a
+604 new Ubuntu VM
+605 . Keep the old one while you copy your project and verify it in the new desktop.
+606 Virtual machine API, MCP tools and Python SDK | App Sandbox
+607 / Developer documentation
+608 Use the local App Sandbox server to manage VMs, send input and inspect the results. The HTTP API, MCP tools and Python SDK share the same host.
+609 Find a VM
+610 Capture the screen
+611 Start App Sandbox
+612 Connect and discover capabilities
+613 VM identity and status
+614 Create and manage VMs
+615 Templates, snapshots, and branches
+616 File transfers
+617 Viewers and screenshots
+618 Desktop input and user control
+619 SSH and key deployment
+620 Status events
+621 HTTP routes
+622 HTTP status and errors
+623 The regular AppSandbox GUI automatically starts both the API and MCP server.
+624 Open AppSandbox normally to use either service. Headless mode is optional and runs the same services without the management window. Swarm Manager and host monitor discovery require the desktop app.
+625 To run in headless mode, launch the host from an elevated terminal.
+626 Windows: open PowerShell or Windows Terminal with
+627 , then run the command below. The headless host must run with administrator privileges to create and run VMs and serve the local API/MCP endpoints.
+628 PowerShell
+629 Copy
+630 macOS:
+631 sh
+632 Windows 11 build 22000 or newer, the matching x64 or ARM64 AppSandbox build, administrator privileges, and the Virtual Machine Platform feature
+633 macOS 27 or newer on Apple silicon, virtualization support, and elevation through
+634 for a direct headless launch
+635 On macOS, a
+636 launch uses the invoking user's VM registry and restore-image cache. For native macOS VMs, launch from the logged-in user's session with their login keychain unlocked. A separate root security session can prevent macOS installation or startup. Headless mode does not remove this requirement.
+637 VMs run graphical guest desktops; screenshots and desktop automation do not require an open viewer window.
+638 The services listen on
+639 . AppSandbox writes the selected endpoint and a per-run bearer token to
+640 Discovery file
+641 The file contains
+642 . Read it after starting AppSandbox so clients use the current connection details. Treat the token like a password. A connected client can control VMs and access files on the host. Keep
+643 and its contents out of prompts, logs and source control.
+644 Python SDK
+645 Download the Python SDK and four examples (ZIP)
+646 to list, start and stop VMs and stream status events.
+647 next to your script or add
+648 to your Python path. It uses only the Python standard library.
+649 Python
+650 discovers the running host and checks that it responds. An explicit connection is also supported with
+651 Query methods return parsed JSON and raise
+652 for HTTP failures. The exception exposes
+653 . A missing resource raises
+654 , which also inherits from
+655 . Action methods return
+656 ; callers should check the status before using the result.
+657 HTTP
+658 Use the discovery file's
+659 with routes under
+660 . Send
+661 on authenticated requests and
+662 when sending a JSON body.
+663 is available without authentication. Send
+664 for POST or PUT operations that have no options.
+665 returns the operation catalogue, including each operation's name, HTTP method, path, and input schema. Python exposes it through
+666 and can invoke an operation with
+667 For direct HTTP calls, find the entry in
+668 by
+669 . Use its
+670 and prefix its
+671 with
+672 . Substitute path parameters such as
+673 in the URL. Send only the remaining
+674 arguments in the JSON body.
+675 MCP
+676 Open App Sandbox and select
+677 in the toolbar.
+678 GitHub Copilot in VS Code
+679 Other MCP client
+680 . Follow the instructions for your client on this computer.
+681 Start a new session and ask for a read-only check.
+682 Use the App Sandbox vm_list tool to list my VMs and their current states. Make no changes.
+683 For manual setup, choose
+684 Streamable HTTP
+685 . Use
+686 from
+687 as the URL and send
+688 with the current token. The endpoint is
+689 on the API listener. A remote connector cannot reach this computer's loopback address directly.
+690 The token changes each time App Sandbox restarts. Rerun the launch command shown in the app or update the client's header. If the port changed, update the URL too.
+691 Run a test across VMs
+692 Give each worker a different VM. Your AI client manages the workers and chooses which tools they can use. One worker can operate a guest while you use another.
+693 Call
+694 for host capabilities and
+695 for persistent IDs. Use each entry's
+696 as
+697 for template IDs.
+698 Start stopped guests with
+699 . Follow
+700 status events
+701 or check
+702 until each guest is online. Open
+703 if you want to watch.
+704 Transfer the build
+705 and check completion. Use
+706 SSH
+707 for command output and
+708 for the actual desktop. Neither takes control of the guest's input.
+709 For UI tests,
+710 request control
+711 of that VM, then send
+712 actions. Check the result with a fresh screenshot. Finish with
+713 and close any SSH sessions.
+714 MCP tools
+715 to discover the tools and argument schemas on the connected version. Each API operation has a matching MCP tool. The three event tools manage subscriptions within an MCP session.
+716 For example, to read a VM's status, replace the sample ID with an
+717 . HTTP uses
+718 . MCP takes the ID in
+719 alongside any other tool options.
+720 json
+721 Implementing a Streamable HTTP client
+722 POST a JSON-RPC 2.0
+723 request to
+724 with a request ID and no session header. Supported protocol versions are
+725 On subsequent requests, send the returned
+726 header and the negotiated
+727 . Keep sending the bearer token. If you send
+728 , use
+729 with the server's port.
+730 POST
+731 without an ID. Expect HTTP
+732 as POST requests with IDs.
+733 to end the session. If the session returns HTTP
+734 , initialize again and renew any event subscription.
+735 returns
+736 . For HTTP event streaming, use
+737 Tool group
+738 Tools
+739 Discovery
+740 VMs
+741 Templates
+742 Viewer
+743 Files
+744 Screenshots
+745 Desktop input
+746 Snapshots
+747 Events
+748 Check the tool result even on HTTP
+749 A JSON-RPC failure has a top-level
+750 . A failed tool call sets
+751 to
+752 and puts the API error in
+753 . Read its
+754 before deciding whether to retry.
+755 On success, read
+756 . Screenshots put metadata there and the PNG in an image block in
+757 . SSH reads include readable output in text blocks and the original base64 bytes in
+758 Port configuration
+759 The default shared API/MCP port is
+760 . To select a port, edit
+761 in the existing
+762 section of
+763 , next to
+764 , while AppSandbox is closed:
+765 ini
+766 The value must be an integer from
+767 . It is read at startup. If the port is occupied, AppSandbox increments it by one until it finds an available port or reaches
+768 . The selected port stays fixed for that run. The API and MCP URLs are printed in the application log and written to
+769 Platform support
+770 advertises
+771 maps the guest identifiers to display labels. On Mac,
+772 also indicates whether the host offers App Sandbox Metal GPU memory configuration. Check capabilities before choosing an operation or guest type. A tool can be listed on an unsupported host.
+773 Feature
+774 Windows host
+775 macOS host
+776 Guest operating systems
+777 Windows 11, Ubuntu 26.04 LTS
+778 Windows 11, Ubuntu 26.04 LTS, macOS 27
+779 Windows guests
+780 Snapshots and branches
+781 Supported
+782 Unsupported
+783 Screenshots and desktop input
+784 Streaming SSH and SSH-key deployment
+785 Open/close VM viewer
+786 GPU selection by
+787 Host GPU
+788 App Sandbox Metal GPU for Windows and Ubuntu when available
+789 File and folder transfers
+790 Network modes
+791 None,
+792 NAT,
+793 External,
+794 Internal
+795 NAT
+796 The OS identifiers are
+797 , selecting Windows 11, Ubuntu 26.04 LTS, and macOS 27 respectively. No other Linux distribution or Ubuntu version is supported. Use
+798 for display labels.
+799 Windows and Ubuntu guests support
+800 literal Unicode input and virtual gamepads
+801 with compatible guest components. Native macOS guests accept mapped physical keys and text representable by the host keyboard layout.
+802 Windows and Ubuntu guest screenshots require their AppSandbox guest display components. Native macOS screenshots use the VM display. Screenshot capture, SSH, and desktop input can be used with the viewer open or closed.
+803 VM IDs have the form
+804 ; template IDs have the form
+805 . VM and template operations use their respective resource types.
+806 returns VMs, and
+807 returns completed templates. A template build is queried using its template ID.
+808 Python VM methods accept a name or an explicit
+809 keyword. Template methods accept a name or
+810 . MCP operations use explicit
+811 arguments. For example:
+812 Names are case-insensitive, and ambiguous name lookups are rejected. Use IDs when retaining a resource identity across calls.
+813 returns a
+814 array. Pass a VM's
+815 array of completed templates. To track a build in progress, pass the
+816 Both hosts include these fields in each VM status object:
+817 text
+818 Windows also returns
+819 . macOS adds
+820 . If the guest has not reported an agent version,
+821 is
+822 Both hosts use the first matching condition to derive
+823 State
+824 Meaning
+825 Preparing the guest disk or installation
+826 VM start is in progress
+827 Powered off
+828 Running VM has a shutdown request in progress
+829 Powered on, with installation incomplete
+830 Installed guest is running and waiting for its agent
+831 Installation complete and guest agent online
+832 The guest agent is the service installed inside the VM. Its version is reported as
+833 . Your AI client runs separately.
+834 to check whether the VM is powered on and
+835 for guest agent availability.
+836 report provisioning progress.
+837 reports viewer presence. Desktop input ownership is reported separately by
+838 provisions and automatically starts a VM asynchronously. A
+839 response accepts the request; use status polling or events to follow its progress. Installation time depends on the guest OS and host resources.
+840 This example creates a Windows guest on a Windows host. Use an installer image matching the guest architecture. Windows and Ubuntu guests on macOS require ARM64 images.
+841 For a native macOS VM, omit
+842 . AppSandbox automatically downloads the macOS restore image from Apple and reuses its cache on subsequent installations. Select a ready macOS template with
+843 to clone it instead.
+844 Creation settings
+845 Use these JSON fields with
+846 ) or
+847 ). Paths refer to the host running App Sandbox. Supply
+848 even though the discovery schema only marks
+849 as required.
+850 For a new Windows or Ubuntu VM, choose graphics by host:
+851 — Set
+852 for the default GPU or pass a
+853 . Omitting both selects
+854 (no GPU sharing).
+855 — Omit both fields to use Metal for guest types listed in the GPU's
+856 array. To select Metal explicitly, pass
+857 . Setting only
+858 skips automatic Metal selection.
+859 Key
+860 Required guest hostname. Letters, digits, and hyphens; not all digits; no leading/trailing hyphen. Windows names are at most 15 characters; Ubuntu/macOS names at most 63. Ubuntu names must be lowercase. Names must be unique across VMs and templates.
+861 Required. Choose a value from
+862 , or
+863 when creating a template. Use
+864 as advertised by the host.
+865 Host path to a Windows or Ubuntu 26.04 LTS installer ISO, required when creating from an image. Omit for
+866 to automatically download and cache the macOS restore image. Omit when using a template.
+867 Select one ready template matching the guest OS.
+868 uses the
+869 identity. Specify only one selector.
+870 Parent directory for the VM's storage; omitted or empty uses the host's
+871 At least 4096 MB and an even integer. Omitted or zero uses half the host's RAM, with a 4096 MB floor and a 12288 MB cap. The cap applies only to the automatic default; explicit allocations can be larger.
+872 Ubuntu 26.04 LTS: at least 40 GB, default 40 GB. Windows/macOS: at least 64 GB, default 64 GB. Omitted or zero selects the default. Template clones default to the larger of the guest minimum and the template's disk capacity, and cannot be smaller than their template.
+873 At least 1. Omitted or zero uses 4.
+874 Default GPU mode. Acceleration depends on the host and guest platform.
+875 Select an ID from
+876 . On Mac, use
+877 when listed for a Windows or Ubuntu VM. Omit it for template builds and macOS guests.
+878 App Sandbox Metal GPU memory budget in MiB. The minimum and default are 2048. Zero selects the default. Available memory also depends on VM RAM and other running VMs.
+879 Defaults to
+880 NAT. Supported values are listed in
+881 For External mode on Windows hosts, use a host adapter name or the
+882 value of an existing switch from
+883 Required guest account name. Ubuntu: at most 32 characters, starts with
+884 . Windows: at most 20 characters, subject to Windows account-name rules; for a VM, the account name must differ from its VM name. Native macOS: at most 63 UTF-8 bytes, no spaces or reserved names.
+885 Required, nonempty guest account password. Ubuntu: at least 6 characters and at most 255 UTF-8 bytes. Windows: at most 127 UTF-16 code units. Native macOS: at least 4 characters and at most 127 UTF-8 bytes.
+886 Windows 11 guests only. Disable Secure Boot and enable Windows test-signing.
+887 Provision SSH and forward a loopback port.
+888 Deploy the AppSandbox public key for passwordless SSH; requires
+889 Create a template through the VM creation route.
+890 provides a dedicated template creation method. Templates cannot be created from another template.
+891 Requests use JSON integers, booleans, and strings of the declared types. Unknown fields, duplicate JSON keys, malformed JSON, invalid Unicode, NUL characters, and oversized bodies are rejected. The JSON request-body limit is 65,535 bytes. The SDK sends RAM values as supplied; use an even number of megabytes.
+892 Python methods
+893 VM-specific methods below also accept
+894 in place of
+895 Method
+896 Result or effect
+897 Host capacity, VM resource totals,
+898 VM status objects
+899 Resolve a name to its persistent VM ID
+900 One VM status object
+901 ; create and auto-start a VM
+902 ; edit a stopped VM
+903 ; start from the current disk or a supported snapshot/branch
+904 ; request graceful shutdown
+905 ; force power-off
+906 ; delete a VM and its storage
+907 Poll until
+908 matches a string or set of states; raise
+909 on expiry
+910 Wait for
+911 ; stop AppSandbox; active VMs prevent shutdown unless forced
+912 . GPU entries contain
+913 . Windows also reports
+914 . On Mac, the Metal entry includes
+915 . When creating a VM, omit both
+916 to use Metal for guest types listed in
+917 . Windows template builds on Mac use software graphics. Choose Metal when deploying the VM from the template. Check
+918 in the running VM's status to verify activation.
+919 accepts
+920 , and platform-specific
+921 to permanently grow the disk on a VM with a compatible guest agent and no snapshots or branches. The system volume expands on the next boot. The VM must be stopped and its configuration unlocked. Names are fixed at creation. Query failures raise exceptions; action failures are returned in the
+922 result.
+923 Python method
+924 Completed templates with
+925 Template status, including a build in progress
+926 ; create a template using creation settings
+927 ; delete a template or cancel its build where supported
+928 Snapshot list, including branch information
+929 Snapshots,
+930 ; take a snapshot while stopped
+931 ; rename a snapshot or a selected branch
+932 ; delete a snapshot
+933 ; delete a branch
+934 Templates support Windows guests on both hosts and macOS guests on macOS hosts. Snapshots and branches require a Windows host. Template deletion can be refused while a VM or active copy depends on it.
+935 On macOS hosts, deletion is refused while the disk installer or template-copy phase is active. Wait for that phase to finish before deleting the resource.
+936 Create a branch by starting from a snapshot with a branch name:
+937 For
+938 or HTTP
+939 with either
+940 to create a branch or
+941 to select one. Omit all three to boot the current disk. Use
+942 for the base disk. The snapshot tools use
+943 for the path index.
+944 takes
+945 and an optional
+946 for branches of the base disk. The base disk itself is not a deletable snapshot; its branches can be renamed or deleted. Snapshot and branch indices must be integers within the operation's supported range.
+947 Swarm Manager shows every running VM, including those started with
+948 . Opening it brings standalone viewers into one workspace. Closing it returns to List and leaves the guests running. The workspace requires the desktop app on Windows or macOS. A headless host returns
+949 for these tools.
+950 MCP tool
+951 Arguments and result
+952 Read
+953 . Each entry has
+954 , desktop bounds (
+955 ) and
+956 . Coordinates increase right and down from the primary display.
+957 Open a regular window or leave fullscreen.
+958 Pass
+959 . Omit
+960 or use
+961 to show every VM. Pass a running VM ID to enlarge it.
+962 , layout and ordered
+963 . In List this returns
+964 Change one or more settings in an active workspace.
+965 Return to List without stopping VMs.
+966 For example, ask your agent to put Swarm Manager fullscreen on the monitor to the right, give the Windows VM 60% of the width and stack the others beside it. The agent can match the monitor by position, call
+967 with its ID, then call
+968 with the Windows VM first. Replace the example ID with the actual running VM's ID.
+969 . The last four place the first VM on that side. Set
+970 from 30 to 75 in steps of 5.
+971 accepts up to 32 unique running VM IDs. Omitted VMs follow. Use
+972 for library order.
+973 selects one VM or
+974 restores defaults before applying other settings.
+975 Changes are asynchronous. After acceptance, check
+976 for the requested state and
+977 for fullscreen placement. If you receive a conflict during a transition, check the state before retrying. Pane bounds (
+978 ) are in the host window. For guest input, use pixels from that VM's screenshot.
+979 Python uses the same operation names and argument keys as MCP.
+980 Check
+981 in
+982 before copying. Use these tools to copy builds into a guest or collect test artifacts without guest networking, SSH or clipboard sharing. They require a compatible guest agent. File contents travel directly between the host and guest.
+983 Arguments in addition to
+984 Set
+985 for the home directory. Pass
+986 for the next page. The maximum
+987 is 512.
+988 to the exact paths including the destination name.
+989 Use the same direction and two directory paths. Pass
+990 with up to 128 immediate children, each with a
+991 List recent transfers for the VM.
+992 Pass the returned
+993 . Batch results have a separate ID for each entry in
+994 , then check status until the job ends.
+995 . Stop paging when
+996 is null.
+997 A successful start or batch request returns HTTP
+998 . A single copy returns a job with a
+999 . A batch returns a
+1000 array with one job per item. Each VM runs one copy at a time.
+1001 Poll
+1002 with the same
+1003 and each
+1004 . States
+1005 are still pending. Progress includes
+1006 (null until known),
+1007 Only
+1008 means the copy succeeded. On
+1009 , inspect the job's
+1010 even if the status request returned HTTP
+1011 Existing destinations are never overwritten. For
+1012 , ask whether to omit links or cancel. Retry with
+1013 only if the user chooses to omit them.
+1014 The Python methods have the same names. Use
+1015 for their keyword arguments.
+1016 Read viewer and guest display settings without opening a viewer
+1017 Set one or more supported options
+1018 Request Ctrl+Alt+Del in a supported Windows guest
+1019 Whether the display is ready to open
+1020 ; open or focus the local viewer
+1021 ; close the local viewer
+1022 ; capture a native-resolution PNG
+1023 All methods accept
+1024 . The viewer is a window on the host showing the VM's graphical desktop. The guest desktop continues running when that window is closed. Opening the window requires a ready guest display and a host session that can show windows. If AppSandbox itself runs in a non-interactive session,
+1025 in Python or
+1026 to skip the standalone viewer. Closing a viewer leaves the VM and its input task running. In Swarm Manager,
+1027 brings the VM into view and
+1028 leaves the pane open. Use
+1029 to leave the workspace.
+1030 before sending changes and again to confirm them.
+1031 can return
+1032 while the pane opens. Check
+1033 before configuring fullscreen.
+1034 describe viewer presence and display readiness. To change
+1035 on an open standalone viewer, call
+1036 for Swarm Manager.
+1037 are null until a guest reports support. Set only options reported as booleans. Send HDR and the saved extra-display setting in separate requests. HDR control is available on supported Windows and Ubuntu guests.
+1038 only when
+1039 is true. Verify the Windows security screen with a screenshot after the request is accepted.
+1040 Screenshots work with the viewer open or closed and do not claim desktop input. HTTP and MCP accept
+1041 from 1 through 10000 (default 5000). The HTTP response is a JSON object with two fields:
+1042 is base64-encoded PNG data. MCP presents the PNG as image content and the metadata as structured content. The API returns images in memory; a client can save one explicitly:
+1043 through
+1044 . Display changes can temporarily prevent capture; callers may retry a failed screenshot.
+1045 Each VM has its own human/agent input session. Assign one worker per VM. Only one side can send desktop input at a time. The agent supplies its
+1046 , model
+1047 , and task
+1048 when requesting control. Use
+1049 when vendor or model information is unavailable. Identity, vendor, and model are limited to 80 characters each; purpose is limited to 300. Each must be nonempty.
+1050 Current ownership, task state, agent details, cursor, and viewer presence
+1051 ; begin desktop work
+1052 ; wait for control or task completion without forcing takeover
+1053 ; send a batch of actions
+1054 ; finish work or acknowledge cancellation, release input, and hide its overlay
+1055 . Check
+1056 before sending input. While an agent works, the viewer displays its identity, vendor, model, purpose, and cursor. The viewer's mouse controls let the user:
+1057 Take control:
+1058 pause agent input and use the guest directly.
+1059 Return control:
+1060 resume the unfinished agent task.
+1061 Stop agent:
+1062 cancel the task.
+1063 On
+1064 , stop sending input and wait with
+1065 ; the user must choose Return control. The HTTP and MCP field is
+1066 (1–60000, default 30000). A wait can expire without returning control, so inspect the flags. On
+1067 , acknowledge with
+1068 and end the task. Start another task only on a new user instruction. Call
+1069 when work finishes or is abandoned.
+1070 Input status includes
+1071 . Active task details include
+1072 is null when unknown; otherwise it contains
+1073 Input actions
+1074 Each request contains
+1075 , a nonempty array of at most 128 actions. Send coordinates in the native screenshot's pixel space, supplying its
+1076 with each move or click. Buttons are
+1077 left,
+1078 right, and
+1079 middle. Keys use PC set-1 scan codes;
+1080 defaults to true and
+1081 defaults to false.
+1082 Action
+1083 Fields
+1084 , optional
+1085 ; sends a press and release
+1086 ; sends a button press or release at the current position
+1087 , from
+1088 ; types physical keys using the host keyboard layout
+1089 containing literal characters for Windows or Ubuntu
+1090 Full controller state for a slot on Windows or Ubuntu
+1091 for shortcuts and
+1092 to type through the host keyboard layout. Use
+1093 for literal text such as
+1094 regardless of layout. Focus a text field first. Ubuntu requires a compatible GNOME session after login. Older Windows guest components can ignore Unicode even when dispatch succeeds. Verify the resulting text. Native macOS guests accept mapped keys and layout-representable
+1095 only.
+1096 For example, after acquiring control and focusing the input field, pass this action in the
+1097 tool's
+1098 array.
+1099 Coordinates must fall within the supplied dimensions, which support widths from
+1100 and heights from
+1101 . A batch supports at most 4096 text characters across its
+1102 actions.
+1103 For example, after acquiring control, this batch presses and releases Enter:
+1104 Successful input returns
+1105 . The acknowledgement is
+1106 for the guest input-helper path or
+1107 for native macOS. It reports input dispatch, not completion of the guest application's response; inspect a screenshot or the guest's output to verify the result.
+1108 Virtual gamepads
+1109 On supported Windows and Ubuntu guests, each
+1110 action replaces the entire state of one slot. Omitted buttons and axes return to neutral. A slot defaults to 0 and accepts 0–3. Set
+1111 to false with no active inputs to unplug it.
+1112 Values
+1113 Unique entries from
+1114 Stick axes from −32768 to 32767. Positive Y is up.
+1115 Triggers from 0 to 1023
+1116 To test a controller prompt, send
+1117 . Acknowledgement can precede device startup. Check
+1118 . Once active, send a state with
+1119 , then a neutral state to release it. Use
+1120 on the slot to inspect rumble feedback.
+1121 Create VMs with
+1122 to provision SSH and deploy the AppSandbox public key. Key deployment requires SSH to be enabled. The keypair is stored under
+1123 next to the discovery file;
+1124 returns the private key path.
+1125 . SSH state values are
+1126 inactive,
+1127 installing,
+1128 ready,
+1129 failed, and
+1130 ready with the key deployed. The loopback-forwarded connection does not require guest networking.
+1131 A regular SSH client can use these details:
+1132 Streaming SSH sessions
+1133 MCP, HTTP, and Python can open host-owned SSH sessions with independent stdin, stdout, and stderr. Sessions do not claim desktop input or activate its overlay. The host needs its system OpenSSH client and the AppSandbox key deployed in the guest. Close each session when finished.
+1134 Pass the
+1135 for subsequent calls with the same
+1136 . For HTTP, put both IDs in the URL. To set a read timeout, POST to the session's
+1137 route with
+1138 (default 1000). If
+1139 , drain finished sessions or close unused ones before opening another.
+1140 Result
+1141 with IDs,
+1142 with IDs and
+1143 accepts waits from
+1144 milliseconds. Empty output with
+1145 means the command is still working. Read until
+1146 is false and both streams are empty. The host reclaims drained sessions. Use
+1147 for cleanup even if you exit early.
+1148 For interactive programs such as PowerShell, pass
+1149 in Python). Send a carriage return (
+1150 ) for Enter. Terminal mode can echo input, include escape sequences and merge stdout and stderr. Exit the shell before closing. For a command that needs no input, leave
+1151 off and close stdin immediately after opening the session.
+1152 accepts Python
+1153 as UTF-8 text or
+1154 as binary stdin. HTTP/MCP use either
+1155 , never both.
+1156 closes stdin after queued data is written. An empty write alone sends no data; use
+1157 to signal EOF without additional input:
+1158 Writes are queued asynchronously; inspect
+1159 in read results for stdin delivery failures. Keep requests within the JSON body limit and split large input into chunks. The host supports up to 16 SSH sessions, with bounded input queues and up to 65,536 output bytes per stream in each read.
+1160 This example runs
+1161 on a running VM and reads its output:
+1162 HTTP exposes Server-Sent Events at
+1163 . Python's
+1164 yields parsed dictionaries and blocks while waiting; iterate it in a background thread when the rest of the client must continue working.
+1165 Event names include
+1166 . State and progress events carry the VM or template ID.
+1167 signals that lists should be refreshed;
+1168 carries a message. For example:
+1169 For MCP, keep the same session throughout:
+1170 before starting work. The subscription starts at the current event cursor. Read current status for an initial snapshot.
+1171 (0–30000, default 1000) and
+1172 (1–64, default 64). Use
+1173 to poll without waiting. Only one read can be pending per session.
+1174 Process
+1175 and check
+1176 . The response also reports
+1177 . Call
+1178 when finished.
+1179 Events have no replay guarantee. Refresh current VM or template status after reconnecting, dropped events, or stream end. Use
+1180 for lifecycle control and
+1181 for desktop input ownership.
+1182 Paths below are relative to
+1183 . VM subroutes also accept
+1184 . Template resources accept
+1185 Path
+1186 Operation
+1187 GET
+1188 Version/capabilities, host capacity, operation catalogue
+1189 List host monitors and fullscreen placement
+1190 Open windowed Swarm Manager
+1191 GET, POST, PUT, DELETE
+1192 Read Swarm Manager state, open fullscreen, configure or close
+1193 List VMs
+1194 Create VM
+1195 GET, PUT
+1196 VM status or edit
+1197 Start; optional snapshot/branch and
+1198 settings
+1199 Graceful shutdown
+1200 Force-stop
+1201 Delete VM
+1202 GET, POST
+1203 List completed templates or create one
+1204 GET, DELETE
+1205 Read/delete a template, or cancel a build where supported
+1206 Read viewer status, open/focus, configure, or close
+1207 Browse the host or guest
+1208 List transfers or queue a file or directory copy
+1209 Queue multiple files and directories
+1210 Check progress or request cancellation
+1211 JSON with metadata and a base64 PNG, optional
+1212 Input status or an
+1213 batch
+1214 POST, DELETE
+1215 Request control or finish work
+1216 Wait for control; optional
+1217 SSH connection details
+1218 Open SSH session with optional
+1219 Read stdout/stderr and exit state; optional
+1220 GET, POST, DELETE
+1221 Read, write stdin, or close session
+1222 List or take snapshots
+1223 PUT, DELETE
+1224 Rename or delete snapshot
+1225 DELETE
+1226 Delete a branch
+1227 SSE event stream
+1228 Stop AppSandbox; optional
+1229 means the host accepted a request. Check the resulting state before depending on it. MCP returns the operation's data in
+1230 Accepted operation
+1231 Response
+1232 How to confirm
+1233 VM creation, start, shutdown, stop or deletion
+1234 Template creation or deletion
+1235 Same fields with a template ID
+1236 Snapshot or branch changes on Windows
+1237 Same fields with the VM ID
+1238 Swarm Manager changes
+1239 File transfer start or batch
+1240 One job or a
+1241 array
+1242 for each job
+1243 Display configuration or pending viewer open
+1244 Ctrl+Alt+Del
+1245 Successful status queries, VM edits, screenshots, input and SSH calls use HTTP
+1246 . A successful
+1247 Errors use this shape:
+1248 Status
+1249 Successful query or synchronous operation
+1250 Request accepted for processing
+1251 Invalid arguments, JSON, field types, indices, or request size
+1252 Missing or invalid bearer token
+1253 Guest permission denied (
+1254 ), file access denied (
+1255 ) or invalid MCP origin (
+1256 Resource, route, or session not found
+1257 Unsupported HTTP method for the route
+1258 Conflict or unavailable operation. Examples include
+1259 . Unsupported display settings and Ctrl+Alt+Del can return
+1260 Agent work cancelled by the user (
+1261 Operation failed (
+1262 , or an operation-specific code)
+1263 Unsupported host/guest feature, key, or layout text (
+1264 Service busy or unavailable
+1265 Operation timed out (
+1266 Control local virtual machines with App Sandbox MCP, Python or HTTP. Send mouse and keyboard input, transfer files and capture screenshots.
+1267 Virtual machine API, MCP tools and Python SDK
+1268 API, MCP tools and Python SDK
+1269 Automate cross-platform app testing | App Sandbox
+1270 / Developers
+1271 Test one app on three desktops at once
+1272 Tell your agents what to test. Each one runs your app in its own virtual machine, and you can watch every run live in Swarm Manager. Test Windows, Ubuntu and macOS builds on one Apple silicon Mac, or Windows and Ubuntu builds on one PC.
+1273 Your local software factory
+1274 Let your agents verify your work
+1275 Run tests with AI agents
+1276 Automate builds over SSH
+1277 Script desktop input
+1278 Verify a fix
+1279 Build a local software factory
+1280 Turn a bug report into a test your agents can repeat on every build. Connect your test harness to App Sandbox through the Python SDK or HTTP API. After each commit, your harness can start a GPU-accelerated VM for each platform, deploy the build and collect the results. Ask your agents to replay the steps and flag the first one that fails.
+1281 Create a VM for each platform
+1282 . Choose the GPU, leave room for all the VMs you plan to run together and enable SSH with a key.
+1283 Build the same commit in each guest, or copy in the matching installer for each OS and CPU architecture. Give each VM a copy of the same test project.
+1284 Pick a workflow your customers rely on. For a 3D editor, change the material, subdivide the mesh and rotate the camera. Check that the color changes, the face count increases and the view responds to the drag.
+1285 Ask your agents to check your latest changes across operating systems. Each agent tests in its own VM, and
+1286 lets you watch every desktop live so you can see bugs happen in real time.
+1287 Keep the dashboard in a window or give it a dedicated screen. When you spot a bug, take control of that VM and try the same steps yourself while the other agents keep testing.
+1288 See how to monitor multiple agents
+1289 Run the same test with an AI agent swarm
+1290 in App Sandbox and
+1291 connect your AI client
+1292 . For agent swarming across platforms, give each agent the same test and a different VM. One can check the Windows installer while the others try the Ubuntu and macOS builds. Each agent controls its own mouse and keyboard through MCP.
+1293 QA prompt
+1294 Automate builds and tests over SSH
+1295 Use the
+1296 local HTTP API
+1297 or the
+1298 from your own test runner. Start App Sandbox on the host, list your VMs and save each persistent VM ID alongside its build target.
+1299 Start the guests.
+1300 Start each stopped VM and wait for guest services to be ready. Check
+1301 SSH status and key deployment
+1302 before running commands.
+1303 Send the build.
+1304 file transfers
+1305 to copy a build or source tree into each guest. Wait for the transfer to finish before opening it.
+1306 Run the test suite.
+1307 With
+1308 enabled in the VM setup, your script can open an
+1309 SSH session
+1310 , stream build output and read the exit code without typing into the desktop. For a Rust project, run
+1311 in the project directory.
+1312 Collect results.
+1313 Copy logs and test reports back into a folder for each OS and commit. Report failures separately so a crash on one platform doesn’t hide results from another.
+1314 Script mouse and keyboard input
+1315 Test the parts of your app that a command-line test misses. Click a field, type a project name, send a shortcut or drag a handle. App Sandbox directs
+1316 input actions
+1317 to the VM you select, leaving your own keyboard and mouse free.
+1318 Type into a VM with Python
+1319 Save
+1320 asb.py
+1321 beside your script on the host. Focus an empty text field in a running test VM. Run this example, then enter the VM ID from the list. Check that the field reads
+1322 Orbit QA
+1323 Verify a fix on two builds
+1324 Keep the released version in one VM and install the fix in a second VM with the same OS and settings. Reproduce the bug on the original release, then repeat those steps on the new build. If the bug was a crash on export, open the exported file and check its contents before marking the fix as passed.
+1325 Developer resources
+1326 Python SDK and examples (ZIP)
+1327 Templates and snapshots
+1328 Test your app in Windows, Ubuntu and macOS VMs on one Mac, or Windows and Ubuntu on a PC. Automate QA with MCP, Python or the HTTP API.
+1329 Three agents testing the same desktop app in Windows, Ubuntu and macOS VMs
+1330 Automate cross-platform app testing
+1331 App Sandbox license
+1332 / Project
+1333 App Sandbox is free and open source. The MIT license covers the project’s own source code. Bundled components retain their original licenses.
+1334 MIT License
+1335 Website fonts
+1336 Copyright (c) 2026 James Stringer
+1337 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+1338 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+1339 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+1340 For the original notices and corresponding source locations, open
+1341 in the
+1342 App Sandbox repository
+1343 asb-dxgkrnl — Linux guest GPU driver
+1344 License:
+1345 GNU General Public License, version 2 (
+1346 ). A verbatim copy of the license text is provided at
+1347 Copyright:
+1348 Copyright (c) Microsoft Corporation.
+1349 Source:
+1350 asb-dxgkrnl, 2026-12-12, based on Microsoft's WSL2 kernel. The user-space interface header
+1351 carries the Linux syscall exception. Linux guest provisioning downloads the source version selected by
+1352 and builds it in the guest. Source files carry their own GPL-2.0 notices; this driver is not relicensed under AppSandbox's MIT License.
+1353 tools/iso-patch/engine/xz/ — XZ Embedded decoder
+1354 BSD Zero Clause License (
+1355 Lasse Collin and the XZ Embedded contributors.
+1356 An embedded XZ/LZMA decompressor. Every file carries its own
+1357 header. 0BSD is a public-domain-equivalent, MIT-compatible permissive license.
+1358 vendor/mesa-d3d12/ — AppSandbox Mesa D3D12 build
+1359 MIT License (the Mesa project's overall license; some bundled components are under other compatible permissive licenses, e.g. the SGI Free Software License B). The headline MIT license text is shipped at
+1360 ; the full per-component listing is at https://docs.mesa3d.org/license.html.
+1361 Mesa contributors include Brian Paul, Microsoft Corporation, Advanced Micro Devices, Inc., VMware, Inc., Thomas Balling Sørensen, Orasanu Lucian, Younes Manton and Felix Kuehling. See the individual source files and the Mesa license directory.
+1362 asb-mesa, 2026-12-14, based on Mesa 26.2.6 with AppSandbox D3D12 display integration. The source revision and archive checksum are recorded in
+1363 . The prebuilt archive is cached under
+1364 or downloaded from the release selected by
+1365 . LLVM is an external guest package dependency, not bundled in that archive. The Windows OpenGL and Vulkan build uses the same tag. Its source pin is in the Windows Mesa manifest. The Ubuntu ARM64 manifest identifies the separate ARM64 archive.
+1366 The Windows graphics package also includes zlib 1.3.1 by Jean-loup Gailly and Mark Adler under the zlib license and Microsoft's Windows SDK DXIL validator (
+1367 Direct3D guest drivers and shader tools
+1368 The Ubuntu ARM64 driver for Mac hosts comes from asb-d3d12-ubuntu-umd. The driver manifest identifies the AppSandbox sources and binary hashes. Its
+1369 incorporates Microsoft libdxg with AppSandbox changes. Copyright (c) Microsoft Corporation. The MIT license is embedded in the library.
+1370 The Windows ARM64 package includes x64 and ARM64 compiler DLLs from Microsoft.Direct3D.DXC 1.10.2605.37-preview. The Ubuntu ARM64 package includes
+1371 built from DirectX Shader Compiler. See the LLVM release license and component terms and additional notices. The DXBC converter declaration comes from the same project.
+1372 The Windows and Ubuntu ARM64 drivers compile the DirectStorage GDeflate shaders. Copyright (c) 2020, 2021, 2022 NVIDIA CORPORATION & AFFILIATES. Copyright (c) Microsoft Corporation. All rights reserved. Apache License 2.0.
+1373 Ubuntu provisioning downloads Microsoft Direct3D Linux and, on Windows hosts, Microsoft DXCore Linux from Microsoft's WSL package feed. The download code records the package versions. These Microsoft binaries have separate terms from the open-source drivers above.
+1374 Metal GPU support on Mac hosts
+1375 Microsoft DirectX-Headers. Copyright (c) Microsoft Corporation. MIT license.
+1376 xxHash 0.8.1. Copyright (c) 2012-2020 Yann Collet. BSD 2-Clause.
+1377 Apple Metal Shader Converter. The dynamic library is distributed under Apple's license. The converter and runtime headers use Apache License 2.0. The Mac app includes Apple's license, both header licenses and acknowledgments in
+1378 tools/vdd/ThirdParty/wdf/ — Microsoft Windows Driver Framework (WDF)
+1379 Microsoft Software License Terms for the Windows Driver Kit (redistributable SDK headers). See https://learn.microsoft.com/en-us/legal/windows-sdk/.
+1380 vendor/webview2/ — Microsoft Edge WebView2 SDK
+1381 Microsoft Software License Terms — Microsoft Edge WebView2 SDK (redistributable). See https://learn.microsoft.com/en-us/microsoft-edge/webview2/.
+1382 vendor/devcon/devcon.exe — Microsoft DevCon utility
+1383 Microsoft Software License Terms for the Windows Driver Kit (WDK).
+1384 vendor/qemu-ivshmem/ — QEMU + its runtime dependencies (bundled macOS VMM)
+1385 QEMU — GNU General Public License, version 2 (
+1386 ); GLib and gettext/libintl — GNU Lesser General Public License, version 2.1 (
+1387 ); PCRE2 — BSD-3-Clause WITH PCRE2-exception, with separate BSD terms for JIT support. EDK2/TianoCore guest UEFI firmware — BSD-2-Clause-Patent (
+1388 the QEMU, GLib, GNU gettext, PCRE2 (University of Cambridge, Philip Hazel, Zoltan Herczeg and other contributors), and TianoCore/EDK2 contributors.
+1389 asb-qemu, 2026-12-15. The exact revision and runtime dependency versions are recorded in
+1390 The macOS host runs Windows and Ubuntu guests on a vendored, patched build of
+1391 QEMU 11.1.3
+1392 (ivshmem-plain on HVF) together with its GLib / gettext / PCRE2 runtime and the EDK2 UEFI firmware, embedded under
+1393 . QEMU runs as a separate process (aggregated with, not linked into, the app). Its bundled
+1394 networking helper incorporates
+1395 (GPL-2.0-or-later), runs as a separate process, and is built from the same QEMU revision. QEMU dynamically links GLib, which uses GNU gettext's libintl. The Mac app includes the component notices and written source offer as
+1396 . The script
+1397 retrieves the source tarballs.
+1398 vendor/virtio-win/ — NetKVM and VirtIO SCSI guest drivers
+1399 BSD 3-Clause (
+1400 ). License text:
+1401 Copyright (c) Red Hat, Inc. and the virtio-win contributors.
+1402 is the unmodified, WHQL-signed ARM64 NetKVM virtio-net guest driver, JIT-staged into a Mac-hosted Windows guest for NAT networking. Redistributed unmodified; the license text is staged alongside the driver in the guest.
+1403 contains the unmodified, Microsoft-signed ARM64 VirtIO SCSI guest driver from Fedora's
+1404 release. It is JIT-staged into Mac-hosted Windows guests configured for VirtIO SCSI storage. The archive includes the upstream license text and a
+1405 provenance record; the license text is staged alongside the driver in the guest.
+1406 AppSandbox's own Linux kernel module (not third-party)
+1407 AppSandbox's own
+1408 code, intentionally dual-licensed under
+1409 MIT OR GPL-2.0
+1410 ) and declaring
+1411 . The dual license lets the module resolve GPL-only kernel symbols (
+1412 DRM/KMS helpers) when it is built into or loaded by the Linux kernel, while keeping the source available under MIT for everyone else. It is listed here only for clarity — it is covered by AppSandbox's own copyright, not a third party's.
+1413 Orbit Studio
+1414 The interactive 3D example uses Suzanne geometry from Blender under GPL-2.0-or-later.
+1415 Attribution
+1416 License
+1417 Source
+1418 Inter is distributed under the
+1419 SIL Open Font License
+1420 App Sandbox guides
+1421 Documentation
+1422 From your first desktop to automated tests across several VMs.
+1423 Search guides
+1424 Create a GPU-accelerated VM
+1425 Choose an installer, size the VM, select a GPU and set up SSH keys.
+1426 Set up Codex CLI, Claude Code or another MCP client and check that it can see your VMs.
+1427 Run one or more local GPU virtual machines on Windows 11 or an Apple silicon Mac. Each guest gets its own desktop, applications and files.
+1428 GPU sharing on Windows 11 Home
+1429 Run Windows and Ubuntu VMs on your existing GPU. Keep Windows 11 Home without installing Hyper-V or buying a second graphics card.
+1430 Run virtual machines on a Mac
+1431 Give Codex or Claude Code a separate desktop on Apple silicon. Run Windows, Ubuntu or macOS while you keep working in your Mac apps.
+1432 Run Ubuntu 26.04 LTS Desktop as a guest on Windows 11 or an Apple silicon Mac. Use it to test a Linux build while your host desktop stays available.
+1433 Everyday use
+1434 Switch between a window and fullscreen, send keyboard shortcuts to the guest and take control from an agent.
+1435 Move files between your computer and a VM
+1436 Copy files and folders in either direction from the viewer, even with networking off.
+1437 Update your VMs
+1438 Development and testing
+1439 Build a local software factory. Run cross-platform QA on Windows, Ubuntu and macOS, then automate it with agents or scripts.
+1440 Run AI agents in the background
+1441 Watch each agent work in its own VM with Swarm Manager. Keep the dashboard in a window or on a second monitor.
+1442 Run automated playtests in a GPU-accelerated Windows VM. Give your AI agent a virtual Xbox controller and keep working in your editor.
+1443 Look up HTTP routes, MCP tools and Python SDK methods for VM management, SSH, file transfers and desktop input.
+1444 Find guides for setting up virtual machines, running 3D apps, testing games and connecting AI agents on Windows and Mac.
+1445 Try Windows, gamepad or MCP
+1446 / Computer use
+1447 Use the Model Context Protocol (MCP) to give your assistant access to your VMs. Run App Sandbox and your AI client on the same computer.
+1448 Choose your client
+1449 Copilot in VS Code
+1450 Need a VM first?
+1451 Create a virtual machine
+1452 Install Codex CLI and sign in. Open
+1453 Terminal
+1454 on the computer running App Sandbox. In the App Sandbox toolbar, check that
+1455 is visible.
+1456 Register App Sandbox
+1457 Run this once for your Codex account. The command reads the server URL from App Sandbox on your computer.
+1458 Launch Codex
+1459 Run this in
+1460 to start Codex with the current token. Repeat this step when you restart App Sandbox.
+1461 Check the connection
+1462 In Codex, type
+1463 . Look for
+1464 in the connected servers, then try the prompt below.
+1465 Install Claude Code and sign in. Open
+1466 Run this once in your project folder. Keep the single quotes so Claude Code reads the token when it starts. The command reads the server URL from App Sandbox on your computer.
+1467 Launch Claude Code
+1468 to start Claude Code with the current token. Repeat this step when you restart App Sandbox.
+1469 In Claude Code, type
+1470 in the App Sandbox toolbar. Choose
+1471 and copy the local server URL.
+1472 Add a server
+1473 In ChatGPT desktop, open
+1474 MCP servers
+1475 Add server
+1476 , name it
+1477 and paste the URL.
+1478 Add the authorization header
+1479 Open the connection file listed in
+1480 . Keep its contents private.
+1481 as the header name. Enter
+1482 , a space and the current
+1483 value without quotes. Update the header each time App Sandbox restarts.
+1484 Restart ChatGPT
+1485 Save and select
+1486 Restart
+1487 . Type
+1488 in the composer to check the connection. If custom headers are unavailable, use the
+1489 Codex CLI instructions
+1490 in App Sandbox and choose
+1491 . Use the configuration and launch command shown there.
+1492 Add the server to your Copilot configuration
+1493 In VS Code, open or create
+1494 . If you set
+1495 , use that folder instead. Merge the
+1496 entry from App Sandbox into
+1497 . Keep any existing entries.
+1498 Relaunch VS Code
+1499 Quit VS Code completely. Open your project folder in
+1500 and run the launch command from
+1501 . It loads the current token and starts VS Code. Repeat after restarting App Sandbox.
+1502 Enable the server
+1503 Open a local Copilot session. Run
+1504 Chat: Open Customizations
+1505 from the Command Palette and enable
+1506 MCP Servers
+1507 Choose Streamable HTTP
+1508 In your client’s MCP settings, add a server named
+1509 and paste the local URL ending in
+1510 Enable the tools
+1511 Save the server, start a new local session and enable the App Sandbox tools. A remote connector cannot reach this computer’s loopback address directly.
+1512 Try a read-only request
+1513 Send this prompt in a new session. You should get the names and current states of your VMs, or an empty list if you haven’t created any yet.
+1514 Test prompt
+1515 Connection help
+1516 Where do I find my server URL?
+1517 Start App Sandbox and select
+1518 . The URL and the location of
+1519 appear there. A connected client can control your VMs and access files. Keep the token and connection file out of chat, logs and source control.
+1520 Why did the connection stop working?
+1521 App Sandbox creates a new token each time it starts. Relaunch your client with the latest token or refresh its authorization header. If the port changed, update the registered URL to match
+1522 Can I connect from a web browser?
+1523 The MCP server listens on this computer at
+1524 . A cloud connector such as ChatGPT web cannot reach it directly. Use a local client on the host.
+1525 Monitor multiple agents
+1526 MCP tool reference
+1527 Connect Codex CLI, Claude Code, ChatGPT desktop or GitHub Copilot to App Sandbox over MCP on Windows or macOS. Verify the connection with a read-only VM list.
+1528 AI clients
+1529 Computer running App Sandbox
+1530 Page not found | App Sandbox
+1531 Page not found
+1532 Try the
+1533 guide directory
+1534 download App Sandbox
+1535 Find App Sandbox documentation, downloads and help.

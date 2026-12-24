@@ -15,7 +15,7 @@ Each VM keeps its installed apps and files between sessions. You choose the AI c
 
 - [Run computer use in the background](https://appsandbox.io/computer-use/) — Let an agent open apps, click and type inside a local VM while you work on your own desktop.
 - [Connect your AI client to App Sandbox](https://appsandbox.io/connect/) — Set up the local Model Context Protocol (MCP) server with Codex CLI, Claude Code, ChatGPT desktop or GitHub Copilot in VS Code.
-- [Use ChatGPT Skydive in a Windows VM](https://appsandbox.io/computer-use/#paths) — Skydive controls the desktop where you open ChatGPT. If available inside the VM, start it there to keep its clicks and typing off your host desktop.
+- [Use ChatGPT Skydive in a VM](https://appsandbox.io/computer-use/#skydive) — Skydive controls the desktop where you open ChatGPT. If available inside the VM, start it there to keep its clicks and typing off your host desktop.
 - [Watch multiple agents in Swarm Manager](https://appsandbox.io/computer-use/#swarm) — Give each agent a VM. Watch their desktops side by side or full screen on a second monitor. Take control of one VM and hand it back while the others keep working.
 
 ## AI-driven game and app testing
@@ -49,3 +49,10 @@ Each VM keeps its installed apps and files between sessions. You choose the AI c
 - [Viewer controls, keyboard shortcuts and file transfers](https://appsandbox.io/viewer/)
 - [Update App Sandbox and guest components](https://appsandbox.io/upgrade/)
 - [Licensing and third-party components](https://appsandbox.io/license/)
+
+## Languages
+
+- [简体中文](https://appsandbox.io/zh-cn/llms.txt)
+- [繁體中文](https://appsandbox.io/zh-tw/llms.txt)
+- [日本語](https://appsandbox.io/ja/llms.txt)
+- [한국어](https://appsandbox.io/ko/llms.txt)

@@ -1,0 +1,201 @@
+Copied|已复制|コピーしました|복사됨
+Text selected|已选中文本|テキストを選択しました|텍스트 선택됨
+Create a VM →|创建虚拟机 →|VM を作成 →|VM 만들기 →
+Connect your agent →|连接智能体 →|エージェントを接続 →|에이전트 연결 →
+Test computer use →|测试电脑操作 →|PC 操作を試す →|컴퓨터 사용 테스트 →
+macOS (Mac required)|macOS（需要 Mac）|macOS（Mac が必要）|macOS(Mac 필요)
+ChatGPT desktop|ChatGPT 桌面版|ChatGPT デスクトップ版|ChatGPT 데스크톱
+Select App Sandbox Metal GPU when available.|如果有 App Sandbox Metal GPU，请选择它。|選択できる場合は App Sandbox Metal GPU を選びます。|가능한 경우 App Sandbox Metal GPU를 선택하세요.
+Choose the GPU you want to share.|选择要共享的 GPU。|共有する GPU を選びます。|공유할 GPU를 선택하세요.
+Choose the Apple silicon ZIP for macOS 27 or later. Extract the ZIP.|下载适用于 macOS 27 或更高版本的 Apple 芯片版 ZIP 文件并解压。|macOS 27 以降用の Apple シリコン版 ZIP をダウンロードして展開します。|macOS 27 이상용 Apple Silicon ZIP 파일을 다운로드하고 압축을 풉니다.
+Choose x64 for Intel or AMD, or Arm64 for Windows on Arm. Extract the ZIP.|Intel 或 AMD 请选择 x64，Windows on Arm 请选择 Arm64。下载后解压 ZIP 文件。|Intel または AMD なら x64、Windows on Arm なら Arm64 を選んで ZIP を展開します。|Intel 또는 AMD는 x64를, Windows on Arm은 Arm64를 선택하고 ZIP 파일의 압축을 풉니다.
+Open <b>AppSandbox</b> from the extracted folder.|在解压后的文件夹中打开 <b>AppSandbox</b>。|展開したフォルダから <b>AppSandbox</b> を開きます。|압축을 푼 폴더에서 <b>AppSandbox</b>를 엽니다.
+Right-click <b>AppSandbox.exe</b> and choose <b>Run as administrator</b>. Enable Virtual Machine Platform if prompted. Restart if requested, then reopen App Sandbox.|右键点击 <b>AppSandbox.exe</b>，选择<b>以管理员身份运行</b>。如果出现提示，请启用虚拟机平台。按提示重启电脑后，再次打开 App Sandbox。|<b>AppSandbox.exe</b> を右クリックし、<b>管理者として実行</b>を選びます。案内が表示されたら「仮想マシン プラットフォーム」を有効にします。必要に応じて再起動し、App Sandbox を開き直します。|<b>AppSandbox.exe</b>를 마우스 오른쪽 버튼으로 클릭하고 <b>관리자 권한으로 실행</b>을 선택합니다. 안내에 따라 가상 머신 플랫폼을 켜고 필요한 경우 PC를 다시 시작한 후 App Sandbox를 다시 엽니다.
+@create|创建 {os} 虚拟机|{os} の VM を作成|{os} VM 만들기
+@download|下载 {os} 版 App Sandbox|{os} 版 App Sandbox をダウンロード|{os}용 App Sandbox 다운로드
+@connect|连接 {a}|{a} を接続|{a} 연결
+@chat|在 Settings → MCP servers → Add server 中选择 Streamable HTTP。名称填写 appsandbox，输入 App Sandbox 中显示的网址。在 Authorization 中输入 Bearer、一个空格以及本地连接文件中的令牌。请妥善保管令牌。保存并重启 ChatGPT，然后用 /mcp 检查连接。|Settings → MCP servers → Add server で Streamable HTTP を選択します。名前は appsandbox とし、App Sandbox に表示された URL を入力します。Authorization には Bearer、半角スペース、ローカル接続ファイルのトークンを順に入力します。トークンは非公開にしてください。保存して ChatGPT を再起動し、/mcp で確認します。|Settings → MCP servers → Add server에서 Streamable HTTP를 선택합니다. 이름은 appsandbox로 지정하고 App Sandbox에 표시된 URL을 입력합니다. Authorization에는 Bearer, 공백 한 칸, 로컬 연결 파일의 토큰을 차례로 입력합니다. 토큰을 공유하지 마세요. 저장 후 ChatGPT를 다시 시작하고 /mcp로 확인하세요.
+@claude|在 {t} 中打开项目文件夹，运行一次注册命令，保留单引号。然后执行第二条命令加载当前令牌，启动 Claude Code 并新建会话。|{t} でプロジェクトフォルダを開き、引用符（'）を残したまま登録コマンドを一度実行します。次のコマンドで現在のトークンを読み込んで Claude Code を起動し、新しいセッションを開始します。|{t}에서 프로젝트 폴더를 열고 작은따옴표를 유지한 채 등록 명령을 한 번 실행합니다. 두 번째 명령을 실행해 현재 토큰을 불러오고 Claude Code를 실행한 후 새 세션을 시작하세요.
+@codex|在 {t} 中运行一次显示的注册命令。再执行第二条命令加载当前令牌，启动 Codex 并新建会话。|{t} で表示された登録コマンドを一度実行します。次のコマンドで現在のトークンを読み込んで Codex を起動し、新しいセッションを開始します。|{t}에서 표시된 등록 명령을 한 번 실행합니다. 두 번째 명령을 실행해 현재 토큰을 불러오고 Codex를 실행한 후 새 세션을 시작하세요.
+@matches|找到 {n} 篇指南|ガイド {n} 件|가이드 {n}개
+No matches. Try “GPU”, “MCP” or “Windows”.|没有匹配的指南。请尝试搜索 GPU、MCP 或 Windows。|一致するガイドがありません。GPU、MCP、Windows などをお試しください。|일치하는 가이드가 없습니다. GPU, MCP 또는 Windows로 검색해 보세요.
+Notepad|记事本|メモ帳|메모장
+Text Editor|文本编辑器|テキストエディター|텍스트 편집기
+TextEdit|文本编辑|テキストエディット|텍스트 편집기
+Opening Swarm Manager|正在打开 Swarm Manager|Swarm Manager を起動中|Swarm Manager 여는 중
+Ready|就绪|準備完了|준비 완료
+Test interrupted.|测试已中断。|テストが中断されました。|테스트가 중단되었습니다.
+Compiling Rust|正在编译 Rust|Rust をコンパイル中|Rust 컴파일 중
+Launching app|正在启动应用|アプリを起動中|앱 실행 중
+Testing Orbit Studio in parallel|正在并行测试 Orbit Studio|Orbit Studio を並列テスト中|Orbit Studio 병렬 테스트 중
+Set material|设置材质|マテリアルを設定|재질 설정
+Subdivide mesh|细分网格|メッシュを細分化|메시 세분화
+Rotate model|旋转模型|モデルを回転|모델 회전
+Complete|完成|完了|완료
+Check result|检查结果|結果を確認|결과 확인
+Opening app|正在打开应用|アプリを起動中|앱 여는 중
+Preparing build|正在准备构建|ビルドを準備中|빌드 준비 중
+Test run finished|测试结束|テスト終了|테스트 완료
+Inspect the 3D model in Orbit Studio|在 Orbit Studio 中检查 3D 模型|Orbit Studio で 3D モデルを確認|Orbit Studio에서 3D 모델 확인
+Windows, Ubuntu and macOS|Windows、Ubuntu 和 macOS|Windows、Ubuntu、macOS|Windows, Ubuntu 및 macOS
+Windows and Ubuntu|Windows 和 Ubuntu|Windows と Ubuntu|Windows 및 Ubuntu
+Windows 11, Ubuntu, and macOS|Windows 11、Ubuntu 和 macOS|Windows 11、Ubuntu、macOS|Windows 11, Ubuntu 및 macOS
+Windows 11 and Ubuntu|Windows 11 和 Ubuntu|Windows 11 と Ubuntu|Windows 11 및 Ubuntu
+@orbit|在 {p} 上构建我的 Rust 桌面应用 Orbit Studio。通过 MCP 打开 App Sandbox 的 Swarm Manager，每台虚拟机分配一个智能体。并行测试材质、网格细分和环绕视角，比较结果是否一致。|{p} で Rust 製デスクトップアプリ Orbit Studio をビルドして。MCP で App Sandbox の Swarm Manager を開き、各 VM にエージェントを割り当てて。マテリアル、細分化、視点の回転を並列でテストし、結果が一致するか教えて。|{p}에서 Rust 데스크톱 앱 Orbit Studio를 빌드해 줘. MCP로 App Sandbox의 Swarm Manager를 열고 VM마다 에이전트를 하나씩 배정해. 재질, 메시 세분화, 시점 회전을 병렬로 테스트하고 결과가 같은지 알려 줘.
+Great, open a PR for this branch and include the QA results in the description.|好的，为这个分支创建 PR，在说明中附上测试结果。|このブランチの PR を作成し、説明に QA 結果を載せて。|이 브랜치로 PR을 열고 설명에 QA 결과를 넣어 줘.
+Read Cargo.toml and src/main.rs|已读取 Cargo.toml 和 src/main.rs|Cargo.toml と src/main.rs を確認|Cargo.toml 및 src/main.rs 확인
+I’ll compile the same source in each VM and compare the results.|我会在每台虚拟机上编译相同的源码并比较结果。|各 VM で同じソースをコンパイルし、結果を比較します。|각 VM에서 같은 소스를 컴파일하고 결과를 비교합니다.
+Provision local VMs via App Sandbox MCP|通过 App Sandbox MCP 创建本地虚拟机|App Sandbox MCP でローカル VM を作成|App Sandbox MCP로 로컬 VM 생성
+Online · SSH ready|已连接 · SSH 就绪|接続済み · SSH 準備完了|연결됨 · SSH 준비 완료
+Open App Sandbox Swarm Manager|打开 App Sandbox Swarm Manager|App Sandbox Swarm Manager を開く|App Sandbox Swarm Manager 열기
+Sync the Rust project to each VM over SSH|通过 SSH 将 Rust 项目同步到各台虚拟机|SSH で各 VM に Rust プロジェクトを同期|SSH로 각 VM에 Rust 프로젝트 동기화
+Build Orbit Studio in parallel|并行构建 Orbit Studio|Orbit Studio を並列ビルド|Orbit Studio 병렬 빌드
+Compiling orbit-studio|正在编译 orbit-studio|orbit-studio をコンパイル中|orbit-studio 컴파일 중
+Apply coral|应用珊瑚色|コーラルを適用|코럴색 적용
+Orbit model|环绕查看模型|モデルの周囲を回転|모델 주위 회전
+Orbit Studio QA report|Orbit Studio 测试报告|Orbit Studio テスト結果|Orbit Studio QA 보고서
+Material, mesh and camera angle match.|材质、网格和视角一致。|材質、メッシュ、視点が一致しました。|재질, 메시, 카메라 각도가 일치합니다.
+Prepared the PR description|已写好 PR 说明|PR の説明を作成|PR 설명 작성 완료
+Material, subdivision and orbit|材质、细分和环绕视角|材質、細分化、視点の回転|재질, 세분화 및 시점 회전
+Pull request created.|已创建拉取请求。|プルリクエストを作成しました。|풀 리퀘스트를 열었습니다.
+Done. The PR includes the QA report.|完成。PR 已包含测试报告。|完了。PR にテスト結果を添付しました。|완료. PR에 QA 보고서를 첨부했습니다.
+A check needs attention.|有一项检查需要复核。|確認が必要な項目があります。|확인이 필요한 항목이 있습니다.
+The scenes differ across platforms.|各平台的场景不同。|プラットフォーム間でシーンが異なります。|플랫폼마다 장면이 다릅니다.
+@dev|请用 App Sandbox MCP 列出我的虚拟机，向我确认各台要测试的版本。每台虚拟机分配一个智能体，并行打开示例项目，将材质改成珊瑚色，保存并重新打开。确认颜色仍是珊瑚色。报告各系统是否通过，附上第一个失败步骤和日志，最后释放输入控制权。|App Sandbox MCP で VM を一覧表示し、どのビルドをどの VM で試すか私に確認して。各 VM に 1 体ずつエージェントを割り当て、並列でサンプルを開き、材質をコーラルに変更して保存。開き直して色が維持されたか確認して。OS ごとの合否、最初に失敗した手順とログを報告し、入力制御を解放して。|App Sandbox MCP로 내 VM 목록을 표시하고 각 VM에서 테스트할 빌드를 나와 확인해 줘. VM마다 에이전트 하나씩 병렬로 예제 프로젝트를 열고 재질을 코럴색으로 바꿔 저장한 뒤 다시 열어 색을 확인해 줘. OS별 통과 여부, 첫 실패 단계와 로그를 보고하고 입력 제어권을 반납해 줘.
+@list|使用 App Sandbox 的 vm_list 工具列出我的虚拟机及其当前状态。不要做任何更改。|App Sandbox の vm_list ツールで VM と現在の状態を一覧表示して。変更は加えないで。|App Sandbox의 vm_list 도구로 내 VM과 현재 상태를 나열해 줘. 아무것도 변경하지 마.
+@pulse|用 App Sandbox MCP 在 Swarm Manager 中启动 3 台虚拟机，设计一副耳机。请交付 CAD 模型、PCB 布局、接线图和一支 15 秒广告。|App Sandbox MCP で 3 台の VM を起動し、Swarm Manager に並べてください。ヘッドホンを設計し、CAD モデル、基板レイアウト、配線図、15 秒の広告動画を作成してください。|App Sandbox MCP로 Swarm Manager에서 VM 3대를 시작하고 헤드폰을 디자인해 줘. CAD 모델, PCB 레이아웃, 배선도와 15초 광고가 필요해.
+I'll launch the three desktops and split up the work.|我会启动三个桌面并分配任务。|3 台の VM を起動し、作業を分担します。|데스크톱 3개를 시작하고 작업을 나눌게요.
+Connected to App Sandbox via MCP.|已通过 MCP 连接到 App Sandbox。|MCP で App Sandbox に接続しました。|MCP로 App Sandbox에 연결했습니다.
+Started Windows 11.|已启动 Windows 11。|Windows 11 を起動しました。|Windows 11 시작 완료.
+Started Ubuntu.|已启动 Ubuntu。|Ubuntu を起動しました。|Ubuntu 시작 완료.
+Started macOS.|已启动 macOS。|macOS を起動しました。|macOS 시작 완료.
+All three desktops are visible in Swarm Manager.|Swarm Manager 已显示全部三个桌面。|Swarm Manager に 3 台の VM を表示しました。|Swarm Manager에서 데스크톱 3개를 모두 볼 수 있습니다.
+I started three agents on your headphone design.|已启动三个智能体来设计耳机。|3 つのエージェントがヘッドホンの設計を始めました。|에이전트 3개가 헤드폰 디자인을 시작했습니다.
+Fitted the headband and rails.|装好头梁和滑轨。|ヘッドバンドとレールを取り付けました。|헤드밴드와 레일 장착 완료.
+Modeled the headband and pads.|已完成头梁和耳垫建模。|ヘッドバンドとイヤーパッドをモデリングしました。|헤드밴드와 이어패드 모델링 완료.
+Assembled both earcups.|组装好两侧耳罩。|左右のイヤーカップを組み立てました。|양쪽 이어컵 조립 완료.
+Placed the opening shots.|已编排开场镜头。|冒頭のカットを配置しました。|도입부 영상 배치 완료.
+Fitted the voice coil and magnet.|装好音圈和磁铁。|ボイスコイルと磁石を取り付けました。|보이스 코일과 자석 장착 완료.
+Set the materials and studio lights.|已设置材质和摄影棚灯光。|素材とスタジオ照明を設定しました。|재질과 스튜디오 조명 설정 완료.
+Laid out the audio board.|已完成音频电路板布局。|オーディオ基板を配置しました。|오디오 기판 배치 완료.
+Routed the speaker leads.|已完成扬声器布线。|スピーカーを配線しました。|스피커 배선 완료.
+Added titles and the audio track.|已添加标题和音轨。|タイトルと音声を追加しました。|제목과 오디오 트랙 추가 완료.
+Keyframed the turntable.|已为转台设置关键帧。|回転台のキーフレームを設定しました。|회전판 키프레임 설정 완료.
+Seated the battery in the left cup.|已将电池装入左耳罩。|左のイヤーカップにバッテリーを取り付けました。|왼쪽 이어컵에 배터리 장착 완료.
+Rendered 120 frames.|已渲染 120 帧。|120 フレームをレンダリングしました。|120프레임 렌더링 완료.
+Saved the exploded assembly.|已保存装配爆炸图。|分解組立図を保存しました。|분해도 저장 완료.
+Checked the cut against the audio.|已检查音画同步。|映像と音声の同期を確認しました。|영상과 오디오 동기화 확인 완료.
+Exporting PULSE-Launch.mp4…|正在导出 PULSE-Launch.mp4…|PULSE-Launch.mp4 を書き出し中…|PULSE-Launch.mp4 내보내는 중…
+Exported the 15-second film.|已导出 15 秒短片。|15 秒の動画を書き出しました。|15초 영상 내보내기 완료.
+Saved PULSE.SLDASM and PULSE.blend.|已保存 PULSE.SLDASM 和 PULSE.blend。|PULSE.SLDASM と PULSE.blend を保存しました。|PULSE.SLDASM 및 PULSE.blend 저장 완료.
+Verified PULSE-Launch.mp4 · 15 seconds|已验证 PULSE-Launch.mp4 · 15 秒|PULSE-Launch.mp4 を確認済み · 15 秒|PULSE-Launch.mp4 확인 완료 · 15초
+Done. Your headphone design and launch video are ready.|完成。耳机设计和发布视频已准备就绪。|ヘッドホンの設計が完了し、広告動画も完成しました。|헤드폰 디자인과 출시 영상이 완성됐습니다.
+Ask Codex to do anything|向 Codex 提问或分配任务|Codex に依頼する|Codex에 작업을 요청하세요
+Working|处理中|作業中|작업 중
+esc to interrupt|按 Esc 中断|Esc で中断|Esc로 중단
+model:|模型：|モデル：|모델:
+directory:|目录：|作業場所：|디렉터리:
+/model to change|/model 切换|/model で変更|/model로 변경
+Building native Rust binaries|正在构建原生 Rust 程序|Rust でネイティブビルド中|Rust 네이티브 바이너리 빌드 중
+@game|我会继续用 Godot 开发，请用 App Sandbox MCP 在后台构建并测试这个关卡。可以通过 MCP 的 Xbox 手柄输入功能操作虚拟机里的游戏。请复现角色坠落和纹理异常的问题，修复后告诉我结果。|Godot で作業を続けるので、App Sandbox MCP でこのステージをバックグラウンドでビルドしてテストしてください。MCP の Xbox コントローラー入力機能で VM 内のゲームを操作できます。落下とテクスチャの不具合を再現し、修正したら結果を教えてください。|제가 Godot에서 계속 작업하는 동안 App Sandbox MCP로 이 레벨을 백그라운드에서 빌드하고 테스트해 주세요. MCP의 Xbox 컨트롤러 입력 기능으로 VM 안의 게임을 조작할 수 있습니다. 추락 버그와 텍스처 오류를 재현하고 수정한 뒤 결과를 알려 주세요.
+I’ll reproduce the bugs in win-qa, fix them and retest.|我会在 win-qa 里复现问题，修复后重新测试。|win-qa で再現、修正して再テストします。|win-qa에서 재현하고 수정한 뒤 다시 테스트할게요.
+Starting VM…|正在启动虚拟机…|VM を起動中…|VM 시작 중…
+VM ready  ·  GPU assigned|虚拟机就绪 · GPU 已分配|VM 準備完了 · GPU 割当済み|VM 준비됨 · GPU 할당됨
+SSH connected|SSH 已连接|SSH 接続済み|SSH 연결됨
+Copying source files|正在复制源码|ソースをコピー中|소스 복사 중
+Synced to win-qa|已同步到 win-qa|win-qa に同期済み|win-qa 동기화 완료
+Building on win-qa|正在 win-qa 上构建|win-qa でビルド中|win-qa에서 빌드 중
+Build passed|构建成功|ビルド成功|빌드 성공
+Started Hell Owes Me|已启动 Hell Owes Me|Hell Owes Me を起動|Hell Owes Me 실행됨
+Loading courtyard…|正在加载庭院…|中庭を読み込み中…|안뜰 로딩 중…
+Guest input granted|已获输入权限|入力許可を取得|입력 권한 획득
+Xbox pad connected|Xbox 手柄已连接|Xbox パッド接続済み|Xbox 패드 연결됨
+Release build updated|发布版本已更新|リリース版更新済み|릴리스 빌드 갱신됨
+Replaying Xbox input|正在回放手柄输入|Xbox 入力を再現中|Xbox 입력 재생 중
+Checking level assets…|正在检查关卡资源…|素材を確認中…|레벨 리소스 확인 중…
+Verifying the patch…|正在验证补丁…|修正を確認中…|패치 확인 중…
+Flag crests visible|旗帜图案正常|旗の紋章を確認|깃발 문양 표시됨
+Torches on stands|火把已归位|たいまつの位置は正常|횃불 위치 정상
+Gate floor holds|门口地面碰撞正常|門の床は正常|정문 앞 바닥 충돌 정상
+Still falling|仍在坠落|落下中|계속 추락 중
+Stopping failed test…|正在停止测试…|テストを停止中…|테스트 중지 중…
+Below the map|落到地图下方|マップの下に落下|맵 아래로 추락
+Clear the courtyard|清理庭院|中庭の敵を倒す|안뜰 정리
+Clear the bridge|清理桥面|橋の敵を倒す|다리 정리
+Collect the key|拾取钥匙|鍵を拾う|열쇠 획득
+Approach the gate|走近大门|門に近づく|문에 접근
+Unlock the gate|打开门锁|門の鍵を開ける|문 잠금 해제
+Cross the threshold|跨过门槛|門をくぐる|문턱 통과
+Gate cleared|已穿过大门|門を通過|문 통과
+Reproduced both bugs|已复现玩家报告的两个问题|報告された 2 件を再現しました|제보된 버그 2건 재현 완료
+Flag textures missing|旗帜纹理缺失|旗のテクスチャがない|깃발 텍스처 누락
+Torches floating in air|火把悬空|たいまつが浮いている|횃불이 공중에 뜸
+Fell through gate floor|角色穿过门口的地面掉落|門の床をすり抜けた|정문 앞에서 바닥을 뚫고 추락
+I’ll fix all three and|我会修复这三处问题，|3 件とも修正して|세 문제를 모두 고친 뒤
+replay the level.|然后重玩这个关卡。|ステージを再プレイ。|레벨을 다시 플레이합니다.
+I’ll report back when|重新测试完成后，|再テストが終わり次第|재테스트가 끝나면
+the retest finishes.|我会报告结果。|結果を報告します。|결과를 알려 드릴게요.
+Patching the build…|正在修复…|修正中…|수정 중…
+Syncing patch to win-qa…|正在同步到 win-qa…|win-qa に同期中…|win-qa로 동기화 중…
+Synced changes|更改已同步|変更を同期済み|변경 사항 동기화됨
+Rebuilding over SSH|通过 SSH 重新构建|SSH で再ビルド中|SSH로 재빌드 중
+Packing textures|打包纹理|テクスチャを格納|텍스처 묶는 중
+Packing collision|打包碰撞数据|衝突データを格納|충돌 데이터 묶는 중
+Writing level.pak|写入 level.pak|level.pak を作成|level.pak 쓰는 중
+Release build ready|发布版本就绪|リリース版完成|릴리스 빌드 준비됨
+Restoring courtyard save|恢复庭院存档|中庭のセーブを復元|안뜰 저장 복원 중
+Released controller|已释放手柄控制权|パッドを解放|컨트롤러 제어 해제
+SSH session closed|SSH 会话已关闭|SSH セッション終了|SSH 세션 닫힘
+Playtest complete.|试玩完成。|プレイテスト完了。|플레이 테스트 완료.
+Flag textures restored|旗帜纹理已恢复|旗のテクスチャ復元|깃발 텍스처 복원됨
+Retest passed|重新测试通过|再テスト合格|재테스트 통과
+Want me to push the build?|要推送新版本吗？|ビルドをプッシュ？|새 빌드를 푸시할까요?
+cool, push|好，推送吧|はい、お願い|응, 푸시해
+Pushing new build…|正在推送新版本…|新版をプッシュ中…|새 빌드 푸시 중…
+Playtest build pushed.|已推送测试版本。|テスト版を送信済み。|테스트 빌드 푸시 완료.
+Waiting for your reply|等待回复|返信待ち|답변 대기 중
+Push held for review.|等待审核后再推送。|確認まで送信を保留。|검토 후 푸시 예정.
+Needs review|需要复核|要確認|검토 필요
+✓ Done|✓ 完成|✓ 完了|✓ 완료
+App Sandbox license|App Sandbox 许可证|App Sandbox のライセンス|App Sandbox 라이선스
+/ Project|/ 项目|/ プロジェクト|/ 프로젝트
+App Sandbox is free and open source. The MIT license covers the project’s own source code. Bundled components retain their original licenses.|App Sandbox 免费开源。项目自身的源代码采用 MIT 许可证。随附组件保留各自原有的许可证。|App Sandbox は無料のオープンソースソフトウェアです。プロジェクト独自のソースコードには MIT ライセンスが適用され、同梱コンポーネントにはそれぞれのライセンスが適用されます。|App Sandbox는 무료 오픈 소스 소프트웨어입니다. 자체 소스 코드에는 MIT 라이선스가 적용되며 번들 구성 요소는 각각 원래 라이선스를 따릅니다.
+MIT License|MIT 许可证|MIT ライセンス|MIT 라이선스
+Website fonts|网站字体|ウェブサイトのフォント|웹사이트 글꼴
+The interactive 3D example uses Suzanne geometry from Blender under GPL-2.0-or-later.|交互式 3D 示例使用了 Blender 的 Suzanne 模型，遵循 GPL-2.0-or-later 许可证。|インタラクティブな 3D サンプルでは、Blender の Suzanne モデルを GPL-2.0-or-later に基づいて使用しています。|인터랙티브 3D 예제는 GPL-2.0-or-later에 따라 Blender의 Suzanne 모델을 사용합니다.
+Attribution|署名|クレジット|저작자 표시
+License|许可证|ライセンス|라이선스
+Source|源代码|ソース|소스
+Inter is distributed under the|Inter 字体采用|Inter の配布ライセンスは|Inter 글꼴의 배포 라이선스는 다음과 같습니다.
+@legal|以下保留英文原文，包括 MIT 许可证、第三方声明和源代码信息。|以下では MIT ライセンス、第三者の権利表記、ソースコードの情報を英語の原文で掲載しています。|아래의 MIT 라이선스, 타사 고지 및 소스 정보는 영어 원문으로 제공합니다.
+App Sandbox · Interactive desktop|App Sandbox · 交互式桌面|App Sandbox · 対話型デスクトップ|App Sandbox · 대화형 데스크톱
+App Sandbox interactive desktop|App Sandbox 交互式桌面|App Sandbox の対話型デスクトップ|App Sandbox 대화형 데스크톱
+App Sandbox VM list and Swarm Manager|App Sandbox 虚拟机列表和 Swarm Manager|App Sandbox の VM 一覧と Swarm Manager|App Sandbox VM 목록 및 Swarm Manager
+Build and test Orbit Studio|构建并测试 Orbit Studio|Orbit Studio のビルドとテスト|Orbit Studio 빌드 및 테스트
+Select the package for your host computer.|请选择适合主机的安装包。|ホストに合ったパッケージを選択してください。|호스트에 맞는 패키지를 선택하세요.
+Operating system|操作系统|OS|운영 체제
+Architecture|架构|アーキテクチャ|아키텍처
+Latest release|最新版本|最新リリース|최신 릴리스
+Close|关闭|閉じる|닫기
+Codex terminal|Codex 终端|Codex ターミナル|Codex 터미널
+Desktop|桌面|デスクトップ|데스크톱
+Host computer|主机|ホスト|호스트
+Package|安装包|パッケージ|패키지
+App Sandbox · Computer use with Swarm Manager|App Sandbox · 在 Swarm Manager 中操作电脑|App Sandbox · Swarm Manager でのコンピューター操作|App Sandbox · Swarm Manager로 컴퓨터 사용
+Three AI agents working on a headphone launch in App Sandbox|三个 AI 智能体在 App Sandbox 中协作设计耳机和宣传片|App Sandbox で 3 つの AI エージェントがヘッドホンの設計と広告動画の制作を分担|AI 에이전트 3개가 App Sandbox에서 헤드폰과 홍보 영상을 제작하는 장면
+@lang|语言|言語|언어
+@home|你的 PC 或 Mac|お使いの PC / Mac|내 PC 또는 Mac
+@vgpu|虚拟 GPU|仮想 GPU|가상 GPU
+@driver|主机显卡驱动|ホストの GPU ドライバー|호스트 그래픽 드라이버
+@physical|多台虚拟机共享一块物理 GPU|1 基の物理 GPU を共有|하나의 물리 GPU 공유
+@line1|给 AI 智能体|AI エージェントに|AI 에이전트에게
+@line2|一个专属桌面|専用デスクトップを|전용 데스크톱을
+@line3|你的桌面依然由你掌控。|自分の PC はそのまま使えます。|내 PC는 계속 쓰세요.
+@gametitle|在 Windows 虚拟机中后台试玩|Windows VM でバックグラウンドテスト|Windows VM 백그라운드 플레이 테스트
+WebGL gaming desk with a Windows VM on the left and Godot, Discord and YouTube on the right|WebGL 游戏桌面，左侧是 Windows 虚拟机，右侧是 Godot、Discord 和 YouTube|左に Windows VM、右に Godot、Discord、YouTube を表示する WebGL デスク|왼쪽에 Windows VM, 오른쪽에 Godot, Discord와 YouTube가 있는 WebGL 데스크
+Watch your AI agents build and test a Rust desktop app on Windows, Ubuntu and macOS in App Sandbox Swarm Manager. Download App Sandbox for Mac or Windows.|在 App Sandbox 的 Swarm Manager 中观看智能体在 Windows、Ubuntu 和 macOS 上构建和测试 Rust 桌面应用。下载 Mac 或 Windows 版 App Sandbox。|Swarm Manager で AI エージェントが Windows、Ubuntu、macOS 上で Rust アプリをビルドしてテストする様子をご覧ください。Mac 版と Windows 版をご用意しています。|Swarm Manager에서 에이전트가 Windows, Ubuntu 및 macOS에서 Rust 앱을 빌드하고 테스트하는 모습을 확인하세요. Mac 또는 Windows용 App Sandbox를 다운로드하세요.
+on GitHub|在 GitHub 上查看|GitHub で見る|GitHub에서 보기
+App Sandbox on GitHub|在 GitHub 上查看 App Sandbox|GitHub で App Sandbox を見る|GitHub에서 App Sandbox 보기
+Download Windows x64|下载 Windows x64 版|Windows x64 版をダウンロード|Windows x64 다운로드
+Download Windows ARM64|下载 Windows ARM64 版|Windows ARM64 版をダウンロード|Windows ARM64 다운로드
+Download macOS Apple silicon|下载 Apple 芯片版|Apple シリコン版をダウンロード|Apple Silicon용 다운로드

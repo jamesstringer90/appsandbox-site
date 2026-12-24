@@ -16,7 +16,12 @@ const {default: worker} = await import('../dist/worker.mjs')
 const origin = 'https://appsandbox.io'
 const get = path => worker.fetch(new Request(origin + path))
 const pages = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname)
-assert.equal(new Set(pages).size, 16)
+const locales = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko']
+const prefix = lang => lang === 'en' ? '' : '/' + lang.toLowerCase()
+const english = pages.filter(path => !locales.slice(1).some(lang => path.startsWith(prefix(lang) + '/')))
+assert.equal(english.length, 16)
+assert.equal(pages.length, english.length * locales.length)
+assert.deepEqual(new Set(pages), new Set(english.flatMap(path => locales.map(lang => prefix(lang) + path))))
 const checksums = JSON.parse(read('checksums.json'))
 const downloads = JSON.parse(read('worker/packages.json'))
 for (const [path, asset] of Object.entries(downloads)) {
@@ -32,9 +37,18 @@ for (const url of pages) {
   const res = await get(url)
   assert.equal(res.status, 200, url)
   const html = await res.text()
-  assert.ok(html.includes('rel="canonical" href="' + origin + url + '"'), url)
+  const locale = locales.slice(1).find(lang => url.startsWith(prefix(lang) + '/')) || 'en'
+  const route = url.slice(prefix(locale).length)
+  const links = html.match(/<link\b[^>]*>/g) || []
+  assert.ok(links.some(link => link.includes('rel="canonical"') && link.includes('href="' + origin + url + '"')), url)
+  for (const lang of [...locales, 'x-default']) {
+    const target = origin + (lang === 'x-default' ? '' : prefix(lang)) + route
+    assert.ok(links.some(link => link.includes('hreflang="' + lang + '"') && link.includes('href="' + target + '"')), url + ' ' + lang)
+  }
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
-  assert.equal(schema.description, html.match(/<meta name="description" content="([^"]*)"/)[1])
+  assert.equal(schema.inLanguage, locale, url)
+  const description = html.match(/<meta\b(?=[^>]*name="description")[^>]*content="([^"]*)"/)[1]
+  assert.equal(schema.description, description.replaceAll('&amp;', '&').replaceAll('&quot;', '"'), url)
 }
 assert.equal((await get('/missing-page')).status, 404)
 const files = readdirSync('.', {recursive:true,withFileTypes:true}).filter(f =>
@@ -77,4 +91,4 @@ assert.equal(statSync('motion/pulse/materials/canopy.bin').size % 16, 0)
 assert.equal(JSON.parse(read('motion/pulse/path.json')).cameras[683].length, 16)
 for (const path of ['motion/suzanne-GPL.txt','motion/ATTRIBUTION.txt','motion/xterm-LICENSE.txt',
   'media/OFL.txt','source/orbit-studio/main.js','licenses/ATTRIBUTION.txt']) required(path)
-console.log('Verified 16 pages, static references, generated scripts, meshes and download metadata.')
+console.log('Verified 16 pages in 5 languages, static references, generated scripts, meshes and download metadata.')

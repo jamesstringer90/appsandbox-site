@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html data-route="/api/" lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><script src="/language.js"></script><title>仮想マシン API、MCP ツール、Python SDK | App Sandbox</title><meta content="App Sandbox MCP、Python または HTTP でローカル仮想マシンを操作。マウスとキーボードの入力、ファイル転送、スクリーンショット撮影ができます。" name="description"/><meta content="max-image-preview:large" name="robots"/><link href="https://appsandbox.io/ja/api/" rel="canonical"/><meta content="website" property="og:type"/><meta content="https://appsandbox.io/ja/api/" property="og:url"/><meta content="仮想マシン API、MCP ツール、Python SDK | App Sandbox" property="og:title"/><meta content="App Sandbox MCP、Python または HTTP でローカル仮想マシンを操作。マウスとキーボードの入力、ファイル転送、スクリーンショット撮影ができます。" property="og:description"/><meta content="https://appsandbox.io/media/app-sandbox-list.png" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><link href="/assets/1bd6d68bc7bcb9cb.svg" rel="icon"/><link as="font" crossorigin="" href="/media/700Bold.woff" rel="preload" type="font/woff"/><link href="/design.css?v=28" rel="stylesheet"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"仮想マシン API、MCP ツール、Python SDK","url":"https://appsandbox.io/ja/api/","description":"App Sandbox MCP、Python または HTTP でローカル仮想マシンを操作。マウスとキーボードの入力、ファイル転送、スクリーンショット撮影ができます。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"App Sandbox","url":"https://appsandbox.io/ja/"},"headline":"API、MCP ツール、Python SDK","author":{"@type":"Organization","name":"App Sandbox"},"image":"https://appsandbox.io/media/connect-mcp.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://appsandbox.io/ja/api/#webpage","url":"https://appsandbox.io/ja/api/","primaryImageOfPage":{"@type":"ImageObject","url":"https://appsandbox.io/media/connect-mcp.png","width":1836,"height":870}}}</script><script defer="" src="/ja/design.js"></script><link href="/motion/experience.css?v=28" rel="stylesheet"/><script defer="" src="/motion/app-documents.ja.js?v=14"></script><script defer="" src="/motion/play.ja.js"></script><link href="https://appsandbox.io/api/" hreflang="en" rel="alternate"/><link href="https://appsandbox.io/zh-cn/api/" hreflang="zh-CN" rel="alternate"/><link href="https://appsandbox.io/zh-tw/api/" hreflang="zh-TW" rel="alternate"/><link href="https://appsandbox.io/ja/api/" hreflang="ja" rel="alternate"/><link href="https://appsandbox.io/ko/api/" hreflang="ko" rel="alternate"/><link href="https://appsandbox.io/api/" hreflang="x-default" rel="alternate"/><meta content="en_US" property="og:locale:alternate"/><meta content="zh_CN" property="og:locale:alternate"/><meta content="zh_TW" property="og:locale:alternate"/><meta content="ja_JP" property="og:locale"/><meta content="ko_KR" property="og:locale:alternate"/><link href="/language.css" rel="stylesheet"/></head><body class="guide"><a class="skip" href="#main">本文へ移動</a><svg aria-hidden="true" class="assetdefs" height="0" style="position:absolute" width="0"><defs><symbol id="asbmark" viewBox="0 0 512 512">
+  <defs>
+
+    <linearGradient id="woodTop" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D"></stop>
+      <stop offset="100%" stop-color="#F59E0B"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontLeft" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#D97706"></stop>
+      <stop offset="100%" stop-color="#B45309"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodFrontRight" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#B45309"></stop>
+      <stop offset="100%" stop-color="#92400E"></stop>
+    </linearGradient>
+
+    <linearGradient id="woodInside" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#78350F"></stop>
+      <stop offset="100%" stop-color="#451A03"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="sandGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"></stop>
+      <stop offset="100%" stop-color="#FACC15"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app1Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#93C5FD"></stop>
+      <stop offset="100%" stop-color="#60A5FA"></stop>
+    </linearGradient>
+    <linearGradient id="app1Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"></stop>
+      <stop offset="100%" stop-color="#2563EB"></stop>
+    </linearGradient>
+    <linearGradient id="app1Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"></stop>
+      <stop offset="100%" stop-color="#1D4ED8"></stop>
+    </linearGradient>
+
+
+    <linearGradient id="app2Top" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#6EE7B7"></stop>
+      <stop offset="100%" stop-color="#34D399"></stop>
+    </linearGradient>
+    <linearGradient id="app2Left" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#059669"></stop>
+      <stop offset="100%" stop-color="#047857"></stop>
+    </linearGradient>
+    <linearGradient id="app2Right" x1="0%" x2="0%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"></stop>
+      <stop offset="100%" stop-color="#059669"></stop>
+    </linearGradient>
+  </defs>
+
+
+  <rect fill="transparent" height="512" width="512"></rect>
+
+
+  <g transform="translate(0, 30)">
+
+
+    <ellipse cx="256" cy="400" fill="rgba(0,0,0,0.15)" filter="blur(4px)" rx="220" ry="30"></ellipse>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="256,120 48,224 88,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="256,120 464,224 424,224 256,140" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodInside)" points="256,140 88,224 88,248 256,164" stroke="url(#woodInside)" stroke-width="8"></polygon>
+      <polygon fill="#692b0a" points="256,140 424,224 424,248 256,164" stroke="#692b0a" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#sandGrad)" points="256,164 424,248 256,332 88,248" stroke="url(#sandGrad)" stroke-width="8"></polygon>
+
+    </g>
+
+
+
+
+
+    <g fill="#A16207" opacity="0.5">
+      <circle cx="256" cy="200" r="3"></circle>
+      <circle cx="200" cy="230" r="2.5"></circle>
+      <circle cx="320" cy="220" r="2"></circle>
+      <circle cx="150" cy="235" r="2.5"></circle>
+      <circle cx="380" cy="235" r="2"></circle>
+      <circle cx="256" cy="280" r="3"></circle>
+      <circle cx="220" cy="270" r="2.5"></circle>
+      <circle cx="300" cy="270" r="2.5"></circle>
+      <circle cx="170" cy="250" r="2"></circle>
+      <circle cx="350" cy="250" r="2"></circle>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+
+
+
+      <g transform="translate(135, 135) scale(1.5)">
+        <g stroke="#1D4ED8">
+
+          <polygon fill="url(#app1Top)" points="0,0 48,24 64,16 16,-8"></polygon>
+
+          <polygon fill="url(#app1Right)" points="48,88 64,80 64,16 48,24"></polygon>
+
+          <polygon fill="url(#app1Left)" points="0,64 48,88 48,24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, 0.5, 0, 1, 0, 0)">
+
+          <rect fill="#FFFFFF" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#BFDBFE" stroke="none"></path>
+
+          <circle cx="10" cy="10" fill="#EF4444" r="2.5" stroke="none"></circle>
+          <circle cx="17" cy="10" fill="#FACC15" r="2.5" stroke="none"></circle>
+          <circle cx="24" cy="10" fill="#22C55E" r="2.5" stroke="none"></circle>
+
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="24" x="10" y="24"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="14" x="10" y="34"></rect>
+          <rect fill="#E2E8F0" height="6" rx="3" stroke="none" width="20" x="10" y="44"></rect>
+        </g>
+      </g>
+
+
+
+
+      <g transform="translate(290, 170) scale(1.5)">
+        <g stroke="#047857">
+
+          <polygon fill="url(#app2Top)" points="-16,-8 0,0 48,-24 32,-32"></polygon>
+
+          <polygon fill="url(#app2Left)" points="-16,56 0,64 0,0 -16,-8"></polygon>
+
+          <polygon fill="url(#app2Right)" points="0,64 48,40 48,-24 0,0"></polygon>
+        </g>
+
+
+        <g transform="matrix(1, -0.5, 0, 1, 0, 0)">
+
+          <rect fill="#064E3B" height="56" rx="4" stroke="none" width="40" x="4" y="4"></rect>
+
+          <path d="M 4,8 Q 4,4 8,4 L 40,4 Q 44,4 44,8 L 44,16 L 4,16 Z" fill="#047857" stroke="none"></path>
+          <circle cx="38" cy="10" fill="#10B981" r="2.5" stroke="none"></circle>
+
+          <path d="M 10,24 L 14,28 L 10,32" fill="none" stroke="#34D399" stroke-width="2.5"></path>
+          <rect fill="#34D399" height="4" stroke="none" width="6" x="18" y="28"></rect>
+
+          <circle cx="14" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <circle cx="24" cy="46" fill="#10B981" r="3" stroke="none"></circle>
+          <line stroke="#10B981" stroke-width="1.5" x1="17" x2="21" y1="46" y2="46"></line>
+        </g>
+      </g>
+
+    </g>
+
+
+
+
+
+
+    <g fill="#FDE047">
+      <ellipse cx="145" cy="238" rx="22" ry="11"></ellipse>
+      <ellipse cx="176" cy="254" rx="28" ry="14"></ellipse>
+      <ellipse cx="207" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="231" cy="257" rx="20" ry="10"></ellipse>
+    </g>
+
+
+    <g fill="#FDE047">
+      <ellipse cx="266" cy="256" rx="20" ry="10"></ellipse>
+      <ellipse cx="290" cy="268" rx="30" ry="15"></ellipse>
+      <ellipse cx="326" cy="250" rx="28" ry="14"></ellipse>
+      <ellipse cx="362" cy="232" rx="22" ry="11"></ellipse>
+    </g>
+
+
+
+
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+
+
+      <polygon fill="url(#woodTop)" points="48,224 256,328 256,308 88,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+      <polygon fill="url(#woodTop)" points="464,224 256,328 256,308 424,224" stroke="url(#woodTop)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontLeft)" points="48,224 256,328 256,392 48,288" stroke="url(#woodFrontLeft)" stroke-width="8"></polygon>
+
+
+      <polygon fill="url(#woodFrontRight)" points="256,328 464,224 464,288 256,392" stroke="url(#woodFrontRight)" stroke-width="8"></polygon>
+
+    </g>
+
+  </g>
+</symbol><g id="i-agent" stroke-width="1.55">
+        <rect height="6.9" rx="2" width="9" x="1.5" y="3.8"></rect>
+        <path d="M6 1.4v2M4.35 7.1v.35M7.65 7.1v.35"></path>
+    </g><symbol id="i-log" viewBox="0 0 24 24"><rect height="18" rx="2" width="16" x="4" y="3"></rect><path d="M8 8h8m-8 4h8m-8 4h5"></path></symbol><symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 5h.1M16 5h.1M8 12h.1M16 12h.1M8 19h.1M16 19h.1" stroke-width="3.5"></path></symbol><symbol id="i-swarm" viewBox="0 0 24 24">
+        <use href="#i-agent"></use><use href="#i-agent" x="12"></use>
+        <use href="#i-agent" y="12"></use><use href="#i-agent" x="12" y="12"></use>
+    </symbol><symbol id="i-window-options" viewBox="0 0 24 24"><path d="M21 10v4l-2.4.5-1.2 2 .8 2.3-3.4 2-1.6-1.8h-2.4l-1.6 1.8-3.4-2 .8-2.3-1.2-2L3 14v-4l2.4-.5 1.2-2-.8-2.3 3.4-2L10.8 5h2.4l1.6-1.8 3.4 2-.8 2.3 1.2 2z"></path><circle cx="12" cy="12" r="3"></circle></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"></path></symbol><symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"></path></symbol><symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"></path></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></symbol><symbol id="i-start" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 7.7 4L20 11q1.5 1 0 2L7.7 20Q6 21 6 19.2Z" fill="currentColor" stroke="none"></path></symbol><symbol id="i-connect-idd" viewBox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="4"></rect><path d="M12 17v3m-4 0h8"></path></symbol><symbol id="i-ssh" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h7"></path></symbol><symbol id="i-shutdown" viewBox="0 0 24 24"><path d="M12 3.5v8M7 6.25a8 8 0 1 0 10 0"></path></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect height="16" rx="2" width="16" x="4" y="4"></rect></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 2L9 19l-6 2zM14 5l5 5"></path></symbol><symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13q0 2 2 2h7q2 0 2-2l1-13M10 10v7m4-7v7"></path></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect height="14" rx="2" width="14" x="5" y="5"></rect><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"></path></symbol><symbol id="i-memory" viewBox="0 0 24 24"><rect height="11" rx="1.5" width="20" x="2" y="6"></rect><path d="M6 10v3m4-3v3m4-3v3m4-3v3M6 17v2m4-2v2m4-2v2m4-2v2"></path></symbol><symbol id="i-disk" viewBox="0 0 24 24"><path d="m2 14 3-9h14l3 9M6 16h.1m3.4 0h.1"></path><rect height="7" rx="2" width="20" x="2" y="13"></rect></symbol><symbol id="i-gpu" viewBox="0 0 24 24"><rect height="12" rx="2" width="20" x="2" y="5"></rect><circle cx="9" cy="11" r="3"></circle><path d="M16 9h2m-2 4h2M6 17v3h9v-3"></path></symbol><symbol id="i-network" viewBox="0 0 24 24"><rect height="5" rx="1" width="6" x="9" y="3"></rect><rect height="5" rx="1" width="6" x="2" y="16"></rect><rect height="5" rx="1" width="6" x="16" y="16"></rect><path d="M12 8v4M5 16v-4h14v4"></path></symbol><symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"></circle><circle cx="6" cy="19" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><path d="M6 8v8m0-1q12 0 12-6"></path></symbol><symbol id="i-windows11" viewBox="0 0 32 32"><path d="M1 1h14v14H1zM17 1h14v14H17zM1 17h14v14H1zM17 17h14v14H17z"></path></symbol><symbol id="i-ubuntu2604lts" viewBox="0 0 32 32">
+        <g id="ubuntu-segment"><circle cx="3.6" cy="16" r="3.15"></circle><path d="M7.8 10.7A9.8 9.8 0 0 1 20 7.05" fill="none" stroke="currentColor" stroke-width="4.1"></path></g>
+        <use href="#ubuntu-segment" transform="rotate(120 16 16)"></use><use href="#ubuntu-segment" transform="rotate(240 16 16)"></use>
+    </symbol><symbol id="i-macos27" viewBox="0 0 32 32"><path d="M6 2h20q4 0 4 4v20q0 4-4 4H6q-4 0-4-4V6q0-4 4-4Zm10 1q-4 7-4 14h4q0 6 2 12h1.8q-2-6-2-14h-4q.5-6 4-12ZM8 9v5h2V9zm14 0v5h2V9zM7 20q9 8 18 0v-2q-9 7-18 0Z" fill-rule="evenodd"></path></symbol></defs></svg><header><div class="wrap bar"><a class="word" href="/ja/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><nav aria-label="メインメニュー" id="nav"><a href="/ja/computer-use/">コンピューター操作</a><a href="/ja/gaming/">ゲーム開発</a><a href="/ja/guides/">ガイド</a><a href="/ja/developers/">開発者向け</a><a class="mobilegit" href="https://github.com/jamesstringer90/appsandbox">GitHub</a></nav><div class="actions"><details class="locales"><summary aria-label="言語"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-width="1.7" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="9.5"></circle><ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse><path d="M3 9h18M3 15h18"></path></svg><span>日本語</span></summary><div class="languages"><a href="/api/" hreflang="en" lang="en">English</a><a href="/zh-cn/api/" hreflang="zh-CN" lang="zh-CN">简体中文</a><a href="/zh-tw/api/" hreflang="zh-TW" lang="zh-TW">繁體中文</a><a aria-current="true" href="/ja/api/" hreflang="ja" lang="ja">日本語</a><a href="/ko/api/" hreflang="ko" lang="ko">한국어</a></div></details><a aria-label="GitHub リポジトリ" class="git" href="https://github.com/jamesstringer90/appsandbox"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .9a11.3 11.3 0 0 0-3.6 22c.56.1.77-.24.77-.54v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.7.08-.7 1.13.09 1.73 1.17 1.73 1.17 1 1.73 2.65 1.22 3.3.94.09-.73.39-1.22.71-1.51-2.51-.29-5.15-1.26-5.15-5.6 0-1.23.44-2.25 1.17-3.04-.12-.28-.5-1.43.1-2.99 0 0 .96-.3 3.12 1.17a10.8 10.8 0 0 1 5.68 0c2.16-1.47 3.11-1.17 3.11-1.17.61 1.56.23 2.71.12 2.99a4.36 4.36 0 0 1 1.15 3.04c0 4.35-2.64 5.3-5.16 5.59.4.35.76 1.04.76 2.1v3.1c0 .3.2.65.78.53A11.3 11.3 0 0 0 12 .9Z"></path></svg><span>GitHub</span></a><a class="button small" href="/ja/download/">ダウンロード</a><button aria-controls="nav" aria-expanded="false" aria-label="ナビゲーション" id="menu"><svg height="21" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="21"><path d="M2 6h20M2 12h20M2 18h20"></path></svg></button></div></div></header><main id="main"><div class="wrap shell"><div class="intro arthead"><div class="crumb"><a href="/ja/guides/">ガイド</a>   / 開発者向けドキュメント</div><h1>API・MCP リファレンス</h1><div class="workdesk ui-detail" data-art="api" data-surface="api" data-system="pc"><div class="wintitle"><i></i><svg aria-hidden="true" class="asbmini" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</div><div class="app-viewport"><iframe aria-hidden="true" class="app-ui" inert="" tabindex="-1" title="App Sandbox"></iframe></div></div><div class="description"><p>ローカルの App Sandbox サーバーで VM を管理し、入力を送って結果を確認できます。HTTP API、MCP ツール、Python SDK は同じホストを使います。</p><div class="quick"><a href="#connect-and-discover-capabilities">エージェントを <span aria-hidden="true">→</span></a><a href="#vm-identity-and-status">VM を検索 <span aria-hidden="true">→</span></a><a href="#viewers-and-screenshots">画面をキャプチャ <span aria-hidden="true">→</span></a></div></div></div><div class="columns"><div class="toc"><b>このページの内容</b><a href="#start-appsandbox">App Sandbox を起動</a><a href="#connect-and-discover-capabilities">接続と機能の検出</a><a href="#vm-identity-and-status">VM の識別と状態</a><a href="#create-and-manage-vms">VM の作成と管理</a><a href="#templates-snapshots-and-branches">テンプレート、スナップショット、ブランチ</a><a href="#swarm-manager">Swarm Manager</a><a href="#file-transfers">ファイル転送</a><a href="#viewers-and-screenshots">ビューアーとスクリーンショット</a><a href="#desktop-input-and-user-control">デスクトップ入力とユーザーによる制御</a><a href="#ssh-and-key-deployment">SSH と鍵の配布</a><a href="#status-events">状態イベント</a><a href="#http-routes">HTTP ルート</a><a href="#http-status-and-errors">HTTP ステータスとエラー</a></div><article class="article"><h2 id="start-appsandbox">App Sandbox を起動</h2>
+<p><strong>通常の AppSandbox GUI は API と MCP サーバーの両方を自動起動します。</strong> どちらも AppSandbox を通常どおり開くだけで使えます。任意のヘッドレスモードでは管理画面なしで同じサービスを実行できます。Swarm Manager とホストのモニター検出にはデスクトップアプリが必要です。</p>
+<p>ヘッドレスモードでは、管理者権限のターミナルからホストを起動します。</p>
+<p>Windows では PowerShell または Windows ターミナルを <strong>管理者として実行</strong>で開き、次のコマンドを実行します。VM の作成と実行、ローカル API / MCP エンドポイントの提供には、ヘッドレスホストの管理者権限が必要です。</p>
+<div class="snippet"><div><span>PowerShell</span><button class="copy" type="button">コピー</button></div><pre>appsandbox.exe --headless</pre></div>
+<p>macOS の場合</p>
+<div class="snippet"><div><span>sh</span><button class="copy" type="button">コピー</button></div><pre>sudo /Applications/AppSandbox.app/Contents/MacOS/AppSandbox --headless</pre></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ホスト</th>
+<th>要件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows</td>
+<td>Windows 11 ビルド 22000 以降、対応する x64 版または ARM64 版 AppSandbox、管理者権限、仮想マシン プラットフォーム機能</td>
+</tr>
+<tr class="even">
+<td>macOS</td>
+<td>Apple シリコン、macOS 27 以降、仮想化対応。ヘッドレスで直接起動する場合は <code>sudo</code> による権限昇格が必要</td>
+</tr>
+</tbody>
+</table></div>
+<p>macOS で <code>sudo</code> を使うと、呼び出したユーザーの VM レジストリと復元イメージのキャッシュを利用します。ネイティブの macOS VM は、ログインキーチェーンをロック解除し、ログイン中のユーザーのセッションから起動します。別の root セキュリティセッションでは macOS のインストールや起動に失敗することがあります。ヘッドレスモードでもこの要件は同じです。</p>
+<p>VM はグラフィカルなゲストデスクトップを実行します。ビューアーを開かずにスクリーンショットの撮影やデスクトップ操作の自動化ができます。</p>
+<h2 id="connect-and-discover-capabilities">接続と機能の検出</h2>
+<p>サービスの待ち受けアドレスは <code>127.0.0.1</code>です。AppSandbox は選択したエンドポイントと起動ごとの Bearer トークンを次のファイルに書き込みます。 <code>host.json</code>：</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ホスト</th>
+<th>接続情報ファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows</td>
+<td><code>%ProgramData%\AppSandbox\host.json</code></td>
+</tr>
+<tr class="even">
+<td>macOS</td>
+<td><code>~/Library/Application Support/AppSandbox/host.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ファイルの項目は <code>endpoint</code>、 <code>port</code>、 <code>token</code>、 <code>pid</code>、 <code>version</code>、 <code>apiVersion</code>、 <code>mcpEndpoint</code>、 <code>mcpTransport</code>です。最新の接続情報を使うため、AppSandbox の起動後に読み込んでください。トークンはパスワードと同様に扱います。接続したクライアントは VM を制御し、ホストのファイルにアクセスできます。 <code>host.json</code> とその内容をプロンプト、ログ、バージョン管理に含めないでください。</p>
+<h3 id="python">Python SDK</h3>
+<p><a href="/sdk/app-sandbox-python.zip">Python SDK と 4 つのサンプルをダウンロード（ZIP）</a> して、VM の一覧取得、起動、停止、状態イベントのストリーミングを試せます。</p>
+<p> <a href="/sdk/asb.py"><code>asb.py</code></a> をスクリプトと同じ場所にコピーするか、 <code>tools/headless-api</code> を Python パスに追加します。Python 標準ライブラリだけを使用します。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>import asb
+
+c = asb.connect()
+print(c.host())
+print(c.version()["capabilities"])</pre></div>
+<p><code>asb.connect()</code> は起動中のホストを検出して応答を確認します。接続先を明示するには次を使います。 <code>asb.connect(endpoint=..., token=...)</code>。</p>
+<p>クエリメソッドは解析済みの JSON を返し、HTTP エラー時には <code>asb.ApiError</code> を送出します。例外から取得できるのは <code>status</code> と <code>body</code>です。リソースが存在しない場合の例外は <code>asb.ApiNotFound</code>で、継承元には次も含まれます。 <code>KeyError</code>。アクションメソッドの戻り値は <code>(http_status, body)</code>です。結果を使う前にステータスを確認してください。</p>
+<h3 id="http">HTTP</h3>
+<p>接続情報ファイルの <code>endpoint</code> と組み合わせるルートの基点は <code>/v1</code>です。 <code>Authorization: Bearer &lt;token&gt;</code> は認証が必要なリクエストに、 <code>Content-Type: application/json</code> は JSON 本文を送る場合に指定します。 <code>GET /v1/version</code> は認証不要です。本文に <code>{}</code> を指定するのは、オプションなしの POST または PUT 操作です。</p>
+<p><code>GET /v1/operations</code> は各操作の名前、HTTP メソッド、パス、入力スキーマを含む一覧を返します。Python では <code>c.operations()</code> で一覧を取得し、次のメソッドで操作を実行できます。 <code>c.operation(operation_name, **arguments)</code>。</p>
+<p>HTTP を直接呼び出す場合は <code>operations</code> の中から <code>name</code>で項目を探します。そこで指定された <code>method</code> を使います。対象のパスとそのプレフィックスは <code>path</code>、 <code>/v1</code>です。 <code>{vm_id}</code> などのパスパラメーターは URL 内で置換します。JSON 本文には残りの <code>inputSchema</code> 引数だけを送ります。</p>
+<h3 id="mcp">MCP</h3>
+<ol type="1">
+<li>App Sandbox を開き、 <strong>MCP online</strong> をツールバーで選びます。</li>
+<li> <strong>ChatGPT デスクトップ版</strong>、 <strong>Codex CLI</strong>、 <strong>Claude Code</strong>、 <strong>GitHub Copilot in VS Code</strong> または <strong>Other MCP client</strong>から選び、このコンピューターでクライアントごとの手順に従います。</li>
+<li>新しいセッションを開始し、読み取り専用の確認を依頼します。</li>
+</ol>
+<blockquote>
+<p>App Sandbox の vm_list ツールで VM と現在の状態を一覧表示してください。何も変更しないでください。</p>
+</blockquote>
+<p>手動で設定するには <strong>Streamable HTTP</strong>を選びます。 <code>mcpEndpoint</code> の値を <code>host.json</code> から取得して URL に指定し、 <code>Authorization: Bearer &lt;token&gt;</code> に最新のトークンを入れて送ります。エンドポイントは <code>/mcp</code> で、API と同じリスナーを使います。リモートコネクターからこのコンピューターのループバックアドレスには直接アクセスできません。</p>
+<p>トークンは App Sandbox の再起動ごとに変わります。アプリに表示された起動コマンドを再実行するか、クライアントのヘッダーを更新します。ポートが変わったら URL も更新してください。</p>
+<h3 id="run-a-test-across-vms">複数の VM でテストを実行</h3>
+<p>ワーカーごとに別々の VM を割り当てます。ワーカーの管理と使用できるツールの選択は AI クライアントが行います。ワーカーが 1 台のゲストを操作する間も、別のゲストを使えます。</p>
+<ol type="1">
+<li> <code>api_version</code> でホストの機能を、 <code>vm_list</code> で永続 ID を取得します。各項目の <code>id</code> を指定するパラメーターは <code>vm_id</code>です。 <code>template_list</code> でテンプレート ID を取得します。</li>
+<li>停止中のゲストを起動するには <code>vm_start</code>を使います。 <a href="#status-events">状態イベント</a> を追跡するか、 <code>vm_status</code> を確認して各ゲストがオンラインになるのを待ちます。 <a href="#swarm-manager">Swarm Manager</a> を開くと動作を確認できます。</li>
+<li><a href="#file-transfers">ビルドを転送</a> して完了を確認します。 <a href="#streaming-ssh-sessions">SSH</a> でコマンド出力を、 <code>screenshot</code> でデスクトップの実際の画面を確認します。どちらもゲスト入力の制御権は取得しません。</li>
+<li>UI テストでは対象 VM の <a href="#desktop-input-and-user-control">制御権を要求</a> してから <code>input</code> アクションを送ります。新しいスクリーンショットで結果を確認し、 <code>input_finish</code> で終了して SSH セッションをすべて閉じます。</li>
+</ol>
+<h3 id="mcp-tools">MCP ツール</h3>
+<p> <code>tools/list</code> で接続中のバージョンのツールと引数スキーマを取得します。各 API 操作には対応する MCP ツールがあります。3 つのイベントツールは MCP セッション内の購読を管理します。</p>
+<p>VM の状態を読む例では、サンプル ID を次の値に置き換えます。 <code>id</code> （取得元） <code>vm_list</code>。HTTP での呼び出し例は <code>GET /v1/vm-ids/vm-0123456789abcdef</code>です。MCP では ID を <code>arguments</code> に他のオプションと一緒に指定します。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">コピー</button></div><pre>{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/call",
+  "params": {
+    "name": "vm_status",
+    "arguments": {"vm_id": "vm-0123456789abcdef"}
+  }
+}</pre></div>
+<details>
+<summary>Streamable HTTP クライアントの実装</summary>
+
+<ol type="1">
+<li>JSON-RPC 2.0 の <code>initialize</code> リクエストを <code>/mcp</code> に POST します。リクエスト ID は付け、セッションヘッダーは省きます。対応プロトコルのバージョンは <code>2025-03-26</code>、 <code>2025-06-18</code> と <code>2025-11-25</code>。</li>
+<li>以降のリクエストでは返された <code>Mcp-Session-Id</code> ヘッダーと合意した <code>MCP-Protocol-Version</code>を送ります。Bearer トークンも毎回送ってください。 <code>Origin</code>を送る場合は <code>http://127.0.0.1:&lt;port&gt;</code> または <code>http://localhost:&lt;port&gt;</code> にサーバーのポートを指定します。</li>
+<li> <code>notifications/initialized</code> は ID なしで POST します。応答は HTTP <code>202</code>です。 <code>tools/list</code> と <code>tools/call</code> は ID 付きの POST リクエストとして送ります。</li>
+<li> <code>DELETE /mcp</code> でセッションを終了します。セッションが HTTP <code>404</code>を返したら再初期化し、イベントの購読を更新します。 <code>GET /mcp</code> の戻り値は <code>405</code>です。HTTP イベントストリーミングには次を使います。 <a href="#status-events"><code>GET /v1/events</code></a>。</li>
+</ol>
+</details>
+
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ツールグループ</th>
+<th>ツール</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>検出</td>
+<td><code>api_version</code>、 <code>host_status</code>、 <code>vm_list</code></td>
+</tr>
+<tr class="even">
+<td>Swarm Manager</td>
+<td><code>host_monitors</code>、 <code>grid_open</code>、 <code>grid_fullscreen</code>、 <code>grid_status</code>、 <code>grid_configure</code>、 <code>grid_close</code></td>
+</tr>
+<tr class="odd">
+<td>仮想マシン</td>
+<td><code>vm_status</code>、 <code>vm_create</code>、 <code>vm_edit</code>、 <code>vm_start</code>、 <code>vm_shutdown</code>、 <code>vm_stop</code>、 <code>vm_delete</code></td>
+</tr>
+<tr class="even">
+<td>テンプレート</td>
+<td><code>template_list</code>、 <code>template_status</code>、 <code>template_create</code>、 <code>template_delete</code></td>
+</tr>
+<tr class="odd">
+<td>ビューアー</td>
+<td><code>display_status</code>、 <code>display_configure</code>、 <code>display_open</code>、 <code>display_close</code>、 <code>send_sas</code></td>
+</tr>
+<tr class="even">
+<td>ファイル</td>
+<td><code>file_list</code>、 <code>file_transfer_start</code>、 <code>file_transfer_batch</code>、 <code>file_transfer_list</code>、 <code>file_transfer_status</code>、 <code>file_transfer_cancel</code></td>
+</tr>
+<tr class="odd">
+<td>スクリーンショット</td>
+<td><code>screenshot</code></td>
+</tr>
+<tr class="even">
+<td>デスクトップ入力</td>
+<td><code>input_status</code>、 <code>input_request_control</code>、 <code>input_wait_for_control</code>、 <code>input</code>、 <code>input_finish</code></td>
+</tr>
+<tr class="odd">
+<td>SSH</td>
+<td><code>ssh_info</code>、 <code>ssh_open</code>、 <code>ssh_read</code>、 <code>ssh_write</code>、 <code>ssh_close</code></td>
+</tr>
+<tr class="even">
+<td>スナップショット</td>
+<td><code>snapshot_list</code>、 <code>snapshot_take</code>、 <code>snapshot_delete</code>、 <code>snapshot_rename</code>、 <code>snapshot_delete_branch</code></td>
+</tr>
+<tr class="odd">
+<td>イベント</td>
+<td><code>events_subscribe</code>、 <code>events_read</code>、 <code>events_unsubscribe</code></td>
+</tr>
+<tr class="even">
+<td>ホスト</td>
+<td><code>host_shutdown</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>HTTP ステータスにかかわらずツールの結果を確認します。成功応答の例は HTTP <code>200</code>。</strong> JSON-RPC の失敗時は最上位に <code>error</code>があります。ツール呼び出しが失敗すると <code>result.isError</code> は <code>true</code> になり、API エラーは <code>result.structuredContent.error</code>に入ります。 <code>code</code> と <code>message</code> を読んで再試行を判断してください。</p>
+<p>成功時は <code>result.structuredContent</code>を読みます。スクリーンショットの場合、ここにメタデータが入り、PNG は次の画像ブロックに格納されます。 <code>result.content</code>。SSH の読み取りでは、可読出力がテキストブロックに、元の base64 バイト列が次に入ります。 <code>structuredContent</code>。</p>
+<h3 id="port-configuration">ポートの設定</h3>
+<p>API / MCP 共通の既定ポートは <code>51152</code>です。ポートを指定するには <code>ApiPort</code> を編集します。この項目は既存の <code>[Settings]</code> セクションにあり、設定ファイルは <code>vms.cfg</code>です。同じ場所にあるファイルは <code>host.json</code>です。AppSandbox を閉じた状態で編集します。</p>
+<div class="snippet"><div><span>ini</span><button class="copy" type="button">コピー</button></div><pre>[Settings]
+ApiPort=51152</pre></div>
+<p>指定できるのは次の範囲の整数です。 <code>1</code> ～ <code>65535</code>。起動時に値を読み取り、使用中なら空きポートが見つかるか上限の <code>65535</code>に達するまで 1 ずつ増やします。選んだポートは終了まで固定です。API と MCP の URL はアプリのログと次のファイルに記録されます。 <code>host.json</code>。</p>
+<h3 id="platform-support">プラットフォーム対応状況</h3>
+<p><code>version()["capabilities"]</code> が示す機能は <code>snapshots</code>、 <code>templates</code>、 <code>screenshots</code>、 <code>input</code>、 <code>sshSessions</code>、 <code>gpuSelection</code>、 <code>diskResize</code>、 <code>fileTransfers</code>、 <code>guestOs</code>、 <code>templateGuestOs</code>、 <code>networkModes</code>。 <code>guestOsNames</code> はゲスト識別子を表示名に対応付けます。Mac では <code>metalGpuMemory</code> で App Sandbox Metal GPU のメモリを設定できるかも確認できます。操作やゲスト種別を選ぶ前に機能を確認してください。未対応のホストでもツールが一覧に載ることがあります。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>機能</th>
+<th>Windows ホスト</th>
+<th>macOS ホスト</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ゲスト OS</td>
+<td>Windows 11、Ubuntu 26.04 LTS</td>
+<td>Windows 11、Ubuntu 26.04 LTS、macOS 27</td>
+</tr>
+<tr class="even">
+<td>テンプレート</td>
+<td>Windows ゲスト</td>
+<td>Windows と macOS のゲスト</td>
+</tr>
+<tr class="odd">
+<td>スナップショットとブランチ</td>
+<td>対応</td>
+<td>非対応</td>
+</tr>
+<tr class="even">
+<td>スクリーンショットとデスクトップ入力</td>
+<td>対応</td>
+<td>対応</td>
+</tr>
+<tr class="odd">
+<td>SSH ストリーミングと SSH 鍵の配布</td>
+<td>対応</td>
+<td>対応</td>
+</tr>
+<tr class="even">
+<td>VM ビューアーの開閉</td>
+<td>対応</td>
+<td>対応</td>
+</tr>
+<tr class="odd">
+<td>GPU 選択に使用する項目 <code>gpuId</code></td>
+<td>ホスト GPU</td>
+<td>Windows と Ubuntu では利用可能なら App Sandbox Metal GPU</td>
+</tr>
+<tr class="even">
+<td>ファイルとフォルダーの転送</td>
+<td>対応</td>
+<td>対応</td>
+</tr>
+<tr class="odd">
+<td>ネットワークモード</td>
+<td><code>0</code> なし、 <code>1</code> NAT、 <code>2</code> 外部、 <code>3</code> 内部</td>
+<td><code>1</code> NAT</td>
+</tr>
+</tbody>
+</table></div>
+<p>OS 識別子は <code>windows11</code>、 <code>ubuntu2604lts</code>、 <code>macos27</code>で、順に Windows 11、Ubuntu 26.04 LTS、macOS 27 を選択します。他の Linux ディストリビューションや Ubuntu バージョンには対応しません。 <code>osName</code> と <code>guestOsNames</code> を表示名に使用します。</p>
+<p>Windows と Ubuntu のゲストでは、 <a href="#input-actions">Unicode 文字の直接入力と仮想ゲームパッド</a> を、対応するゲストコンポーネントがあれば利用できます。ネイティブの macOS ゲストでは割り当て済みの物理キーとホストのキーボード配列で表せる文字を入力できます。</p>
+<p>Windows と Ubuntu のスクリーンショットには AppSandbox のゲスト表示コンポーネントが必要です。ネイティブの macOS では VM のディスプレイを使用します。スクリーンショット、SSH、デスクトップ入力はビューアーを閉じていても使えます。</p>
+<h2 id="vm-identity-and-status">VM の識別と状態</h2>
+<p>VM ID の形式は <code>vm-0123456789abcdef</code>、テンプレート ID の形式は <code>template-0123456789abcdef</code>です。VM とテンプレートの操作ではそれぞれ対応するリソース型を使います。 <code>list()</code> は VM を、 <code>templates()</code> は完成したテンプレートを返します。作成中のテンプレートはテンプレート ID で照会します。</p>
+<p>Python の VM メソッドには名前か明示的な <code>vm_id=</code> キーワードを指定できます。テンプレートメソッドに指定できるのは名前または <code>template_id=</code>です。MCP 操作では明示的に <code>vm_id</code> または <code>template_id</code> 引数を指定します。例を示します。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>vm_id = c.vm_id("dev")
+print(c.status(vm_id=vm_id))</pre></div>
+<p>名前は大文字と小文字を区別しません。候補が複数ある場合は検索が拒否されます。複数の呼び出しで同じリソースを指定するには ID を使います。</p>
+<p><code>vm_list</code> は <code>vms</code> 配列を返します。VM の <code>id</code> を指定するパラメーターは <code>vm_id</code>、呼び出し先は <code>vm_status</code>。 <code>template_list</code> は <code>templates</code> 配列に完成したテンプレートを返します。作成中のテンプレートを追跡する場合の指定は <code>id</code> （取得元） <code>template_create</code>。パラメーターは <code>template_id</code>、呼び出し先は <code>template_status</code>。</p>
+<p>両ホストの VM 状態オブジェクトに共通するフィールドは次のとおりです。</p>
+<div class="snippet"><div><span>text</span><button class="copy" type="button">コピー</button></div><pre>id, name, osType, osName, diskDirectory, state, running, agentOnline,
+installComplete, building, progress, sshState, sshPort, ramMb,
+hddGb, cpuCores, gpuMode, networkMode, displayOpen, gpuId, gpuName,
+diskResizeSupported, fileTransferSupported, agentVersion</pre></div>
+<p>Windows で追加されるのは <code>netAdapter</code>、macOS で追加されるのは <code>gpuMemoryMb</code>、 <code>gpuAcceptedMemoryMb</code> と <code>gpuWorkerReady</code>です。ゲストがエージェントのバージョンを報告していない場合、 <code>agentVersion</code> は <code>"unknown"</code>。</p>
+<p>どちらのホストでも、最初に満たす条件で決まるのが <code>state</code>：</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>状態</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>building</code></td>
+<td>ゲストディスクまたはインストールを準備中</td>
+</tr>
+<tr class="even">
+<td><code>booting</code></td>
+<td>VM を起動中</td>
+</tr>
+<tr class="odd">
+<td><code>stopped</code></td>
+<td>電源オフ</td>
+</tr>
+<tr class="even">
+<td><code>stopping</code></td>
+<td>実行中の VM に対するシャットダウン要求を処理中</td>
+</tr>
+<tr class="odd">
+<td><code>installing</code></td>
+<td>電源オン、インストール未完了</td>
+</tr>
+<tr class="even">
+<td><code>booting</code></td>
+<td>インストール済みのゲストが起動し、エージェントを待機中</td>
+</tr>
+<tr class="odd">
+<td><code>online</code></td>
+<td>インストール完了、ゲストエージェントがオンライン</td>
+</tr>
+</tbody>
+</table></div>
+<p>ゲストエージェントは VM 内にインストールされるサービスで、バージョンの報告先は <code>agentVersion</code>です。AI クライアントは別に動作します。</p>
+<p> <code>running</code> で VM の電源が入っているかを、 <code>agentOnline</code> でゲストエージェントが利用可能かを確認します。 <code>building</code> と <code>progress</code> はプロビジョニングの進捗を示します。 <code>displayOpen</code> はビューアーの有無を示します。デスクトップ入力の制御権は次で別途確認します。 <code>input_status()</code>。</p>
+<h2 id="create-and-manage-vms">VM の作成と管理</h2>
+<p><code>create()</code> は非同期で VM を作成し、自動起動します。 <code>202</code> は要求の受理を示します。ポーリングやイベントで進捗を確認してください。インストール時間はゲスト OS とホストのリソースによって変わります。</p>
+<p>この例では Windows ホストに Windows ゲストを作成します。ゲストのアーキテクチャに合うインストールイメージを使います。macOS 上の Windows と Ubuntu には ARM64 イメージが必要です。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>code, created = c.create(
+    name="dev",
+    osType="windows11",
+    imagePath=r"C:\ISOs\Windows.iso",
+    ramMb=8192,
+    cpuCores=4,
+    networkMode=1,
+    gpuMode=1,
+    adminUser="user",
+    adminPass="test123",
+    sshEnabled=True,
+    sshDeployKey=True,
+)
+if code != 202:
+    raise RuntimeError(created)
+vm_id = created["id"]
+print(c.wait_online(vm_id=vm_id, timeout=2400))</pre></div>
+<p>ネイティブ macOS VM では <code>imagePath</code>を省略します。AppSandbox が Apple から macOS 復元イメージを自動ダウンロードし、次回以降はキャッシュを再利用します。作成済みの macOS テンプレートを <code>templateId</code> または <code>templateName</code> で選択して複製することもできます。</p>
+<h3 id="creation-settings">作成時の設定</h3>
+<p>次の JSON フィールドを使えるのは <code>vm_create</code> (<code>POST /v1/vms</code>）または <code>template_create</code> (<code>POST /v1/templates</code>）です。パスは App Sandbox を実行するホスト上を指します。 <code>adminUser</code> と <code>adminPass</code> も必ず指定してください。検出スキーマ上で必須なのは <code>name</code> と <code>osType</code> のみです。</p>
+<p>Windows または Ubuntu の VM を新規作成する際は、ホストに応じてグラフィックスを設定します。</p>
+<ul>
+<li><strong>Windows</strong> では <code>gpuMode</code> に <code>1</code> を指定すると既定の GPU を使用します。個別指定する場合は <code>gpuId</code> （取得元） <code>host_status.gpus</code>を指定します。両方を省くと <code>0</code> （GPU 共有なし）になります。</li>
+<li><strong>Mac</strong> では、両方のフィールドを省略すると Metal が使われます。対象は GPU の <code>defaultFor</code> 配列にあるゲスト種別です。明示的に Metal を選択するには <code>gpuId: "appsandbox-metal"</code>を渡します。 <code>gpuMode: 1</code> だけを設定すると Metal の自動選択が無効になります。</li>
+</ul>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>キー</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>name</code></td>
+<td>必須のゲストホスト名。英字、数字、ハイフンを使用でき、数字のみの名前と先頭・末尾のハイフンは不可。上限は Windows で 15 文字、Ubuntu / macOS で 63 文字。Ubuntu は小文字のみ。VM とテンプレート全体で一意にします。</td>
+</tr>
+<tr class="even">
+<td><code>osType</code></td>
+<td>必須。選択肢は <code>capabilities.guestOs</code>または <code>templateGuestOs</code> （テンプレート作成時）で確認します。 <code>windows11</code>、 <code>ubuntu2604lts</code>または <code>macos27</code> のうちホストが提示した値を使います。</td>
+</tr>
+<tr class="odd">
+<td><code>imagePath</code></td>
+<td>Windows または Ubuntu 26.04 LTS のインストール ISO のホスト上のパス。イメージから作成する場合に必須です。 <code>macos27</code> の場合は省略すると macOS 復元イメージを自動ダウンロードしてキャッシュします。テンプレート利用時も省略します。</td>
+</tr>
+<tr class="even">
+<td><code>templateName</code> / <code>templateId</code></td>
+<td>ゲスト OS に合う作成済みテンプレートを 1 つ選びます。 <code>templateId</code> は <code>template-…</code> 形式の ID を使います。指定方法はどちらか一方のみです。</td>
+</tr>
+<tr class="odd">
+<td><code>diskDirectory</code></td>
+<td>VM 保存先の親ディレクトリ。省略時や空の場合はホストの次の設定を使います。 <code>defaultDiskDirectory</code>。</td>
+</tr>
+<tr class="even">
+<td><code>ramMb</code></td>
+<td>4096 MB 以上の偶数の整数。省略時やゼロの場合はホスト RAM の半分を使い、下限は 4096 MB、上限は 12288 MB です。この上限は自動設定だけに適用され、明示指定ではさらに大きな値を使えます。</td>
+</tr>
+<tr class="odd">
+<td><code>hddGb</code></td>
+<td>Ubuntu 26.04 LTS は最小・既定ともに 40 GB、Windows / macOS は最小・既定ともに 64 GB。省略時とゼロの場合は既定値です。テンプレートの複製時はゲストの最小容量とテンプレートのディスク容量の大きい方が既定値で、テンプレートより小さくはできません。</td>
+</tr>
+<tr class="even">
+<td><code>cpuCores</code></td>
+<td>最小 1。省略時またはゼロの場合は 4。</td>
+</tr>
+<tr class="odd">
+<td><code>gpuMode</code></td>
+<td><code>0</code> なし、 <code>1</code> 既定の GPU モード。高速化の可否はホストとゲストの組み合わせで決まります。</td>
+</tr>
+<tr class="even">
+<td><code>gpuId</code></td>
+<td>ID の選択元は <code>host()["gpus"]</code>です。Mac では <code>appsandbox-metal</code> が Windows または Ubuntu VM 向けに表示されていれば指定します。テンプレートの作成時と macOS ゲストでは省略します。</td>
+</tr>
+<tr class="odd">
+<td><code>gpuMemoryMb</code></td>
+<td>App Sandbox Metal GPU のメモリ割り当て（MiB）。最小値と既定値は 2048。ゼロは既定値を選びます。利用可能な容量は VM の RAM や実行中の他の VM にも左右されます。</td>
+</tr>
+<tr class="even">
+<td><code>networkMode</code></td>
+<td>既定値は <code>1</code> NAT。対応する値の一覧は <code>capabilities.networkModes</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>netAdapter</code></td>
+<td>Windows ホストの外部モードでは、ホストのアダプター名、または既存スイッチの <code>netAdapter</code> 値を使います。取得元は <code>host()</code>。</td>
+</tr>
+<tr class="even">
+<td><code>adminUser</code></td>
+<td>必須のゲストアカウント名。Ubuntu は最大 32 文字で、先頭とそれ以降に使用できる文字は順に <code>[a-z_]</code>、 <code>[a-z0-9_-]</code>です。Windows は最大 20 文字で Windows のアカウント名規則に従い、VM の場合は VM 名と異なる名前を指定します。ネイティブ macOS は UTF-8 で最大 63 バイト。空白や予約名は不可です。</td>
+</tr>
+<tr class="odd">
+<td><code>adminPass</code></td>
+<td>空でないゲストアカウントのパスワードが必須です。Ubuntu は 6 文字以上、UTF-8 で最大 255 バイト。Windows は UTF-16 で最大 127 コード単位。ネイティブ macOS は 4 文字以上、UTF-8 で最大 127 バイト。</td>
+</tr>
+<tr class="even">
+<td><code>testMode</code></td>
+<td>Windows 11 ゲストのみ。セキュアブートを無効にして Windows のテスト署名を有効にします。</td>
+</tr>
+<tr class="odd">
+<td><code>sshEnabled</code></td>
+<td>SSH を設定してループバックポートを転送します。</td>
+</tr>
+<tr class="even">
+<td><code>sshDeployKey</code></td>
+<td>パスワードなしで SSH 接続できるよう AppSandbox の公開鍵を配布します。必須設定は <code>sshEnabled: true</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>isTemplate</code></td>
+<td>VM 作成ルート経由でテンプレートを作成します。 <code>create_template()</code> はテンプレート作成専用のメソッドです。別のテンプレートからは作成できません。</td>
+</tr>
+</tbody>
+</table></div>
+<p>リクエストでは宣言した型の JSON 整数、真偽値、文字列を使います。未知のフィールド、JSON キーの重複、不正な JSON、無効な Unicode、NUL 文字、上限を超える本文は拒否されます。JSON リクエスト本文の上限は 65,535 バイトです。SDK は RAM の値をそのまま送信するので、MB 単位の偶数を指定してください。</p>
+<h3 id="python-methods">Python メソッド</h3>
+<p>以下の VM 用メソッドでは <code>vm_id=...</code> も使用できます。置き換える対象は <code>name</code>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>メソッド</th>
+<th>結果または動作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>version()</code></td>
+<td><code>{product, version, apiVersion, hostOs, capabilities}</code></td>
+</tr>
+<tr class="even">
+<td><code>host()</code></td>
+<td>ホストの容量、VM のリソース合計、 <code>defaultDiskDirectory</code>、 <code>gpus</code></td>
+</tr>
+<tr class="odd">
+<td><code>list()</code></td>
+<td>VM 状態オブジェクト</td>
+</tr>
+<tr class="even">
+<td><code>vm_id(name)</code></td>
+<td>名前を永続 VM ID に解決</td>
+</tr>
+<tr class="odd">
+<td><code>status(name)</code></td>
+<td>VM 1 台の状態オブジェクト</td>
+</tr>
+<tr class="even">
+<td><code>create(**cfg)</code></td>
+<td><code>(status, body)</code>。VM を作成し自動起動</td>
+</tr>
+<tr class="odd">
+<td><code>edit(name, **fields)</code></td>
+<td><code>(status, body)</code>。停止中の VM を編集</td>
+</tr>
+<tr class="even">
+<td><code>start(name, snap_index=-1, branch_index=-1, branch_name=None, open_display=None)</code></td>
+<td><code>(status, body)</code>。現在のディスクまたは対応するスナップショットやブランチから起動</td>
+</tr>
+<tr class="odd">
+<td><code>shutdown(name)</code></td>
+<td><code>(status, body)</code>。通常のシャットダウンを要求</td>
+</tr>
+<tr class="even">
+<td><code>stop(name)</code></td>
+<td><code>(status, body)</code>。強制的に電源をオフ</td>
+</tr>
+<tr class="odd">
+<td><code>delete_vm(name)</code></td>
+<td><code>(status, body)</code>。VM とストレージを削除</td>
+</tr>
+<tr class="even">
+<td><code>wait(name, target_states, timeout=300, interval=2)</code></td>
+<td> <code>state</code> が指定した文字列または状態集合に一致するまでポーリング。 <code>TimeoutError</code> を期限切れ時に送出</td>
+</tr>
+<tr class="odd">
+<td><code>wait_online(name, timeout=900)</code></td>
+<td>次の状態まで待機 <code>online</code></td>
+</tr>
+<tr class="even">
+<td><code>shutdown_daemon(force=False)</code></td>
+<td><code>(status, body)</code>。AppSandbox を停止。強制指定しない限り実行中の VM があれば停止不可</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>host()</code> の戻り値は <code>hostCores</code>、 <code>hostRamMb</code>、 <code>freeGb</code>、 <code>vmCores</code>、 <code>vmRamMb</code>、 <code>vmHddGb</code>、 <code>defaultDiskDirectory</code>、 <code>gpus</code>です。GPU の項目には <code>id</code> と <code>name</code>が含まれます。Windows ではさらに <code>location</code>、Mac の Metal 項目では <code>minMemoryMb</code>、 <code>maxMemoryMb</code>、 <code>defaultMemoryMb</code> と <code>defaultFor</code>も取得できます。VM 作成時には <code>gpuMode</code> と <code>gpuId</code> を両方とも省略すると、次に含まれるゲスト種別で Metal を利用します。 <code>defaultFor</code>。Mac での Windows テンプレート作成にはソフトウェア描画を使います。テンプレートから VM を展開するときに Metal を選んでください。 <code>gpuWorkerReady</code> と <code>gpuAcceptedMemoryMb</code> を実行中の VM の状態で確認すると、有効になったかを検証できます。</p>
+<p><code>edit()</code> で指定できるのは <code>ramMb</code>、 <code>cpuCores</code>、 <code>gpuMode</code>、 <code>gpuId</code>、 <code>networkMode</code>と、プラットフォーム固有の <code>gpuMemoryMb</code> または <code>netAdapter</code>です。 <code>hddGb</code> でディスクを恒久的に拡張するには、対応ゲストエージェントがあり、スナップショットやブランチのない VM が必要です。次回起動時にシステムボリュームが拡張されます。VM は停止して設定のロックを解除しておきます。名前は作成時に固定されます。クエリ失敗時には例外が送出され、アクション失敗時には <code>(status, body)</code> の結果に含まれます。</p>
+<h2 id="templates-snapshots-and-branches">テンプレート、スナップショット、ブランチ</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python メソッド</th>
+<th>結果または動作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>templates()</code></td>
+<td>完成したテンプレート。項目は <code>id</code>、 <code>name</code>、 <code>osType</code>、 <code>osName</code>、 <code>hddGb</code>、 <code>ready</code>、 <code>state</code>、 <code>building</code>、 <code>progress</code></td>
+</tr>
+<tr class="even">
+<td><code>template(name)</code> / <code>template(template_id=...)</code></td>
+<td>作成中を含むテンプレートの状態</td>
+</tr>
+<tr class="odd">
+<td><code>create_template(**cfg)</code></td>
+<td><code>(status, body)</code>。作成設定でテンプレートを作成</td>
+</tr>
+<tr class="even">
+<td><code>delete_template(name)</code> / <code>delete_template(template_id=...)</code></td>
+<td><code>(status, body)</code>。テンプレートを削除、または対応環境で作成をキャンセル</td>
+</tr>
+<tr class="odd">
+<td><code>snapshots(name)</code></td>
+<td>ブランチ情報を含むスナップショット一覧</td>
+</tr>
+<tr class="even">
+<td><code>snapshots_full(name)</code></td>
+<td>スナップショット、 <code>baseBranches</code>、 <code>current: {snapIndex, branchIndex}</code></td>
+</tr>
+<tr class="odd">
+<td><code>snap_take(name, snapname=None)</code></td>
+<td><code>(status, body)</code>。停止中にスナップショットを作成</td>
+</tr>
+<tr class="even">
+<td><code>snap_rename(name, index, new_name, branch_index=-1)</code></td>
+<td><code>(status, body)</code>。スナップショットまたは選択したブランチの名前を変更</td>
+</tr>
+<tr class="odd">
+<td><code>snap_delete(name, index)</code></td>
+<td><code>(status, body)</code>。スナップショットを削除</td>
+</tr>
+<tr class="even">
+<td><code>snap_delete_branch(name, index, branch_index)</code></td>
+<td><code>(status, body)</code>。ブランチを削除</td>
+</tr>
+</tbody>
+</table></div>
+<p>テンプレートは両ホストの Windows ゲストと macOS ホストの macOS ゲストに対応します。スナップショットとブランチには Windows ホストが必要です。依存する VM や実行中のコピーがあると、テンプレートの削除が拒否されることがあります。</p>
+<p>macOS ホストではディスクのインストール中またはテンプレートのコピー中は削除が拒否されます。該当する処理が終わってからリソースを削除してください。</p>
+<p>ブランチ名を指定してスナップショットから起動するとブランチを作成できます。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>c.start("dev", snap_index=2, branch_name="experiment", open_display=False)</pre></div>
+<p> <code>vm_start</code> または HTTP <code>POST /v1/vm-ids/{vm_id}/start</code>では、 <code>snapIndex</code> と組み合わせるのは、新規ブランチなら <code>branchName</code>、既存ブランチの選択なら <code>branchIndex</code> です。3 つとも省略すると現在のディスクから起動します。 <code>snapIndex: -2</code> でベースディスクを指定します。スナップショットツールでは <code>snapshot_index</code> がパスのインデックスです。 <code>snapshot_rename</code> の引数は <code>name</code> と、省略可能な <code>branchIndex</code>。 <code>snapshot_delete_branch</code> の引数は <code>branch_index</code>。</p>
+<p> <code>snap_index=-2</code> でベースディスクのブランチを指定します。ベースディスク自体は削除可能なスナップショットではありません。ブランチの名前変更や削除は可能です。スナップショットとブランチのインデックスには各操作が対応する範囲の整数を指定します。</p>
+<h2 id="swarm-manager">Swarm Manager</h2>
+<p>Swarm Manager には実行中の全 VM が表示されます。 <code>openDisplay: false</code>で起動した VM も対象です。開くと個別のビューアーが 1 つのワークスペースにまとまります。閉じるとゲストを停止せずに List に戻ります。利用には Windows または macOS のデスクトップアプリが必要です。ヘッドレスホストでは <code>501 not_supported</code> がこれらのツールに対して返ります。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>MCP ツール</th>
+<th>引数と結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>host_monitors</code></td>
+<td>取得する項目は <code>monitors</code>です。各項目の内容は <code>id</code>、 <code>name</code>、 <code>primary</code>、デスクトップの範囲（<code>x</code>、 <code>y</code>、 <code>width</code>、 <code>height</code>）と <code>gridFullscreen</code>です。座標はメインディスプレイを基準に右方向と下方向に増加します。</td>
+</tr>
+<tr class="even">
+<td><code>grid_open</code></td>
+<td>通常のウィンドウを開くか全画面表示を解除します。</td>
+</tr>
+<tr class="odd">
+<td><code>grid_fullscreen</code></td>
+<td>指定するのは <code>monitorId</code> （取得元） <code>host_monitors</code>です。 <code>expandedVmId</code> を省くか <code>"all"</code> を指定すると全 VM を表示します。実行中の VM ID を指定するとその VM を拡大します。</td>
+</tr>
+<tr class="even">
+<td><code>grid_status</code></td>
+<td>取得する項目は <code>active</code>、レイアウト、順序付きの <code>panes</code>です。List では次が返ります。 <code>{"active":false}</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>grid_configure</code></td>
+<td>開いているワークスペースの設定を 1 項目以上変更します。</td>
+</tr>
+<tr class="even">
+<td><code>grid_close</code></td>
+<td>VM を停止せず List に戻ります。</td>
+</tr>
+</tbody>
+</table></div>
+<p>たとえば右側のモニターに Swarm Manager を全画面表示し、Windows VM に幅の 60% を割り当てて残りを横に積むよう依頼できます。エージェントは位置でモニターを特定し、 <code>grid_fullscreen</code> にその ID を渡してから、 <code>grid_configure</code> で Windows VM を先頭にします。例の ID は実際に動作中の VM の ID に置き換えてください。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">コピー</button></div><pre>{"layout":"left","mainPercent":60,"order":["vm-0123456789abcdef"],"expandedVmId":"all"}</pre></div>
+<ul>
+<li><code>layout</code> で指定できるのは <code>auto</code>、 <code>grid</code>、 <code>columns</code>、 <code>stack</code>、 <code>left</code>、 <code>right</code>、 <code>top</code> または <code>bottom</code>です。最後の 4 つでは最初の VM をその方向に配置します。 <code>mainPercent</code> は 30～75 の範囲で 5 刻みに設定します。</li>
+<li><code>order</code> には重複のない実行中の VM ID を最大 32 個指定できます。省略した VM はその後に並びます。 <code>[]</code> でライブラリ順に戻します。 <code>expandedVmId</code> の値は VM 1 台の ID または <code>"all"</code>。</li>
+<li><code>reset: true</code> は他の設定を適用する前に既定値を復元します。</li>
+</ul>
+<p>変更は非同期です。受理後は <code>grid_status</code> で要求した状態を、 <code>host_monitors</code> で全画面表示の位置を確認します。移行中に競合が発生したら状態を確認してから再試行します。ペインの範囲（<code>left</code>、 <code>top</code>、 <code>right</code>、 <code>bottom</code>）はホストウィンドウ内の座標です。ゲストの入力には、その VM のスクリーンショット上のピクセルを使います。</p>
+<p>Python と MCP の操作名、引数キーは同じです。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>print(c.operation("host_monitors"))
+print(c.operation("grid_status"))</pre></div>
+<h2 id="file-transfers">ファイル転送</h2>
+<p>確認するのは <code>fileTransferSupported</code> です。対象は <code>vm_status</code> で、コピー前に確認します。これらのツールはゲストのネットワーク、SSH、クリップボード共有なしでビルドの転送やテスト成果物の回収ができます。対応するゲストエージェントが必要です。ファイルの内容はホストとゲスト間で直接転送されます。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>MCP ツール</th>
+<th>追加引数。共通の引数は <code>vm_id</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>file_list</code></td>
+<td> <code>side</code> に <code>host</code> または <code>guest</code>です。 <code>path</code> を省略するとホームディレクトリになります。 <code>nextOffset</code> を <code>offset</code> に指定すると次のページを取得できます。 <code>limit</code> の上限は 512 です。</td>
+</tr>
+<tr class="even">
+<td><code>file_transfer_start</code></td>
+<td> <code>direction</code> に <code>toGuest</code> または <code>fromGuest</code>、 <code>mode</code> に <code>file</code> または <code>directory</code>、 <code>hostPath</code> と <code>guestPath</code> には転送先の名前を含む正確なパスを指定します。</td>
+</tr>
+<tr class="odd">
+<td><code>file_transfer_batch</code></td>
+<td>同じ方向と 2 つのディレクトリパスを使います。 <code>items</code> には直下の子要素を最大 128 個指定し、各要素に必要なのは <code>name</code> と <code>mode</code>。</td>
+</tr>
+<tr class="even">
+<td><code>file_transfer_list</code></td>
+<td>VM の最近の転送を一覧表示します。</td>
+</tr>
+<tr class="odd">
+<td><code>file_transfer_status</code></td>
+<td>返された <code>transferId</code> を指定するパラメーターは <code>transfer_id</code>です。一括処理の結果では各項目の ID が次に入ります。 <code>transfers</code>。</td>
+</tr>
+<tr class="even">
+<td><code>file_transfer_cancel</code></td>
+<td>指定するのは <code>transfer_id</code>です。その後、ジョブが終わるまで状態を確認します。</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>file_list</code> の戻り値は <code>path</code>、 <code>entries</code>、 <code>totalEntries</code> と <code>nextOffset</code>です。 <code>nextOffset</code> が null になったらページ取得を終了します。</p>
+<ol type="1">
+<li>開始要求や一括要求が成功すると HTTP <code>202</code>が返ります。単一コピーでは次の ID を持つジョブが返ります。 <code>transferId</code>。一括処理では <code>transfers</code> 配列に各項目のジョブが 1 件ずつ入ります。各 VM が同時に実行できるコピーは 1 件です。</li>
+<li>ポーリング先は <code>file_transfer_status</code> です。同じ <code>vm_id</code> と各 <code>transfer_id</code>を使います。状態が <code>queued</code>、 <code>running</code> と <code>cancelling</code> なら未完了です。進捗情報は <code>bytesTransferred</code>、 <code>bytesTotal</code> （判明するまでは null）、 <code>filesCompleted</code> と <code>bytesPerSecond</code>。</li>
+<li>コピー成功を示すのは <code>completed</code> だけです。 <code>failed</code> または <code>cancelled</code>の場合はジョブの <code>errorName</code>、 <code>errorCode</code> と <code>error</code> を確認します。状態要求が次の HTTP ステータスを返した場合も同様です。 <code>200</code>。</li>
+</ol>
+<p>既存の転送先は上書きされません。 <code>symbolic_links_present</code>の場合は、リンクを除外するかキャンセルするかをユーザーに確認します。再試行で <code>skipSymbolicLinks: true</code> を指定できるのは、ユーザーが除外を選んだ場合だけです。</p>
+<p>Python メソッド名は同じです。 <code>host_path</code>、 <code>guest_path</code> と <code>skip_symbolic_links</code> をキーワード引数に使います。</p>
+<h2 id="viewers-and-screenshots">ビューアーとスクリーンショット</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python メソッド</th>
+<th>結果または動作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>display_status(name)</code></td>
+<td>ビューアーを開かずにビューアーとゲストの画面設定を取得</td>
+</tr>
+<tr class="even">
+<td><code>configure_display(name, fullscreen=..., hdr_enabled=..., automatically_disable_extra_displays=...)</code></td>
+<td>対応するオプションを 1 つ以上設定</td>
+</tr>
+<tr class="odd">
+<td><code>send_sas(name)</code></td>
+<td>対応する Windows ゲストで Ctrl+Alt+Del を要求</td>
+</tr>
+<tr class="even">
+<td><code>display_ready(name)</code></td>
+<td>画面を開く準備ができているか</td>
+</tr>
+<tr class="odd">
+<td><code>open_display(name)</code></td>
+<td><code>(status, body)</code>。ローカルビューアーを開くかフォーカスを移動</td>
+</tr>
+<tr class="even">
+<td><code>close_display(name)</code></td>
+<td><code>(status, body)</code>。ローカルビューアーを閉じる</td>
+</tr>
+<tr class="odd">
+<td><code>screenshot(name, timeout_ms=5000)</code></td>
+<td><code>(status, body)</code>。ネイティブ解像度の PNG を撮影</td>
+</tr>
+</tbody>
+</table></div>
+<p>すべてのメソッドで指定できるのは <code>vm_id=...</code>です。ビューアーは VM のデスクトップを表示するホスト上のウィンドウです。閉じてもゲストは動作を続けます。開くにはゲストの画面が準備済みで、ホストセッションがウィンドウを表示できる必要があります。AppSandbox が非対話型セッションで動いている場合、 <code>open_display</code> の戻り値は <code>409 no_display</code>。</p>
+<p> <code>start(name, open_display=False)</code> （Python）または <code>openDisplay: false</code> と <code>vm_start</code> の組み合わせで、個別のビューアーを開かずに起動します。ビューアーを閉じても VM と入力タスクは動き続けます。Swarm Manager では <code>display_open</code> で VM を表示できます。 <code>display_close</code> でもペインは開いたままです。 <code>grid_close</code> でワークスペースを終了します。</p>
+<p>取得する項目は <code>display_status</code> です。変更の送信前と適用の確認時に取得します。 <code>display_open</code> は <code>202</code> と <code>displayOpen: false</code> の組み合わせをペインの表示準備中に返すことがあります。 <code>display_status.open</code> を確認してから全画面表示を設定します。</p>
+<ul>
+<li><code>open</code> と <code>ready</code> はそれぞれビューアーの有無と画面の準備状態を示します。 <code>fullscreen</code> を表示中の個別ビューアーで変更するには <code>display_configure</code>を呼び出します。 <code>grid_fullscreen</code> は Swarm Manager 用です。</li>
+<li><code>hdrEnabled</code> と <code>automaticallyDisableExtraDisplays</code> は対応をゲストが報告するまで null です。真偽値として報告される項目だけを設定してください。HDR と追加画面の保存設定は別々の要求で送ります。HDR の制御には対応する Windows または Ubuntu ゲストが必要です。</li>
+<li> <code>send_sas</code> を呼び出すのは <code>sasSupported</code> が true の場合だけです。要求が受理されたら、スクリーンショットで Windows セキュリティ画面を確認してください。</li>
+</ul>
+<p>スクリーンショットはビューアーを閉じていても撮影でき、入力制御権を取得しません。HTTP と MCP で指定できるのは <code>timeoutMs</code> で、範囲は 1～10000（既定値 5000）です。HTTP 応答は 2 フィールドの JSON オブジェクトです。</p>
+<div class="snippet"><div><span>text</span><button class="copy" type="button">コピー</button></div><pre>metadata: vmId, vm, osType, osName, width, height, stride, frameSeq,
+          gpuSharingActive, elapsedMs
+image:    mimeType, data</pre></div>
+<p><code>image.mimeType</code> は <code>image/png</code> と <code>image.data</code> は base64 でエンコードした PNG データです。MCP では PNG を画像コンテンツとして、メタデータを構造化コンテンツとして返します。API は画像をメモリ上に返します。クライアントで明示的に保存する例を示します。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>import base64
+from pathlib import Path
+
+code, capture = c.screenshot("dev")
+if code != 200:
+    raise RuntimeError(capture)
+Path("desktop.png").write_bytes(base64.b64decode(capture["image"]["data"]))</pre></div>
+<p><code>timeout_ms</code> で指定できるのは <code>1</code> ～ <code>10000</code>です。表示切り替え時は一時的に撮影できないことがあります。撮影に失敗したら再試行できます。</p>
+<h2 id="desktop-input-and-user-control">デスクトップ入力とユーザーによる制御</h2>
+<p>VM ごとにユーザーとエージェントの入力セッションがあります。1 台につきワーカーを 1 つ割り当てます。一度にデスクトップへ入力できるのはどちらか一方です。エージェントは制御権を要求する際に、自身の <code>identity</code>、モデルの提供元と名前を表す <code>vendor</code>、 <code>model</code>、タスクの <code>purpose</code> を渡します。 <code>unknown</code> を使うのはベンダーやモデルの情報が不明な場合です。識別名、ベンダー、モデルは各 80 文字まで、目的は 300 文字までです。いずれも空にはできません。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python メソッド</th>
+<th>結果または動作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>input_status(name)</code></td>
+<td>現在の制御権、タスクの状態、エージェントの詳細、カーソル、ビューアーの有無</td>
+</tr>
+<tr class="even">
+<td><code>input_request_control(name, identity=..., vendor=..., model=..., purpose=...)</code></td>
+<td><code>(status, body)</code>。デスクトップ作業を開始</td>
+</tr>
+<tr class="odd">
+<td><code>input_wait_for_control(name, timeout_ms=30000)</code></td>
+<td><code>(status, body)</code>。強制的に引き継がず、制御権の取得かタスク完了を待機</td>
+</tr>
+<tr class="even">
+<td><code>input(name, actions=[...])</code></td>
+<td><code>(status, body)</code>。複数のアクションをまとめて送信</td>
+</tr>
+<tr class="odd">
+<td><code>input_finish(name)</code></td>
+<td><code>(status, body)</code>。作業を終了またはキャンセルを確認し、制御権を返して入力のオーバーレイを非表示にする</td>
+</tr>
+</tbody>
+</table></div>
+<p>すべてのメソッドで指定できるのは <code>vm_id=...</code>です。 <code>agent_has_control</code> を入力の送信前に確認します。作業中のエージェントの識別名、ベンダー、モデル、目的、カーソルがビューアーに表示されます。ユーザーはビューアーのマウス操作メニューから次の操作ができます。</p>
+<ul>
+<li><strong>Take control</strong> エージェントの入力を一時停止し、ゲストを直接操作します。</li>
+<li><strong>Return control</strong> 未完了のエージェントタスクを再開します。</li>
+<li><strong>Stop agent</strong> タスクをキャンセルします。</li>
+</ul>
+<p> <code>409 user_has_control</code>が返ったら入力を停止し、 <code>input_wait_for_control</code>で待ちます。ユーザーが Return control を選ぶ必要があります。HTTP と MCP で使用するフィールドは <code>timeoutMs</code> （1～60000、既定値 30000）です。制御権が返る前に待機時間が切れる場合があるので、フラグを確認してください。 <code>410 agent_cancelled</code>が返ったら <code>input_finish</code> で確認して終了します。次のタスクは必ずユーザーから新しい指示を受けてから開始します。 <code>input_finish</code> は作業の完了時や中断時に呼び出します。</p>
+<p>入力状態に含まれる項目は <code>state</code> (<code>agent</code>、 <code>user</code>または <code>available</code>), <code>vmId</code>、 <code>vm</code>、 <code>generation</code>、 <code>work_id</code>、 <code>agent_has_control</code>、 <code>agent_waiting_for_control</code>、 <code>user_has_control</code>、 <code>agent_finished</code>、 <code>agent_cancelled</code>、 <code>revoked</code>、 <code>viewer_open</code>、 <code>viewer_focused</code>です。実行中のタスクの詳細は <code>identity</code>、 <code>vendor</code>、 <code>model</code>、 <code>purpose</code>。 <code>cursor</code> は不明なら null で、それ以外は次を含みます。 <code>xNormalized</code>、 <code>yNormalized</code>、 <code>range: 65535</code>。</p>
+<h3 id="input-actions">入力アクション</h3>
+<p>各リクエストに含める <code>actions</code>は 1～128 件のアクションの配列です。ネイティブ解像度のスクリーンショット上のピクセル座標を送り、移動やクリックごとにその画面の <code>width</code> と <code>height</code> を指定します。マウスボタンの番号は <code>0</code> が左、 <code>1</code> が右、 <code>2</code> が中央です。キーには PC セット 1 のスキャンコードを使います。 <code>down</code> の既定値は true、 <code>extended</code> の既定値は false です。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>アクション</th>
+<th>フィールド</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>move</code></td>
+<td><code>x</code>、 <code>y</code>、 <code>width</code>、 <code>height</code></td>
+</tr>
+<tr class="even">
+<td><code>click</code></td>
+<td><code>x</code>、 <code>y</code>、 <code>width</code>、 <code>height</code>、省略可能な <code>button</code>。ボタンを押して離す</td>
+</tr>
+<tr class="odd">
+<td><code>button</code></td>
+<td><code>button</code>、 <code>down</code>。現在位置でボタンを押すか離す</td>
+</tr>
+<tr class="even">
+<td><code>scroll</code></td>
+<td><code>delta</code>、範囲は <code>-12000</code> ～ <code>12000</code></td>
+</tr>
+<tr class="odd">
+<td><code>key</code></td>
+<td><code>scan</code> の範囲は <code>1</code> ～ <code>255</code>、 <code>down</code>、 <code>extended</code></td>
+</tr>
+<tr class="even">
+<td><code>text</code></td>
+<td><code>text</code>。ホストのキーボード配列で物理キーを入力</td>
+</tr>
+<tr class="odd">
+<td><code>unicode</code></td>
+<td><code>text</code> に Windows または Ubuntu で直接入力する文字を指定</td>
+</tr>
+<tr class="even">
+<td><code>gamepad</code></td>
+<td>Windows または Ubuntu の 1 スロット分のコントローラーの全状態</td>
+</tr>
+</tbody>
+</table></div>
+<p> <code>key</code> はショートカットに、 <code>text</code> はホストのキーボード配列に従った入力に使います。 <code>unicode</code> なら <code>東京 café</code> などの文字を配列に依存せず直接入力できます。先に入力欄にフォーカスを合わせてください。Ubuntu ではログイン後に対応する GNOME セッションが必要です。古い Windows ゲストコンポーネントは、送信に成功しても Unicode 入力を無視することがあります。実際の入力結果を確認してください。ネイティブ macOS ゲストで使えるのは割り当て済みのキーと、配列で表せる <code>text</code> のみです。</p>
+<p>例として制御権を取得して入力欄にフォーカスを合わせたら、 <code>input</code> ツールの <code>actions</code> 配列で次のアクションを渡します。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">コピー</button></div><pre>{"type":"unicode","text":"東京 café"}</pre></div>
+<p>座標は指定した画面サイズ内に収めます。指定できる幅は <code>2</code> ～ <code>7680</code>、高さは <code>2</code> ～ <code>4320</code>です。1 バッチあたり <code>text</code> と <code>unicode</code> の各アクションで合計 4096 文字まで送れます。</p>
+<p>制御権の取得後に Enter を押して離すバッチの例です。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>code, result = c.input("dev", actions=[
+    {"type": "key", "scan": 28, "down": True},
+    {"type": "key", "scan": 28, "down": False},
+])</pre></div>
+<p>入力成功時に返るのは <code>handledActions</code>、 <code>acknowledgement</code>、 <code>control</code>です。確認応答は <code>injector_processed</code> がゲストの入力ヘルパー経由、 <code>virtual_device_dispatched</code> がネイティブ macOS の場合です。確認応答は入力が送信されたことを示します。ゲストアプリの処理完了はスクリーンショットやゲストの出力で確認してください。</p>
+<h3 id="virtual-gamepads">仮想ゲームパッド</h3>
+<p>対応する Windows または Ubuntu ゲストでは、 <code>gamepad</code> アクションごとに 1 スロットの状態全体を置き換えます。省略したボタンや軸はニュートラルに戻ります。スロットの既定値は 0 で、範囲は 0～3 です。 <code>connected</code> を false にし、アクティブな入力を残さなければ切断できます。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>フィールド</th>
+<th>値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>buttons</code></td>
+<td>次のリストから重複なしで指定 <code>a</code>、 <code>b</code>、 <code>x</code>、 <code>y</code>、 <code>up</code>、 <code>down</code>、 <code>left</code>、 <code>right</code>、 <code>lb</code>、 <code>rb</code>、 <code>ls</code>、 <code>rs</code>、 <code>menu</code>、 <code>view</code>、 <code>guide</code>、 <code>share</code></td>
+</tr>
+<tr class="even">
+<td><code>lx</code>、 <code>ly</code>、 <code>rx</code>、 <code>ry</code></td>
+<td>スティックの各軸は −32768～32767。Y の正方向は上。</td>
+</tr>
+<tr class="odd">
+<td><code>lt</code>、 <code>rt</code></td>
+<td>トリガーは 0～1023</td>
+</tr>
+</tbody>
+</table></div>
+<p>コントローラーの入力案内を試すために送る内容は <code>{"type":"gamepad","slot":0}</code> です。これを入れる配列は <code>actions</code>。デバイスの起動前に確認応答が返ることがあります。 <code>input_status</code> の <code>gamepads[0].active</code> と <code>gamepadError</code>を確認してください。接続後に <code>"buttons":["a"]</code>を含む状態を送り、ニュートラル状態でボタンを離します。 <code>motorSequence</code>、 <code>low</code>、 <code>high</code>、 <code>leftTrigger</code>、 <code>rightTrigger</code> と <code>durationMs</code> を該当スロットで調べると振動フィードバックを確認できます。</p>
+<h2 id="ssh-and-key-deployment">SSH と鍵の配布</h2>
+<p>VM の作成時に <code>sshEnabled=True</code> と <code>sshDeployKey=True</code> を指定すると SSH が設定され、AppSandbox の公開鍵が配布されます。鍵の配布には SSH が有効であることが必要です。鍵ペアの保存先は <code>ssh/</code> で、接続情報ファイルと同じ階層にあります。 <code>asb.key_path()</code> は秘密鍵のパスを返します。</p>
+<p><code>ssh_info(name)</code> の戻り値は <code>host</code>、 <code>port</code>、 <code>user</code>、 <code>sshState</code>、 <code>enabled</code>、 <code>keyDeployed</code>です。SSH の状態値は <code>0</code> が無効、 <code>1</code> がインストール中、 <code>2</code> が準備完了、 <code>3</code> が失敗、 <code>4</code> が鍵配布済みで準備完了です。ループバック転送による接続にはゲスト側のネットワークは不要です。</p>
+<p>通常の SSH クライアントでは次の接続情報を使えます。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>import subprocess
+
+info = c.ssh_info("dev")
+subprocess.run([
+    "ssh", "-i", asb.key_path(), "-p", str(info["port"]),
+    "%s@%s" % (info["user"], info["host"]), "hostname",
+], check=True)</pre></div>
+<h3 id="streaming-ssh-sessions">SSH ストリーミングセッション</h3>
+<p>MCP、HTTP、Python から、標準入力、標準出力、標準エラー出力が独立したホスト管理の SSH セッションを開けます。デスクトップの入力制御権は取得せず、オーバーレイも表示しません。ホストにシステムの OpenSSH クライアントがあり、ゲストに AppSandbox の鍵が配布済みである必要があります。使用後は各セッションを閉じてください。</p>
+<p>セッション ID は <code>sshSessionId</code> （取得元） <code>ssh_open</code>。渡す引数名は <code>ssh_session_id</code> です。以降の呼び出しには同じ <code>vm_id</code>を使います。HTTP では両 ID を URL に指定します。読み取りタイムアウトを設定するにはセッションの <code>/read</code> ルートに <code>timeoutMs</code> （既定値 1000）を指定して POST します。 <code>ssh_open</code> の戻り値は <code>ssh_session_limit_reached</code>であれば、終了済みセッションの出力を読み切るか、未使用のセッションを閉じてから新しいセッションを開きます。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Python メソッド</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ssh_open(name, command="", pty=False)</code></td>
+<td><code>(status, body)</code> に <code>vmId</code>、 <code>sshSessionId</code>、 <code>closed: false</code></td>
+</tr>
+<tr class="even">
+<td><code>ssh_read(name, ssh_session_id, timeout_ms=1000)</code></td>
+<td><code>(status, body)</code> に ID と <code>running</code>、 <code>exitCode</code>、 <code>stdinError</code>、 <code>stdoutBase64</code>、 <code>stderrBase64</code></td>
+</tr>
+<tr class="odd">
+<td><code>ssh_write(name, ssh_session_id, data="", close_stdin=False)</code></td>
+<td><code>(status, body)</code> に ID と <code>queuedBytes</code>、 <code>stdinClosing</code></td>
+</tr>
+<tr class="even">
+<td><code>ssh_close(name, ssh_session_id)</code></td>
+<td><code>(status, body)</code> に ID と <code>closed: true</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>すべてのメソッドで指定できるのは <code>vm_id=...</code>。 <code>ssh_read</code> の待機時間は <code>0</code> ～ <code>10000</code> ミリ秒です。 <code>running: true</code> で出力が空ならコマンドはまだ実行中です。 <code>running</code> が false になり、両方のストリームが空になるまで読み取ります。ホストは出力を読み切ったセッションを回収します。 <code>ssh_close</code> は途中で終了する場合にも後処理として使います。</p>
+<p>PowerShell などの対話型プログラムでは <code>pty: true</code> を指定した <code>ssh_open</code> (<code>pty=True</code> を Python で指定）を使います。Enter には復帰文字（<code>\r</code>）を送ります。ターミナルモードでは入力のエコー、エスケープシーケンス、標準出力と標準エラー出力の統合が発生することがあります。終了前にシェルを抜けます。入力が不要なコマンドでは <code>pty</code> をオフにし、セッションを開いた直後に標準入力を閉じます。</p>
+<p><code>ssh_write</code> では Python の <code>str</code> を UTF-8 テキストとして、 <code>bytes</code> をバイナリ標準入力として受け取ります。HTTP / MCP では <code>stdin</code> または <code>stdinBase64</code>のいずれか一方を使います。 <code>closeStdin: true</code> はキュー内のデータの書き込み後に標準入力を閉じます。空の書き込みだけでは何も送られません。 <code>close_stdin=True</code> を使うと追加の入力なしで EOF を通知できます。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>c.ssh_write("dev", ssh_session_id, data=b"", close_stdin=True)</pre></div>
+<p>書き込みは非同期にキューに入ります。 <code>stdinError</code> を読み取り結果で確認し、標準入力への送信失敗を検出します。JSON 本文の上限を守り、大きな入力は分割してください。ホストは最大 16 の SSH セッションに対応し、入力キューには上限があります。1 回の読み取りで取得できる出力はストリームごとに最大 65,536 バイトです。</p>
+<p>この例では <code>hostname</code> を実行中の VM で実行して出力を読み取ります。</p>
+<div class="snippet"><div><span>Python</span><button class="copy" type="button">コピー</button></div><pre>import base64
+import sys
+
+code, opened = c.ssh_open("dev", command="hostname")
+if code != 200:
+    raise RuntimeError(opened)
+session_id = opened["sshSessionId"]
+try:
+    code, result = c.ssh_write("dev", session_id, close_stdin=True)
+    if code != 200:
+        raise RuntimeError(result)
+    while True:
+        code, output = c.ssh_read("dev", session_id)
+        if code != 200:
+            raise RuntimeError(output)
+        stdout = base64.b64decode(output["stdoutBase64"])
+        stderr = base64.b64decode(output["stderrBase64"])
+        sys.stdout.buffer.write(stdout)
+        sys.stderr.buffer.write(stderr)
+        if not output["running"] and not stdout and not stderr:
+            print("Exit code:", output["exitCode"])
+            break
+finally:
+    c.ssh_close("dev", session_id)</pre></div>
+<h2 id="status-events">状態イベント</h2>
+<p>HTTP の Server-Sent Events の配信先は <code>/v1/events</code>です。Python の <code>events()</code> は解析済みの辞書を返し、待機中は処理をブロックします。クライアントの他の処理を継続するには、バックグラウンドスレッドで反復処理します。</p>
+<p>イベント名には <code>vmListChanged</code>、 <code>vmStateChanged</code>、 <code>vmProgress</code>、 <code>templateStateChanged</code>、 <code>templateProgress</code>、 <code>alert</code>などがあります。状態と進捗のイベントには VM ID またはテンプレート ID が含まれます。 <code>vmListChanged</code> は一覧の更新が必要なことを示し、 <code>alert</code> はメッセージを含みます。例を示します。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">コピー</button></div><pre>{"event": "vmStateChanged", "id": "vm-0123456789abcdef", "name": "dev", "running": true}</pre></div>
+<p>MCP では同じセッションを使い続けます。</p>
+<ol type="1">
+<li> <code>events_subscribe</code> を作業開始前に呼び出します。購読は現在のイベントカーソルから始まります。初期状態は現在のステータスを取得して確認します。</li>
+<li> <code>events_read</code> には <code>timeoutMs</code> （0～30000、既定値 1000）と <code>maxEvents</code> （1～64、既定値 64）を指定します。 <code>timeoutMs: 0</code> で待機せずにポーリングします。同一セッションで待機できる読み取りは 1 件だけです。</li>
+<li> <code>events</code> を処理して <code>pendingEvents</code> と <code>droppedEvents</code>を確認します。応答には <code>subscribed</code>、 <code>connected</code>、 <code>streamEnded</code> と <code>streamError</code>も含まれます。 <code>events_unsubscribe</code> を終了時に呼び出します。</li>
+</ol>
+<p>イベントの再送は保証されません。再接続後、イベントの欠落時、ストリームの終了時には、現在の VM またはテンプレートの状態を再取得してください。 <code>status()</code>/<code>wait()</code> でライフサイクルを、 <code>input_status()</code> でデスクトップ入力の制御権を管理します。</p>
+<h2 id="http-routes">HTTP ルート</h2>
+<p>次のパスの基準は <code>/v1</code>です。VM の下位ルートには <code>/vms/{name}</code> も使用できます。置き換える対象は <code>/vm-ids/{vm_id}</code>。テンプレートリソースには <code>/templates/{name}</code> も使用できます。置き換える対象は <code>/template-ids/{template_id}</code>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>メソッド</th>
+<th>パス</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GET</td>
+<td><code>/version</code>、 <code>/host</code>、 <code>/operations</code></td>
+<td>バージョンと機能、ホストの容量、操作一覧</td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td><code>/host/monitors</code></td>
+<td>ホストモニターと全画面表示の配置を取得</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/host/grid/window</code></td>
+<td>ウィンドウで Swarm Manager を開く</td>
+</tr>
+<tr class="even">
+<td>GET, POST, PUT, DELETE</td>
+<td><code>/host/grid</code></td>
+<td>Swarm Manager の状態取得、全画面表示、設定、終了</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td><code>/vms</code></td>
+<td>VM 一覧を取得</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vms</code></td>
+<td>VM を作成</td>
+</tr>
+<tr class="odd">
+<td>GET, PUT</td>
+<td><code>/vm-ids/{vm_id}</code></td>
+<td>VM の状態取得または編集</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/start</code></td>
+<td>VM を起動。任意でスナップショットやブランチと <code>openDisplay</code> の設定を指定</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/shutdown</code></td>
+<td>通常のシャットダウン</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/stop</code></td>
+<td>強制停止</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/delete</code></td>
+<td>VM を削除</td>
+</tr>
+<tr class="even">
+<td>GET, POST</td>
+<td><code>/templates</code></td>
+<td>完成したテンプレートの一覧取得または新規作成</td>
+</tr>
+<tr class="odd">
+<td>GET, DELETE</td>
+<td><code>/template-ids/{template_id}</code></td>
+<td>テンプレートの取得・削除、または対応環境で作成をキャンセル</td>
+</tr>
+<tr class="even">
+<td>GET, POST, PUT, DELETE</td>
+<td><code>/vm-ids/{vm_id}/display</code></td>
+<td>ビューアーの状態取得、表示、フォーカス、設定、終了</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/sas</code></td>
+<td>対応する Windows ゲストで Ctrl+Alt+Del を要求</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/files/list</code></td>
+<td>ホストまたはゲストのファイルを参照</td>
+</tr>
+<tr class="odd">
+<td>GET, POST</td>
+<td><code>/vm-ids/{vm_id}/files/transfers</code></td>
+<td>転送の一覧取得、ファイルやディレクトリのコピーをキューに追加</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/files/transfers/batch</code></td>
+<td>複数のファイルやディレクトリをキューに追加</td>
+</tr>
+<tr class="odd">
+<td>GET, DELETE</td>
+<td><code>/vm-ids/{vm_id}/files/transfers/{transfer_id}</code></td>
+<td>進捗確認またはキャンセル要求</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/screenshot</code></td>
+<td>メタデータと base64 形式の PNG を含む JSON。任意で <code>timeoutMs</code></td>
+</tr>
+<tr class="odd">
+<td>GET, POST</td>
+<td><code>/vm-ids/{vm_id}/input</code></td>
+<td>入力状態または <code>actions</code> バッチ</td>
+</tr>
+<tr class="even">
+<td>POST, DELETE</td>
+<td><code>/vm-ids/{vm_id}/input/control</code></td>
+<td>制御権の要求または作業の終了</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/input/wait</code></td>
+<td>制御権を待機。任意で <code>timeoutMs</code></td>
+</tr>
+<tr class="even">
+<td>GET</td>
+<td><code>/vm-ids/{vm_id}/sshInfo</code></td>
+<td>SSH 接続情報</td>
+</tr>
+<tr class="odd">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/ssh/sessions</code></td>
+<td>SSH セッションの開始。任意で <code>command</code> と <code>pty</code></td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/vm-ids/{vm_id}/ssh/sessions/{ssh_session_id}/read</code></td>
+<td>標準出力、標準エラー出力、終了状態の取得。任意で <code>timeoutMs</code></td>
+</tr>
+<tr class="odd">
+<td>GET, POST, DELETE</td>
+<td><code>/vm-ids/{vm_id}/ssh/sessions/{ssh_session_id}</code></td>
+<td>読み取り、標準入力への書き込み、セッションの終了</td>
+</tr>
+<tr class="even">
+<td>GET, POST</td>
+<td><code>/vm-ids/{vm_id}/snapshots</code></td>
+<td>スナップショットの一覧取得または作成</td>
+</tr>
+<tr class="odd">
+<td>PUT, DELETE</td>
+<td><code>/vm-ids/{vm_id}/snapshots/{snapshot_index}</code></td>
+<td>スナップショットの名前変更または削除</td>
+</tr>
+<tr class="even">
+<td>DELETE</td>
+<td><code>/vm-ids/{vm_id}/snapshots/{snapshot_index}/branches/{branch_index}</code></td>
+<td>ブランチを削除</td>
+</tr>
+<tr class="odd">
+<td>GET</td>
+<td><code>/events</code></td>
+<td>SSE イベントストリーム</td>
+</tr>
+<tr class="even">
+<td>POST</td>
+<td><code>/shutdown</code></td>
+<td>AppSandbox を停止。任意で <code>force</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="http-status-and-errors">HTTP ステータスとエラー</h2>
+<p>HTTP <code>202</code> はホストが要求を受理したことを示します。結果に依存する処理を行う前に状態を確認してください。MCP で操作のデータが返る場所は <code>result.structuredContent</code>。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>受理された操作</th>
+<th>応答</th>
+<th>確認方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VM の作成、起動、シャットダウン、停止、削除</td>
+<td><code>ok</code>、 <code>accepted</code>、 <code>action</code>、 <code>id</code>、 <code>name</code></td>
+<td><code>vm_status</code> または <code>vm_list</code></td>
+</tr>
+<tr class="even">
+<td>テンプレートの作成または削除</td>
+<td>同じフィールドにテンプレート ID を使用</td>
+<td><code>template_status</code> または <code>template_list</code></td>
+</tr>
+<tr class="odd">
+<td>Windows でのスナップショットやブランチの変更</td>
+<td>同じフィールドに VM ID を使用</td>
+<td><code>snapshot_list</code></td>
+</tr>
+<tr class="even">
+<td>Swarm Manager の変更</td>
+<td><code>accepted: true</code></td>
+<td><code>grid_status</code> と <code>host_monitors</code></td>
+</tr>
+<tr class="odd">
+<td>ファイル転送の開始または一括処理</td>
+<td>単一ジョブまたは <code>transfers</code> 配列</td>
+<td><code>file_transfer_status</code> をジョブごとに実行</td>
+</tr>
+<tr class="even">
+<td>表示設定またはビューアーの起動待ち</td>
+<td><code>ok</code>、 <code>accepted</code></td>
+<td><code>display_status</code></td>
+</tr>
+<tr class="odd">
+<td>Ctrl+Alt+Del</td>
+<td><code>ok</code>、 <code>accepted</code></td>
+<td><code>screenshot</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>状態の照会、VM の編集、スクリーンショット、入力、SSH 呼び出しの成功時は HTTP <code>200</code>です。成功した <code>host_shutdown</code> の戻り値は <code>200</code> と <code>stopping: true</code>。</p>
+<p>エラーは次の形式で返ります。</p>
+<div class="snippet"><div><span>json</span><button class="copy" type="button">コピー</button></div><pre>{"error": {"code": "invalid_arg", "message": "Invalid operation arguments or guest response."}}</pre></div>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ステータス</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>200</code></td>
+<td>クエリまたは同期操作が成功</td>
+</tr>
+<tr class="even">
+<td><code>202</code></td>
+<td>処理要求を受理</td>
+</tr>
+<tr class="odd">
+<td><code>400</code></td>
+<td>引数、JSON、フィールド型、インデックス、リクエストサイズのいずれかが不正</td>
+</tr>
+<tr class="even">
+<td><code>401</code></td>
+<td>Bearer トークンがないか無効</td>
+</tr>
+<tr class="odd">
+<td><code>403</code></td>
+<td>ゲストの権限拒否（<code>permission_denied</code>）、ファイルアクセス拒否（<code>file_transfer_failed</code>）、または MCP オリジンが無効（<code>invalid_origin</code>)</td>
+</tr>
+<tr class="even">
+<td><code>404</code></td>
+<td>リソース、ルート、セッションが見つからない</td>
+</tr>
+<tr class="odd">
+<td><code>405</code></td>
+<td>このルートでは HTTP メソッドが未対応</td>
+</tr>
+<tr class="even">
+<td><code>409</code></td>
+<td>競合または操作不可。例は <code>vm_running</code>、 <code>vm_starting</code>、 <code>vm_building</code>、 <code>vms_active</code>、 <code>no_display</code>、 <code>display_not_ready</code>、 <code>not_ready</code>、 <code>user_has_control</code> と <code>file_transfer_agent_unsupported</code>です。未対応の表示設定や Ctrl+Alt+Del では次が返ることがあります。 <code>409 not_supported</code>。</td>
+</tr>
+<tr class="odd">
+<td><code>410</code></td>
+<td>ユーザーがエージェントの作業をキャンセル（<code>agent_cancelled</code>)</td>
+</tr>
+<tr class="even">
+<td><code>500</code></td>
+<td>操作失敗（<code>operation_failed</code>、 <code>automation_failed</code>、または操作固有のコード）</td>
+</tr>
+<tr class="odd">
+<td><code>501</code></td>
+<td>ホストやゲストの未対応機能、キー、配列で表せない文字（<code>not_supported</code>)</td>
+</tr>
+<tr class="even">
+<td><code>503</code></td>
+<td>サービスがビジーまたは利用不可</td>
+</tr>
+<tr class="odd">
+<td><code>504</code></td>
+<td>操作がタイムアウト（<code>timeout</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="related"><b>関連情報</b><a href="/ja/developers/">複数 OS での QA</a><a href="/ja/connect/">AI エージェントの接続</a><a href="/ja/computer-use/#swarm">Swarm Manager</a></div></article></div></div></main><footer><div class="wrap foot"><div><a class="word" href="/ja/"><svg aria-hidden="true" class="glyph" viewBox="0 0 512 512"><use href="#asbmark"></use></svg>App Sandbox</a><p>Windows と Mac で使える無料のオープンソース仮想マシン。</p></div><div><b>製品</b><a href="/ja/download/">ダウンロード</a><a href="/ja/platforms/">システム要件</a><a href="https://github.com/jamesstringer90/appsandbox/releases">GitHub リリース</a></div><div><b>学ぶ</b><a href="/ja/get-started/">はじめる</a><a href="/ja/guides/">すべてのガイド</a><a href="/ja/api/">API・MCP リファレンス</a></div><div><b>コミュニティ</b><a href="https://github.com/jamesstringer90/appsandbox/issues">GitHub Issues</a><a href="https://discord.gg/gzKH2C3yzD">Discord</a><a href="https://github.com/jamesstringer90/appsandbox">GitHub</a></div></div><div class="wrap credit"><span>© 2026 <a aria-label="James Stringer の LinkedIn" href="https://www.linkedin.com/in/jamesstringerphotography/" rel="me">James Stringer</a></span><a href="/ja/license/">MIT ライセンス</a><a href="/ja/license/#third-party">サードパーティーの表記</a></div></footer>
+</body></html>

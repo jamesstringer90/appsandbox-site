@@ -1,0 +1,20 @@
+# App Sandbox · 日本語
+
+> PC や Mac で AI エージェントに GPU 対応の専用仮想マシンを割り当て、作業を続けながらバックグラウンドでコンピューター操作を任せられます。
+
+- [App Sandbox](https://appsandbox.io/ja/) — PC や Mac で AI エージェントに GPU 対応の専用仮想マシンを割り当て、作業を続けながらバックグラウンドでコンピューター操作を任せられます。
+- [Windows 11 Home で GPU 対応の仮想マシンを使う](https://appsandbox.io/ja/windows-11-home/) — Windows 11 Home の仮想マシンで Windows や Ubuntu を実行。Pro にアップグレードせずに別のデスクトップにアプリを入れ、GPU を共有できます。
+- [1 台の Mac で Windows、Ubuntu、macOS を実行](https://appsandbox.io/ja/mac/) — Apple シリコン搭載 Mac で Codex や Claude Code に専用のデスクトップを割り当て、作業を続けながらローカル仮想マシンで Windows、Ubuntu、macOS を実行できます。
+- [Windows や Mac の VM で Ubuntu を使う](https://appsandbox.io/ja/ubuntu/) — Windows 11 または Apple シリコン搭載 Mac 上の Ubuntu 26.04 LTS デスクトップ VM で Linux アプリをテスト。普段のデスクトップやアプリを開いたまま使えます。
+- [Skydive などのコンピューター操作エージェントを VM で実行](https://appsandbox.io/ja/computer-use/) — ChatGPT Skydive が仮想マシン（VM）で作業している間も、手元のマウスとキーボードは自由に使えます。App Sandbox なら、複数のエージェントにそれぞれ専用の VM を割り当て、作業の様子を並べて確認できます。
+- [GPU アクセラレーション対応の仮想マシンを作成](https://appsandbox.io/ja/get-started/) — Windows 11 Home、Pro、Apple シリコンで GPU 対応 VM を作成。DirectX 12、Vulkan、OpenGL、Metal の対応状況を比較し、Windows VM で NVIDIA DLSS を使えます。
+- [対応ホストとゲスト OS](https://appsandbox.io/ja/platforms/) — Windows 11 PC や Apple シリコン搭載 Mac で実行できる Windows、Ubuntu、macOS の仮想マシンと、各ゲストの GPU 対応状況を確認できます。
+- [ゲーム開発と AI プレイテスト](https://appsandbox.io/ja/gaming/) — App Sandbox MCP を使い、GPU 対応の Windows VM でゲームをプレイテスト。自分は PC を使い続けながら、エージェントにゲーム操作を任せられます。
+- [ビューアーから VM を操作](https://appsandbox.io/ja/viewer/) — ウィンドウと全画面を切り替えたり、ゲストにショートカットキーを送ったり、デスクトップ間でファイルを移動したりできます。
+- [Windows・Mac 版 App Sandbox をダウンロード](https://appsandbox.io/ja/download/) — Windows 11 x64、Windows on Arm、Apple シリコン向けの無料版をダウンロードして、最初の仮想マシンを設定しましょう。
+- [App Sandbox と VM を更新](https://appsandbox.io/ja/upgrade/) — デスクトップアプリはお使いのコンピューター上で、ゲストコンポーネントは各仮想マシンの中で動作します。ゲストのファイルは残したまま、必要な部分を更新できます。
+- [仮想マシン API、MCP ツール、Python SDK](https://appsandbox.io/ja/api/) — App Sandbox MCP、Python または HTTP でローカル仮想マシンを操作。マウスとキーボードの入力、ファイル転送、スクリーンショット撮影ができます。
+- [複数の OS でアプリのテストを自動化](https://appsandbox.io/ja/developers/) — Mac 1 台で Windows、Ubuntu、macOS の VM を、PC 1 台で Windows と Ubuntu を使ってアプリをテスト。MCP、Python、HTTP API で QA を自動化できます。
+- [App Sandbox のライセンス](https://appsandbox.io/ja/license/) — App Sandbox は無料のオープンソースソフトウェアです。プロジェクト独自のソースコードには MIT ライセンスが適用され、同梱コンポーネントにはそれぞれのライセンスが適用されます。
+- [App Sandbox ガイド](https://appsandbox.io/ja/guides/) — Windows と Mac での仮想マシンの設定、3D アプリの実行、ゲームのテスト、AI エージェントの接続に関するガイドを探せます。
+- [AI クライアントを App Sandbox に接続](https://appsandbox.io/ja/connect/) — Windows または macOS で Codex CLI、Claude Code、ChatGPT デスクトップ版、GitHub Copilot を MCP 経由で App Sandbox に接続。VM 一覧の読み取り専用リクエストで接続を検証します。
