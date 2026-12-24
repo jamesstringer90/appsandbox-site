@@ -35,6 +35,7 @@ work=$(mktemp -d)
 mkdir -p "$work/english-source"
 git archive b3ec71e0888c08f7b38bccda38cbe76f34555e0e | tar -xf - -C "$work/english-source"
 cp -R source/localization "$work/"
+cp favicon.ico favicon-32x32.png favicon-96x96.png apple-touch-icon.png "$work/english-source/"
 for locale in ja ko zh-cn zh-tw; do
   mkdir -p "$work/dist/$locale"
   cp -R "$locale/media" "$work/dist/$locale/"

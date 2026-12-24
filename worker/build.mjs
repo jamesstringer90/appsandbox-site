@@ -5,6 +5,7 @@ import { extname } from 'node:path'
 
 // Optional single-module deployment. Keep the static checkout usable on its own.
 const mime = {
+  '.ico':'image/x-icon',
   '.gz':'application/octet-stream', '.bin':'application/octet-stream',
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.css':'text/css; charset=utf-8', '.json':'application/json', '.xml':'application/xml',
