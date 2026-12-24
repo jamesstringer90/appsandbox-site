@@ -132,3 +132,5 @@ if __name__=='__main__':
   save(f+'/llms.txt','# App Sandbox · '+title+'\n\n> '+load(l)[byid[159]]+'\n\n'+'\n'.join(guides)+'\n')
   more.append(f'- [{title}]({origin}/{f}/llms.txt)')
  save('llms.txt',(src/'llms.txt').read_text().replace('[Use ChatGPT Skydive in a Windows VM](https://appsandbox.io/computer-use/#paths)','[Use ChatGPT Skydive in a VM](https://appsandbox.io/computer-use/#skydive)')+'\n## Languages\n\n'+'\n'.join(more)+'\n')
+ from favicons import add_icons
+ add_icons(out, src)

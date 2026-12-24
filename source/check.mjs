@@ -45,6 +45,10 @@ for (const url of pages) {
     const target = origin + (lang === 'x-default' ? '' : prefix(lang)) + route
     assert.ok(links.some(link => link.includes('hreflang="' + lang + '"') && link.includes('href="' + target + '"')), url + ' ' + lang)
   }
+  for (const icon of ['favicon.ico','favicon-32x32.png','favicon-96x96.png','assets/1bd6d68bc7bcb9cb.svg','apple-touch-icon.png']) {
+    const rel = icon === 'apple-touch-icon.png' ? 'apple-touch-icon' : 'icon'
+    assert.ok(links.some(link => link.includes('rel="' + rel + '"') && link.includes('href="/' + icon + '"')), url + ' ' + icon)
+  }
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
   assert.equal(schema.inLanguage, locale, url)
   const description = html.match(/<meta\b(?=[^>]*name="description")[^>]*content="([^"]*)"/)[1]
