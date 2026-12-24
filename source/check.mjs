@@ -40,6 +40,13 @@ for (const url of pages) {
   const html = await res.text()
   const locale = locales.slice(1).find(lang => url.startsWith(prefix(lang) + '/')) || 'en'
   const route = url.slice(prefix(locale).length)
+  if (route === '/computer-use/') {
+    const suffix = locale === 'en' ? '' : '.' + locale.toLowerCase()
+    for (const [stage, shot] of [['class="stage-3d"', 'opening'], ['id="second-display"', 'second']]) {
+      const image = html.split(stage)[1]?.split('</div>')[0].match(/<img[^>]+src="([^"]+)"/)
+      assert.equal(image?.[1], '/motion/pulse/' + shot + suffix + '.webp', url + ' ' + shot)
+    }
+  }
   const links = html.match(/<link\b[^>]*>/g) || []
   assert.ok(links.some(link => link.includes('rel="canonical"') && link.includes('href="' + origin + url + '"')), url)
   for (const lang of [...locales, 'x-default']) {
