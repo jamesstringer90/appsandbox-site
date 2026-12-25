@@ -1,0 +1,139 @@
+.daily .duo figure.vm-demo{width:100%;min-width:0;position:relative;aspect-ratio:8/5;isolation:isolate;container-type:inline-size;overflow:hidden;box-shadow:0 17px 38px -13px #0f274c55;border-radius:clamp(6px,1vw,12px);user-select:none;pointer-events:none;background:#1e2548}
+.daily .creative .vm-demo{box-shadow:0 20px 48px -15px #010714a8;outline:1px solid #ffffff25}
+.vm-demo .mac-menu{height:2.4cqw;min-height:0;font-size:1.07cqw}
+.vm-demo .mac-app-menus{display:flex;gap:1.45cqw}
+.vm-demo .mac-menu-clock{display:flex;gap:.5cqw}
+.vm-demo .mac-menu .mac-vector{width:1.36cqw;height:1.44cqw}
+.vm-demo .mac-guest-dock{bottom:.85cqw;height:4.7cqw;gap:.68cqw;padding:.4cqw .85cqw .6cqw;border-radius:1.45cqw}
+.vm-demo .mac-dock-item{width:3.45cqw;height:3.45cqw}
+.vm-demo .mac-running:after{bottom:-.4cqw;width:.24cqw;height:.24cqw}
+.vm-demo .mac-dock-divider{height:3cqw}
+.vm-demo .mac-desktop-files{right:1.4cqw;left:auto;top:4cqw}
+.vm-demo .mac-desktop-file span{font-size:1cqw}
+.vm-demo .mac-desktop-file{width:5cqw}.vm-demo .mac-desktop-file .mac-vector{width:3.6cqw;height:3.6cqw}
+.vm-demo .machine,.vm-demo .vm-manager{position:absolute;overflow:hidden;box-shadow:0 1.1cqw 3.2cqw #07091669,0 0 0 .07cqw #ffffff46}
+.vm-demo .vm-manager{width:67.5%;left:16.25%;top:33.56%;border-radius:1.2cqw}
+.vm-demo .machine{container-type:inline-size;top:5.89%;left:7.22%;width:85.56%;border-radius:1cqw;transform-origin:62% 95%;background:#29292d}
+.vm-demo .machine .rail{font-size:1.62cqw}
+.vm-demo .machine .rail i{width:1.34cqw;height:1.34cqw}
+.vm-demo .guest-icons{text-align:center}
+.vm-demo .task-icons>.task-app{display:inline-grid;place-items:center;position:relative}
+.vm-demo .task-app.active:before{content:'';position:absolute;inset:-.5cqw;background:#fffd;border-radius:.52cqw}
+.vm-demo .task-app.running:after{content:'';width:.65cqw;height:.25cqw;background:#79818c;border-radius:.3cqw;position:absolute;bottom:-.52cqw}
+.vm-demo .task-app.active:after{width:1.35cqw;background:#106ac6}
+.vm-demo .task-app svg{position:relative;width:100%;height:100%}
+.vm-demo .guest-taskbar{z-index:6}
+.vm-demo .vm-manager svg,.vm-demo .app-window>svg{display:block;width:100%;height:auto}
+.vm-demo .app-window{position:absolute;overflow:hidden;box-shadow:0 .75cqw 2.3cqw #09193052,0 0 0 .08cqw #1222424d;border-radius:.8cqw;transform-origin:left top;line-height:1;z-index:2;background:#fff}
+.vm-demo .app-window.teams{left:9%;top:3.1%;width:81%}
+.vm-demo .app-window.outlook{left:17%;top:12.8%;width:81%;z-index:3}
+.vm-demo .app-window.revit{left:8.6%;top:2%;width:89.5%}
+.vm-demo .revit-file{position:absolute;left:.7%;top:40%;font-size:1.44cqw;text-align:center;padding:.42cqw 0;width:7cqw;text-shadow:0 1px 2px #000}
+.vm-demo .revit-file svg{width:4.3cqw;display:block;margin:0 auto .6cqw}
+.vm-demo .revit-file.selected{background:#eaf6ff55;outline:1px solid #e6f5ff6e}
+.vm-demo .os-art .guest-icons{top:1.6cqw}
+.vm-demo .guest-icons span{margin-bottom:1.1cqw}
+.vm-demo .vm-pointer{position:absolute;inset:0;width:100%;height:100%;z-index:9;overflow:visible}
+.vm-demo .vm-pointer path{filter:drop-shadow(0 1px 1.5px #0005)}
+.vm-demo [data-part=open].hot rect{fill:#535966}
+.vm-demo svg text{font-family:Inter,Arial,sans-serif;white-space:pre}
+.daily .duo .vm-demo.file-demo{aspect-ratio:860/358;background:#1e1e1e;color:#e6e6e6;line-height:1.15;font:400 1.47cqw Inter,Arial,sans-serif}
+.file-demo .file-window{position:absolute;inset:0;font-size:1.46cqw;line-height:1.2}
+.file-demo .ft-title{height:4.19cqw;display:flex;align-items:center;padding:0 1.3cqw;gap:.78cqw;background:#29292b;font-size:1.6cqw}
+.ft-title svg{width:3cqw;height:3cqw}
+.ft-title span{margin-left:auto;word-spacing:2cqw}
+.file-demo .panes{display:flex;gap:.93cqw;padding:1cqw 1.4cqw 0}
+.file-demo .pane{flex:1;min-width:0}
+.file-demo .pane>b{display:block;line-height:2.55cqw;color:#afb2b5;border-bottom:.12cqw solid #424242;letter-spacing:.05em}
+.file-demo .frow{display:flex;align-items:center;gap:.65cqw;margin:.54cqw 0}
+.file-demo .frow>*{border:.12cqw solid #424242;background:#2c2c2e;color:#eee;font:inherit;font-size:1.42cqw;border-radius:.45cqw;height:2.92cqw;padding:0 .92cqw;pointer-events:none}
+.file-demo .frow input{flex:1;min-width:0;opacity:1}
+.file-demo .frow button{min-width:4.45cqw}
+.file-demo .frow button:last-child.send-button{width:11.8cqw;background:#2a5a8a;border-color:#3a7aba}
+.file-demo .frow .send-button:disabled{opacity:.62;background:#2a3a4a!important;color:#a0b8ce;border-color:#465c6d}
+.file-demo .frow .send-button.hot{background:#4176b2!important}
+.file-demo .frow .send-button.down{background:#163964!important;outline:.16cqw solid #7abcff}
+.file-demo .ft-table{background:#1b1b1c;border:.12cqw solid #424242;border-radius:.38cqw;height:21.6cqw;overflow:hidden}
+.file-demo table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;color:inherit;font:inherit}
+.file-demo :is(th,td){padding:0 .78cqw;height:3.29cqw;border-bottom:.1cqw solid #333;white-space:nowrap;text-align:left}
+.file-demo th{background:#2e2e30;font-size:1.39cqw;height:3.12cqw}
+.file-demo th:nth-child(1){width:37%}.file-demo th:nth-child(2){width:22%}.file-demo th:nth-child(3){width:16%}
+.file-demo .selected{background:#1a3a5a}
+.file-demo .progressing td{height:4.5cqw;color:#c8cbd1}
+.file-demo [hidden]{display:none!important}
+.file-demo .meter{height:.56cqw;margin-top:.4cqw;background:#454748;border-radius:.3cqw;overflow:hidden}
+.file-demo .meter i{display:block;height:100%;width:100%;background:#4ea6f5;transform-origin:left}
+.file-demo .frow.history{justify-content:flex-end;margin:.1cqw 1.4cqw 0}
+.vm-demo .sandbox-dock svg{height:100%;width:100%}
+.vm-demo .app-window{opacity:0}
+.vm-demo.work .machine{opacity:0}
+.vm-demo .file-window .frow button{white-space:nowrap;letter-spacing:normal}
+.vm-demo.file-demo .frow input{margin:0;text-align:left;box-shadow:none}
+.vm-demo.file-demo .frow button{font-family:inherit;line-height:1;padding:0 .62cqw}
+.vm-demo.file-demo .frow button:disabled{opacity:.65}
+.vm-demo.file-demo .ft-table table{margin:0}
+.vm-demo.file-demo .ft-table :is(td,th){font:inherit;line-height:1;padding:0 .6cqw}
+.vm-demo.file-demo .ft-table th{font-weight:600}
+.vm-demo.file-demo tr.hovered{background:#323236}
+.vm-demo.file-demo .frow.history{margin-top:.55cqw}
+.vm-demo .revit-file{color:white;left:1.7%}
+@media(max-width:900px){.launch .duo figure{grid-row:2}}
+.vm-demo.file-demo .ft-table :is(th,td){min-width:0;vertical-align:middle;color:inherit}
+.vm-demo.file-demo .ft-table tr.progressing td{color:#c8cbd1}
+.vm-demo .mac-dock .sandbox-dock{flex:none}
+.vm-demo .app-window.excel{left:5.1%;top:7.9%;width:88%;z-index:4}
+
+@media(max-width:980px){.daily .launch .duo>figure{grid-row:2;max-width:720px;justify-self:center}}
+.daily .creative .vm-demo .bloom,.daily .creative .vm-demo .edge-vector{box-shadow:none;border-radius:0;outline:none}
+
+/* Screen corners projected from the PULSE MacBook Pro 16 in Blender. */
+@media(min-width:981px){
+  .daily .launch .duo{grid-template-columns:60% 36%;gap:4%}
+}
+.daily .launch figure.vm-demo.work{aspect-ratio:4/3;background:#fff;box-shadow:none;border-radius:1.1cqw;line-height:1}
+.work .laptop{position:absolute;inset:0;transform-origin:50% 37%}
+.work .laptop:before{content:"";position:absolute;inset:94% 6% 3%;box-shadow:0 1.1cqw 1.2cqw #07132d52;border-radius:30%}
+.work .display{position:absolute;top:6.9%;left:-19.6856%;width:139.3712%;height:117.462%;border-radius:0;transform-origin:50% 0;overflow:hidden;container-type:inline-size;isolation:isolate;background:#08080b}
+.work .display:after{content:"";position:absolute;left:44.58%;top:-1px;width:10.84%;height:calc(1.94cqw + 1px);border-radius:0 0 .56cqw .56cqw;background:radial-gradient(circle at center,#162338 0 3%,#050609 5%);z-index:15}
+.work .machine{transform-origin:50% 50%;z-index:4}
+.work .machine .rail{position:absolute;top:0;left:0;width:100%;z-index:8;height:2.64em;gap:.55em;padding-left:.96em;font-size:calc(1cqw / var(--window-scale,1));border-radius:0}
+.work .machine .rail span{font-size:1.16em}
+.work .display .machine .rail i{height:.98em;width:.98em}
+.work .display .mac-scene,.work .display .mac-menu,.work .top-menu,.work .machine .os-art{border-radius:0}
+.work .display .vm-pointer{display:block;max-width:none;width:100%;height:100%;padding:0;border:none}
+.work .machine .os-art{position:absolute;bottom:0;width:100%;aspect-ratio:auto}
+.work .machine .guest-taskbar{background-color:#e2f3ff}
+.work .machine .rail i{position:relative}
+.work .machine .rail.lit i:before{position:absolute;inset:0;display:grid;place-items:center;font:700 .86em/1 Arial;color:#432c1e;content:'×'}
+.work .machine .rail.lit i+i:before{content:'−'}
+.work .machine .rail.lit i+i+i:before{content:'';inset:24%;background:linear-gradient(45deg,#064326 43%,transparent 44% 56%,#064326 57%)}
+.work .mac-menu{color:white;background:#2216353d;z-index:4}
+.work .mac-scene{isolation:auto;container-type:normal}
+.work .mac-scene .mac-desktop-files{z-index:0}
+.work .safari-window{position:absolute;display:block;width:87%;left:6.5%;top:7.3%;border-radius:1.32cqw;overflow:hidden;box-shadow:0 1.4cqw 4cqw #0e143846,0 0 0 .09cqw #16264444;z-index:1}
+.work .vm-manager{z-index:2;transform-origin:50% 50%}
+.work .display .vm-pointer{z-index:12}
+.work .mac-guest-dock{z-index:2}
+.work .top-menu{position:absolute;top:0;left:0;width:100%;height:2.5cqw;z-index:6;overflow:hidden}
+.work .top-menu .mac-menu{color:white;background:#18191c}
+.work .machine .os-art .guest-icons{left:1.1cqw}
+.work .machine .app-window{transform-origin:0 0}
+.work .display .vm-thumb{position:relative;flex:none;height:2.85cqw;align-self:center;background:linear-gradient(#25262b 0 10%,#e3e9f2 10% 40%,#17664a 40% 50%,#fff 50% 85%,#c2daea 85%);border-radius:.28cqw;box-shadow:0 1px 3px #0003}
+.work .vm-thumb svg{position:absolute;bottom:-15%;right:-8%;width:50%;height:auto}
+.work .display .mac-menu .mac-app-menus{gap:1.09cqw}
+
+.work .safari-window>svg{display:block;width:100%;height:auto}
+.work .safari-window>.pip-film,.work .safari-window>.pip-overlay{display:block;position:absolute;left:1.785714%;top:20.416667%;width:64.285714%;height:61.875%;object-fit:cover;border-radius:2.146% / 3.816%;pointer-events:none;background:#161615}
+
+.work .safari-window>.pip-overlay{background:transparent;overflow:hidden}
+.work .lunch-note{position:absolute;right:1.1%;top:5.5%;width:36%;z-index:7;pointer-events:none;background:linear-gradient(120deg,#faf9fff5,#edeef7f7);box-shadow:inset 0 0 0 .09cqw #ffffffd9,0 .5cqw 1.6cqw #070f3540;border-radius:1.75cqw;opacity:0}
+.work .lunch-note svg{display:block;width:100%;height:auto;fill:#191a20}
+
+.glass.linux .os-art>svg{width:100%;height:100%;display:block;position:absolute;inset:0}
+.vm-demo.work .notebook-frame{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vm-demo.work .notebook-frame text{font-family:system-ui,sans-serif}
+.daily .vm-demo svg text{font-family:Inter,Arial,system-ui,sans-serif}
+html:not(:lang(en)) .vm-demo.file-demo button.send-button{width:12.5cqw}
+html:not(:lang(en)) .vm-demo.file-demo :is(td,th){font-size:1.34cqw}
+html:not(:lang(en)) .vm-demo.file-demo .pane b{letter-spacing:0}
+html:lang(ja) .work .display .mac-menu .mac-app-menus{gap:.65cqw;font-size:.94cqw}

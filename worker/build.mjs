@@ -11,7 +11,7 @@ const mime = {
   '.css':'text/css; charset=utf-8', '.json':'application/json', '.xml':'application/xml',
   '.txt':'text/plain; charset=utf-8', '.woff':'font/woff', '.svg':'image/svg+xml',
   '.jpg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.py':'text/plain; charset=utf-8',
-  '.zip':'application/zip'
+  '.mp4':'video/mp4', '.webm':'video/webm', '.zip':'application/zip'
 }
 const packages = JSON.parse(readFileSync('worker/packages.json'))
 const files = {}
