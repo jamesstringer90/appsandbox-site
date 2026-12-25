@@ -151,3 +151,13 @@ html[lang=ko] .daily :is(h1,h2,p,td,th,figcaption){word-break:keep-all;overflow-
  .daily .platform th:first-child{width:34%}
  .daily .facts b{font-size:clamp(.78rem,3.7vw,1.12rem)}
 }
+
+/* Explicit paper behind sections that otherwise inherit a transparent canvas. */
+html:has(body.daily),body.daily,.daily main,.daily .launch,.daily .compat,.daily .qa {
+ background-color:#fff;
+ color:var(--ink);
+ color-scheme:light;
+}
+.daily .compat {margin-top:0;text-shadow:none}
+.daily .qa summary {color:var(--ink)}
+.daily .platform tbody td {background-color:#fff}
