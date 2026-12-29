@@ -541,19 +541,19 @@
 541 to cancel its input task. To watch more than one guest, open Swarm Manager.
 542 App Sandbox desktop animation
 543 Download App Sandbox for Windows and Mac
-544 App Sandbox v0.1.19 · December 20, 2026
+544 App Sandbox v0.1.20 · December 29, 2026
 545 Free and open source. Choose the computer that will run App Sandbox. You’ll choose an operating system for your VM after installation.
 546 Intel or AMD · x64
-547 AppSandbox-0.1.19-win-x64.zip
-548 ZIP · 9.5 MB
+547 AppSandbox-0.1.20-win-x64.zip
+548 ZIP · 9.6 MB
 549 Download ZIP
 550 Windows on Arm · Arm64
-551 AppSandbox-0.1.19-win-arm64.zip
-552 ZIP · 40.5 MB
+551 AppSandbox-0.1.20-win-arm64.zip
+552 ZIP · 40.6 MB
 553 macOS 27+
 554 Apple silicon · Arm64
-555 AppSandbox-0.1.19-mac-arm64.zip
-556 ZIP · 43.8 MB
+555 AppSandbox-0.1.20-mac-arm64.zip
+556 ZIP · 44.0 MB
 557 Release notes on GitHub
 558 Update existing VMs
 559 Which download do I need?
